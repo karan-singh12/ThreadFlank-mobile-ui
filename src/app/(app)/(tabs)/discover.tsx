@@ -19,6 +19,8 @@ import { AppHeader } from "@/features/app/AppHeader";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { BrandLogo } from "@/features/brands/BrandVisuals";
 import { useDynamicDiscover } from "@/features/discover/dynamicData";
+import { useQueryClient } from "@tanstack/react-query";
+import { FollowingUpdates, LatestLaunches, LiveCampaigns, MostDrapedRail, TopBrandsRow } from "@/features/discover/components/DiscoverRows";
 import { WEB_ORIGIN } from "@/lib/api/config";
 import { colors, fonts, gradients, GUTTER, radius, TAB_BAR_HEIGHT } from "@/theme";
 
@@ -29,7 +31,7 @@ const copy = {
   blurb: "Every look here is one tap from a drape on your own selfie.",
   search: "Search outfits, brands, fabrics…",
   clearSearch: "Clear search",
-  promoted: "Promoted brands",
+  promoted: "Sponsored",
   brandsOnApp: "Brands on Threadflank",
   allBrands: "All brands",
   tryOn: "Try on",
@@ -47,6 +49,12 @@ const drape = (o: ShelfOutfit) => router.push({ pathname: "/drape", params: { im
 export default function DiscoverScreen() {
   const { token } = useAuth();
   const { loading, biddingWinners, promotedIsAuction, shelves, categories, refetch } = useDynamicDiscover(token);
+  const queryClient = useQueryClient();
+  // Pull to refresh also reloads the rankings, campaigns, launches and followed-brand rows.
+  const refresh = () => {
+    refetch();
+    for (const key of [["rankings"], ["campaigns"], ["launches"], ["brand-updates"]]) void queryClient.invalidateQueries({ queryKey: key });
+  };
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedOutfit, setSelectedOutfit] = useState<ShelfOutfit | null>(null);
@@ -75,7 +83,7 @@ export default function DiscoverScreen() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
-        refreshControl={<RefreshControl refreshing={false} onRefresh={refetch} tintColor={colors.accentBright} colors={[colors.accentBright]} progressBackgroundColor={colors.surface} />}
+        refreshControl={<RefreshControl refreshing={false} onRefresh={refresh} tintColor={colors.accentBright} colors={[colors.accentBright]} progressBackgroundColor={colors.surface} />}
       >
         {/* Header */}
         <View style={styles.header}>
@@ -97,7 +105,9 @@ export default function DiscoverScreen() {
           </View>
         </View>
 
-        {/* Promoted brands: story rings, each opening the brand's store */}
+        <TopBrandsRow />
+
+        {/* Sponsored brands (runway auction winners): always labelled, kept apart from the earned Top brands above. */}
         {biddingWinners.length > 0 && (
           <View style={styles.promoted}>
             <View style={styles.promotedHead}>
@@ -116,7 +126,7 @@ export default function DiscoverScreen() {
                 <Pressable
                   key={brand.id}
                   onPress={() => router.push({ pathname: "/brand/[slug]", params: { slug: brand.slug } })}
-                  accessibilityLabel={promotedIsAuction ? `${brand.name}, rank ${brand.rank}` : brand.name}
+                  accessibilityLabel={promotedIsAuction ? `${brand.name}, sponsored` : brand.name}
                   style={styles.ringItem}
                 >
                   <LinearGradient colors={["#6645eb", "#d61fff", "#f6c453", "#6645eb"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.ring}>
@@ -126,8 +136,8 @@ export default function DiscoverScreen() {
                   </LinearGradient>
                   {promotedIsAuction && (
                     <View style={styles.rankTag}>
-                      <AppText variant="micro" weight="medium" color="#f6c453">
-                        {String(brand.rank).padStart(2, "0")}
+                      <AppText variant="micro" weight="medium" color={colors.subtle}>
+                        AD
                       </AppText>
                     </View>
                   )}
@@ -139,6 +149,11 @@ export default function DiscoverScreen() {
             </ScrollView>
           </View>
         )}
+
+        <FollowingUpdates />
+        <LiveCampaigns />
+        <LatestLaunches />
+        <MostDrapedRail />
 
         {/* Filter chips */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>

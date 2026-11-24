@@ -16,6 +16,8 @@ import { roomRef, setOpenRoom, usePresence, useRooms, useRoomsCache } from "@/fe
 import type { ChatMessage, ChatRoom } from "@/features/messages/types";
 import { errorMessage, type LocalFile } from "@/lib/api/client";
 import { pickImage } from "@/lib/media";
+import { openExternal } from "@/lib/links";
+import { WEB_ORIGIN } from "@/lib/api/config";
 import { useAppSocket, useSocketEvent } from "@/lib/socket";
 import { colors, GUTTER } from "@/theme";
 
@@ -240,8 +242,15 @@ export default function ChatScreen() {
     }
   };
 
-  const callNotice = () =>
-    Alert.alert(isDM ? "Calls are on the web for now" : "Calls work in one-to-one chats", isDM ? "Voice and video calls need the Threadflank web app. Open this chat there to call." : undefined);
+  // Calls run in the web app for now (the phone app has no calling engine yet). The link opens this
+  // chat on the web with the call ready to start in one tap.
+  const callNotice = (video: boolean) =>
+    isDM
+      ? Alert.alert(video ? "Video call" : "Voice call", "Calls open in your browser for now. Sign in there if asked, then tap Start call.", [
+          { text: "Cancel", style: "cancel" },
+          { text: "Open", onPress: () => void openExternal(`${WEB_ORIGIN}/messages?chat=${encodeURIComponent(room.id)}&call=${video ? "video" : "voice"}`) },
+        ])
+      : Alert.alert("Calls work in one-to-one chats");
 
   const leaveGroup = () =>
     Alert.alert("Leave group?", `You'll stop getting messages from ${room.name}.`, [
@@ -282,10 +291,10 @@ export default function ChatScreen() {
               </AppText>
             </View>
           </View>
-          <Pressable onPress={callNotice} style={styles.icon} accessibilityLabel="Voice call">
+          <Pressable onPress={() => callNotice(false)} style={styles.icon} accessibilityLabel="Voice call">
             <Phone size={22} color="#fff" strokeWidth={1.75} />
           </Pressable>
-          <Pressable onPress={callNotice} style={styles.icon} accessibilityLabel="Video call">
+          <Pressable onPress={() => callNotice(true)} style={styles.icon} accessibilityLabel="Video call">
             <Video size={24} color="#fff" strokeWidth={1.75} />
           </Pressable>
           {!isDM && (

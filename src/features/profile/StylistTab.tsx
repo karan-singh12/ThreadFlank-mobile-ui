@@ -95,6 +95,11 @@ export function StylistTab() {
               Open review queue
             </Button>
           )}
+          {profile.status === "VERIFIED" && (
+            <Button fullWidth variant="glass" onPress={() => router.push("/creator")}>
+              Brand collabs
+            </Button>
+          )}
         </GlassCard>
       ) : (
         <Notice>Once you apply, our team verifies your profile. You can then review looks from shoppers.</Notice>

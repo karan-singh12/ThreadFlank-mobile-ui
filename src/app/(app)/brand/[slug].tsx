@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
-import { ExternalLink, MapPin, Search, SearchX, ShieldCheck, ShoppingBag, Shirt, Sparkles, X } from "lucide-react-native";
+import { BadgeCheck, ExternalLink, MapPin, Search, SearchX, ShieldCheck, ShoppingBag, Shirt, Sparkles, X } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, Linking, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { Pressable } from "@/components/ui/Pressable";
@@ -18,7 +18,11 @@ import { EmptyState, ErrorState } from "@/components/ui/States";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { BrandBanner, BrandLogo, brandAccent } from "@/features/brands/BrandVisuals";
 import { DropsStrip, PieceCard, QuickViewSheet, SectionTitle, drapePiece, likeOf, rupees, type LikeMap } from "@/features/brands/StoreParts";
-import { discoverApi, type ApiStore, type ApiStorePiece, type StoreSort } from "@/features/discover/api";
+import { discoverApi, type ApiStore, type ApiStorePiece, type ApiStoreSection, type StoreSort } from "@/features/discover/api";
+import { AskBrand, ShopperLooks, StoreUpdates } from "@/features/brands/StoreCommunity";
+import { CoverVideo, VideoRail } from "@/features/brands/StoreMedia";
+import { HangerCarousel } from "@/features/brands/HangerCarousel";
+import { OfferStrip, OffersProvider } from "@/features/brands/StoreOffers";
 import { ApiError, errorMessage } from "@/lib/api/client";
 import { colors, fonts, GUTTER, radius } from "@/theme";
 
@@ -37,7 +41,7 @@ type Page = { key: string; items: ApiStorePiece[]; cursor: string | null; total:
 
 /** One brand's virtual store, the phone version of the web's /brands/[slug]. */
 export default function BrandStoreScreen() {
-  const { slug } = useLocalSearchParams<{ slug: string }>();
+  const { slug, inbox } = useLocalSearchParams<{ slug: string; inbox?: string }>();
   const { token } = useAuth();
   const query = useQuery({ queryKey: ["brand-store", slug, token], queryFn: () => discoverApi.store(slug, token), enabled: Boolean(slug) });
 
@@ -69,15 +73,21 @@ export default function BrandStoreScreen() {
       </Screen>
     );
   }
-  return <Store key={query.data.brand.id} store={query.data} />;
+  return (
+    <OffersProvider slug={query.data.brand.slug}>
+      <Store key={query.data.brand.id} store={query.data} openInbox={inbox === "1"} />
+    </OffersProvider>
+  );
 }
 
-function Store({ store }: { store: ApiStore }) {
+function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
   const { token } = useAuth();
   const insets = useSafeAreaInsets();
   const { brand, stats, facets } = store;
   const accent = brandAccent(brand.themeAccent);
   const slug = brand.slug;
+  // The brand's own Store Builder arrangement, when it published one.
+  const layout = store.layout ?? null;
 
   // ── Follow ──
   const [follow, setFollow] = useState({ following: Boolean(brand.following), followers: brand.followers ?? 0 });
@@ -166,15 +176,17 @@ function Store({ store }: { store: ApiStore }) {
   const nav = useMemo(
     () =>
       [
-        { id: "showcase", label: "The Edit", show: store.showcase.pieces.length > 0 },
+        ...(layout
+          ? layout.sections.filter((x) => x.type !== "launches").map((x) => ({ id: `s-${x.id}`, label: x.title, show: true }))
+          : [{ id: "showcase", label: "The Edit", show: store.showcase.pieces.length > 0 }]),
         { id: "collections", label: "Collections", show: facets.collections.length > 0 },
         { id: "categories", label: "Categories", show: facets.categories.length > 1 },
-        { id: "new", label: "New in", show: store.newIn.length > 0 },
-        { id: "drops", label: "Drops", show: store.drops.length > 0 },
+        { id: "new", label: "New in", show: !layout && store.newIn.length > 0 },
+        { id: "drops", label: "Drops", show: layout ? layout.sections.some((x) => x.type === "launches") : store.drops.length > 0 },
         { id: "shop", label: "Shop all", show: true },
         { id: "about", label: "About", show: true },
       ].filter((n) => n.show),
-    [store, facets.categories.length, facets.collections.length]
+    [store, layout, facets.categories.length, facets.collections.length]
   );
 
   const active = Boolean(filters.q || filters.category || filters.occasion || filters.collection || filters.inStock);
@@ -191,7 +203,7 @@ function Store({ store }: { store: ApiStore }) {
       {/* ── Hero ── */}
       <View style={styles.hero}>
         <View style={styles.heroArt}>
-          <BrandBanner src={brand.banner} accent={accent} dim={0.7} />
+          {layout?.coverVideo ? <CoverVideo src={layout.coverVideo} /> : <BrandBanner src={brand.banner} accent={accent} dim={0.7} />}
           <LinearGradient colors={["transparent", "rgba(7,9,25,0.6)", "#070919"]} locations={[0, 0.5, 1]} style={StyleSheet.absoluteFill} />
           {brand.announcementText ? (
             <View style={styles.announce}>
@@ -212,7 +224,14 @@ function Store({ store }: { store: ApiStore }) {
                         {brand.category.toUpperCase()}
                       </AppText>
                     ) : null}
-                    {brand.gstRegistered ? (
+                    {brand.gstVerified ? (
+                      <View style={[styles.gst, styles.gstVerified]} accessibilityLabel="GST verified by Threadflank">
+                        <BadgeCheck size={11} color="#a7f3d0" />
+                        <AppText variant="micro" color="#a7f3d0">
+                          GST VERIFIED
+                        </AppText>
+                      </View>
+                    ) : brand.gstRegistered ? (
                       <View style={styles.gst}>
                         <AppText variant="micro" color="rgba(255,255,255,0.85)">
                           GST REGISTERED
@@ -246,6 +265,7 @@ function Store({ store }: { store: ApiStore }) {
                   Official site
                 </Button>
               ) : null}
+              <AskBrand slug={slug} brand={brand.name} startOpen={openInbox} />
             </View>
           </View>
         </View>
@@ -275,7 +295,23 @@ function Store({ store }: { store: ApiStore }) {
         ))}
       </ScrollView>
 
-      <Showcase store={store} accent={accent} likes={likes} onLike={onLike} onOpen={setOpen} layout={mark("showcase")} />
+      <OfferStrip accent={accent} />
+
+      {layout ? (
+        <LayoutSections
+          sections={layout.sections}
+          brand={brand.name}
+          accent={accent}
+          likes={likes}
+          onLike={onLike}
+          onOpen={setOpen}
+          collections={facets.collections.map((c) => c.name)}
+          onShop={(name) => shopBy({ collection: name })}
+          mark={mark}
+        />
+      ) : (
+        <Showcase store={store} accent={accent} likes={likes} onLike={onLike} onOpen={setOpen} layout={mark("showcase")} />
+      )}
 
       {facets.collections.length > 0 && (
         <View {...mark("collections")}>
@@ -291,7 +327,7 @@ function Store({ store }: { store: ApiStore }) {
         </View>
       )}
 
-      {store.newIn.length > 0 && (
+      {!layout && store.newIn.length > 0 && (
         <View {...mark("new")}>
           <SectionTitle title="New in" sub="Just landed." />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.rail}>
@@ -302,11 +338,14 @@ function Store({ store }: { store: ApiStore }) {
         </View>
       )}
 
-      {store.drops.length > 0 && (
+      {!layout && store.drops.length > 0 && (
         <View {...mark("drops")}>
           <DropsStrip drops={store.drops} collections={facets.collections.map((c) => c.name)} accent={accent} onShop={(name) => shopBy({ collection: name })} />
         </View>
       )}
+
+      <StoreUpdates slug={slug} accent={accent} />
+      <ShopperLooks slug={slug} brand={brand.name} />
 
       {/* ── Shop all: filters ── */}
       <View {...mark("shop")} style={styles.shopHead}>
@@ -453,53 +492,165 @@ function Showcase({ store, accent, likes, onLike, onOpen, layout }: { store: Api
   const list = store.showcase.pieces.filter((p) => p.images[0]);
   const [sel, setSel] = useState(0);
   if (list.length === 0) return null;
-  const lead = list[Math.min(sel, list.length - 1)];
-  const like = likeOf(likes, lead);
+  const index = Math.min(sel, list.length - 1);
+  const title = store.showcase.isFallback ? "Latest from the store" : "The Edit";
   return (
     <View {...layout}>
       <SectionTitle
         icon={<Sparkles size={13} color={colors.subtle} />}
-        title={store.showcase.isFallback ? "Latest from the store" : "The Edit"}
+        title={title}
         sub={store.showcase.isFallback ? "The newest pieces, until the brand picks its favourites." : `${store.brand.name}'s own picks.`}
       />
-      <View style={styles.stage}>
-        <Pressable onPress={() => onOpen(lead)} accessibilityLabel={`Quick view: ${lead.title}`} style={styles.stageImage}>
-          <Photo key={lead.id} src={lead.images[0]} alt={lead.title} style={StyleSheet.absoluteFill} />
-        </Pressable>
-        <AppText variant="micro" color={colors.subtle}>
+      <HangerStage pieces={list} index={index} onIndex={setSel} title={title} brand={store.brand.name} accent={accent} likes={likes} onLike={onLike} onOpen={onOpen} />
+    </View>
+  );
+}
+
+/**
+ * The showcase on a hanger rail: the piece in front in focus with its neighbours half-hidden
+ * behind, and the front piece's details below (as on the web store on phones).
+ */
+function HangerStage({
+  pieces,
+  index,
+  onIndex,
+  title,
+  brand,
+  accent,
+  likes,
+  onLike,
+  onOpen,
+}: {
+  pieces: ApiStorePiece[];
+  index: number;
+  onIndex: (i: number) => void;
+  title: string;
+  brand: string;
+  accent: string;
+  likes: LikeMap;
+  onLike: (p: ApiStorePiece) => void;
+  onOpen: (p: ApiStorePiece) => void;
+}) {
+  const lead = pieces[index];
+  const like = likeOf(likes, lead);
+  return (
+    <View style={styles.stage}>
+      <HangerCarousel items={pieces} index={index} onIndex={onIndex} onOpen={(i) => onOpen(pieces[i])} label={title} />
+      <View style={styles.stageInfo}>
+        <AppText variant="micro" color={colors.subtle} align="center">
           {lead.category.toUpperCase()}
         </AppText>
-        <AppText variant="title">{lead.title}</AppText>
-        <AppText variant="bodyLg" weight="semibold">
+        <AppText variant="title" align="center">
+          {lead.title}
+        </AppText>
+        <AppText variant="bodyLg" weight="semibold" align="center">
           {rupees(lead.price)}
         </AppText>
         {lead.description ? (
-          <AppText variant="sm" color={colors.muted} numberOfLines={4}>
+          <AppText variant="sm" color={colors.muted} numberOfLines={3} align="center">
             {lead.description}
           </AppText>
         ) : null}
-        <View style={styles.rowWrap}>
+        <View style={[styles.rowWrap, styles.centerRow]}>
           <Button size="sm" onPress={() => onOpen(lead)}>
             Quick view
           </Button>
           {lead.isDrapeReady ? (
-            <Button size="sm" variant="glass" icon={Shirt} onPress={() => drapePiece(lead, store.brand.name)}>
+            <Button size="sm" variant="glass" icon={Shirt} onPress={() => drapePiece(lead, brand)}>
               Drape it
             </Button>
           ) : null}
-          <Pressable onPress={() => onLike(lead)} accessibilityLabel={like.liked ? "Unlike" : "Like"} style={styles.roundBtn}>
+          <Pressable onPress={() => onLike(lead)} accessibilityLabel={like.liked ? "Unlike" : "Like"} style={[styles.roundBtn, like.liked && { borderColor: accent }]}>
             <AppText color={like.liked ? "#ff5c8a" : "#fff"}>{like.liked ? "♥" : "♡"}</AppText>
           </Pressable>
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.rail}>
-          {list.map((p, n) => (
-            <Pressable key={p.id} onPress={() => setSel(n)} accessibilityLabel={p.title} style={[styles.edThumb, n === sel ? { borderColor: accent, borderWidth: 2 } : styles.edThumbOff]}>
-              <Photo src={p.images[0]} style={StyleSheet.absoluteFill} />
-            </Pressable>
-          ))}
-        </ScrollView>
       </View>
     </View>
+  );
+}
+
+/** A Store Builder showcase section (pinned or featured) on the hanger rail. */
+function HangerSection({ pieces, title, brand, accent, likes, onLike, onOpen }: { pieces: ApiStorePiece[]; title: string; brand: string; accent: string; likes: LikeMap; onLike: (p: ApiStorePiece) => void; onOpen: (p: ApiStorePiece) => void }) {
+  const list = pieces.filter((p) => p.images[0]);
+  const [sel, setSel] = useState(0);
+  if (list.length === 0) return null;
+  return <HangerStage pieces={list} index={Math.min(sel, list.length - 1)} onIndex={setSel} title={title} brand={brand} accent={accent} likes={likes} onLike={onLike} onOpen={onOpen} />;
+}
+
+type Mark = (id: string) => { onLayout: (e: { nativeEvent: { layout: { y: number } } }) => void };
+
+/**
+ * The sections a brand arranged in its Store Builder, in its order (web BrandPage.LayoutSections).
+ * Product sections are rails (a two-column grid when there are many), launches reuse the drops
+ * strip, and videos play in a rail.
+ */
+function LayoutSections({
+  sections,
+  brand,
+  accent,
+  likes,
+  onLike,
+  onOpen,
+  collections,
+  onShop,
+  mark,
+}: {
+  sections: ApiStoreSection[];
+  brand: string;
+  accent: string;
+  likes: LikeMap;
+  onLike: (p: ApiStorePiece) => void;
+  onOpen: (p: ApiStorePiece) => void;
+  collections: string[];
+  onShop: (name: string) => void;
+  mark: Mark;
+}) {
+  return (
+    <>
+      {sections.map((sec) => {
+        if (sec.type === "launches" && sec.drops?.length) {
+          return (
+            <View key={sec.id} {...mark("drops")}>
+              <DropsStrip drops={sec.drops} collections={collections} accent={accent} onShop={onShop} />
+            </View>
+          );
+        }
+        if (sec.type === "videos" && sec.videos?.length) {
+          return (
+            <View key={sec.id} {...mark(`s-${sec.id}`)}>
+              <SectionTitle title={sec.title} />
+              <VideoRail videos={sec.videos} />
+            </View>
+          );
+        }
+        const pieces = sec.products ?? [];
+        if (pieces.length === 0) return null;
+        // The brand's showcase sections hang on the rail, like The Edit.
+        const hanger = (sec.type === "pinned" || sec.type === "featured") && pieces.filter((p) => p.images[0]).length >= 3;
+        return (
+          <View key={sec.id} {...mark(`s-${sec.id}`)}>
+            <SectionTitle icon={sec.type === "pinned" ? <Sparkles size={13} color={colors.subtle} /> : undefined} title={sec.title} />
+            {hanger ? (
+              <HangerSection pieces={pieces} title={sec.title} brand={brand} accent={accent} likes={likes} onLike={onLike} onOpen={onOpen} />
+            ) : pieces.length > 6 ? (
+              <View style={styles.sectionGrid}>
+                {pieces.map((p) => (
+                  <View key={p.id} style={styles.sectionCell}>
+                    <PieceCard piece={p} likes={likes} accent={accent} onLike={onLike} onOpen={onOpen} />
+                  </View>
+                ))}
+              </View>
+            ) : (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.rail}>
+                {pieces.map((p) => (
+                  <PieceCard key={p.id} piece={p} likes={likes} accent={accent} onLike={onLike} onOpen={onOpen} width={168} />
+                ))}
+              </ScrollView>
+            )}
+          </View>
+        );
+      })}
+    </>
   );
 }
 
@@ -541,15 +692,18 @@ const styles = StyleSheet.create({
   heroBottom: { padding: 16, gap: 16 },
   identity: { flexDirection: "row", alignItems: "flex-end", gap: 12 },
   gst: { borderRadius: radius.pill, backgroundColor: "rgba(255,255,255,0.1)", paddingHorizontal: 8, paddingVertical: 2 },
+  gstVerified: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: "rgba(52,211,153,0.15)" },
+  sectionGrid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  sectionCell: { width: "47.5%" },
   stats: { flexDirection: "row", flexWrap: "wrap", borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.1)", backgroundColor: "rgba(0,0,0,0.4)" },
   stat: { width: "50%", paddingHorizontal: 16, paddingVertical: 10, gap: 2 },
   navRow: { gap: 8, marginTop: -16 },
-  stage: { gap: 8, borderRadius: 24, borderWidth: 1, borderColor: "rgba(255,255,255,0.08)", backgroundColor: "#0e0f26", padding: 14 },
-  stageImage: { aspectRatio: 3 / 4, borderRadius: radius.card, overflow: "hidden", marginBottom: 6 },
+  stage: { gap: 14, borderRadius: 24, borderWidth: 1, borderColor: "rgba(255,255,255,0.08)", backgroundColor: "#0e0f26", paddingHorizontal: 6, paddingTop: 10, paddingBottom: 16 },
+  stageInfo: { gap: 6, alignItems: "center", paddingHorizontal: 10 },
+  centerRow: { justifyContent: "center", marginTop: 6 },
   roundBtn: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)", alignItems: "center", justifyContent: "center" },
   rail: { gap: 12, paddingRight: 4 },
-  edThumb: { width: 72, height: 96, borderRadius: radius.md, overflow: "hidden" },
-  edThumbOff: { borderWidth: 1, borderColor: "rgba(255,255,255,0.15)", opacity: 0.6 },
+
   cover: { width: 160, aspectRatio: 4 / 5, borderRadius: radius.card, overflow: "hidden", backgroundColor: "#0b0c22", borderWidth: 1, borderColor: "rgba(255,255,255,0.1)" },
   coverText: { position: "absolute", left: 10, right: 10, bottom: 10 },
   shopHead: { gap: 10 },
