@@ -34,6 +34,8 @@ const SORTS: { value: StoreSort; label: string }[] = [
   { value: "price_asc", label: "Price: low to high" },
   { value: "price_desc", label: "Price: high to low" },
 ];
+/** A store facet as dropdown options, led by its "no filter" choice. */
+const facetOptions = (all: string, items: { name: string; count: number }[]) => [{ value: "", label: all }, ...items.map((x) => ({ value: x.name, label: `${x.name} (${x.count})` }))];
 const SOCIAL_LABEL: Record<string, string> = { instagram: "Instagram", facebook: "Facebook", twitter: "X", youtube: "YouTube", tiktok: "TikTok", pinterest: "Pinterest" };
 const PAGE = 24;
 
@@ -359,35 +361,21 @@ function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
             </Pressable>
           ) : null}
         </View>
-        <View style={[styles.row, styles.bottomAlign]}>
-          <Select label="Sort pieces" value={filters.sort} options={SORTS} onChange={(v) => setFilters({ ...filters, sort: v as StoreSort })} style={styles.flex} />
-          <Chip label="In stock" selected={filters.inStock} onPress={() => setFilters({ ...filters, inStock: !filters.inStock })} />
+        <View style={styles.filterGrid}>
+          {facets.collections.length > 0 && (
+            <Select label="Collection" value={filters.collection} options={facetOptions("All collections", facets.collections)} onChange={(v) => setFilters({ ...filters, collection: v })} style={styles.filterCell} />
+          )}
+          {facets.categories.length > 1 && (
+            <Select label="Category" value={filters.category} options={facetOptions("All categories", facets.categories)} onChange={(v) => setFilters({ ...filters, category: v })} style={styles.filterCell} />
+          )}
+          {facets.occasions.length > 0 && (
+            <Select label="Occasion" value={filters.occasion} options={facetOptions("All occasions", facets.occasions)} onChange={(v) => setFilters({ ...filters, occasion: v })} style={styles.filterCell} />
+          )}
+          <Select label="Sort" value={filters.sort} options={SORTS} onChange={(v) => setFilters({ ...filters, sort: v as StoreSort })} style={styles.filterCell} />
         </View>
-        {facets.collections.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-            <Chip size="sm" label="All collections" selected={!filters.collection} onPress={() => setFilters({ ...filters, collection: "" })} />
-            {facets.collections.map((c) => (
-              <Chip key={c.name} size="sm" label={`${c.name}  ${c.count}`} selected={filters.collection === c.name} onPress={() => setFilters({ ...filters, collection: filters.collection === c.name ? "" : c.name })} />
-            ))}
-          </ScrollView>
-        )}
-        {facets.categories.length > 1 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-            <Chip size="sm" label="All" selected={!filters.category} onPress={() => setFilters({ ...filters, category: "" })} />
-            {facets.categories.map((c) => (
-              <Chip key={c.name} size="sm" label={`${c.name}  ${c.count}`} selected={filters.category === c.name} onPress={() => setFilters({ ...filters, category: filters.category === c.name ? "" : c.name })} />
-            ))}
-          </ScrollView>
-        )}
-        {facets.occasions.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-            {facets.occasions.map((o) => (
-              <Chip key={o.name} size="sm" label={`${o.name}  ${o.count}`} selected={filters.occasion === o.name} onPress={() => setFilters({ ...filters, occasion: filters.occasion === o.name ? "" : o.name })} />
-            ))}
-          </ScrollView>
-        )}
         {current && !current.error && current.total !== null ? (
           <View style={styles.row}>
+            <Chip size="sm" label="In stock" selected={filters.inStock} onPress={() => setFilters({ ...filters, inStock: !filters.inStock })} />
             <AppText variant="xs" color={colors.muted}>
               {current.total.toLocaleString("en-IN")} {current.total === 1 ? "piece" : "pieces"}
             </AppText>
@@ -680,7 +668,8 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   flexShrink: { flexShrink: 1 },
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
-  bottomAlign: { alignItems: "flex-end" },
+  filterGrid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  filterCell: { flexGrow: 1, flexBasis: "45%", minWidth: 0 },
   rowWrap: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   list: { paddingHorizontal: GUTTER },
   gridRow: { gap: 12, marginBottom: 12 },
@@ -709,7 +698,6 @@ const styles = StyleSheet.create({
   shopHead: { gap: 10 },
   search: { height: 44, flexDirection: "row", alignItems: "center", gap: 8, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)", backgroundColor: "rgba(255,255,255,0.04)", paddingHorizontal: 14 },
   searchInput: { flex: 1, color: colors.ink, fontFamily: fonts.regular, fontSize: 14 },
-  chipRow: { gap: 8, paddingRight: 4 },
   footerWrap: { gap: 24 },
   moreRow: { minHeight: 56, alignItems: "center", justifyContent: "center" },
   about: { gap: 12, borderRadius: radius.panel, borderWidth: 1, borderColor: "rgba(255,255,255,0.08)", backgroundColor: "rgba(255,255,255,0.03)", padding: 16 },
