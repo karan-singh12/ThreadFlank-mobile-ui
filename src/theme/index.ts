@@ -28,13 +28,6 @@ export const GUTTER = 16;
 export const TAB_BAR_HEIGHT = 64;
 
 export const shadows = {
-  primaryGlow: {
-    shadowColor: "#000",
-    shadowOpacity: 0.22,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 3,
-  },
   card: {
     shadowColor: "#000",
     shadowOpacity: 0.45,

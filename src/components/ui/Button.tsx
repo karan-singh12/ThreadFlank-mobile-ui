@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { Pressable } from "@/components/ui/Pressable";
-import { colors, gradients, radius, shadows } from "@/theme";
+import { colors, gradients, radius } from "@/theme";
 import { AppText } from "./AppText";
 
 export type ButtonVariant = "primary" | "light" | "ghost" | "danger" | "glass";
@@ -76,7 +76,6 @@ export function Button({
         styles.base,
         { height: HEIGHT[size] },
         fullWidth && styles.full,
-        variant === "primary" && styles.primaryShadow,
         variant === "ghost" && styles.ghost,
         variant === "danger" && styles.danger,
         variant === "glass" && styles.glass,
@@ -102,13 +101,6 @@ export function Button({
 const styles = StyleSheet.create({
   base: { borderRadius: radius.pill, overflow: "hidden", alignSelf: "flex-start" },
   full: { alignSelf: "stretch" },
-  primaryShadow: {
-    shadowColor: "#000",
-    shadowOpacity: 0.25,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 3,
-  },
   fill: { flex: 1, borderRadius: radius.pill, justifyContent: "center" },
   primaryRim: { borderWidth: 1, borderColor: "rgba(127,98,246,0.45)" },
   lightRim: { borderWidth: 1, borderColor: "rgba(255,255,255,0.9)" },

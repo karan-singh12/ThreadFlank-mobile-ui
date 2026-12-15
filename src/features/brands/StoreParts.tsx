@@ -12,6 +12,9 @@ import { useAuth } from "@/features/auth/AuthProvider";
 import { discoverApi, type ApiShowcaseDrop, type ApiStorePiece } from "@/features/discover/api";
 import { API_BASE_URL, WEB_ORIGIN } from "@/lib/api/config";
 import { colors, radius } from "@/theme";
+import { SizeAvailability, SizeChartToggle, StockLine, stockBadge } from "./PieceDetails";
+import { AskBrand, PieceReviews } from "./StoreCommunity";
+import { OfferBadge, PieceOffer } from "./StoreOffers";
 
 // Same helpers as the web store page (User-Panel/src/features/brands/BrandPage.tsx).
 export const rupees = (n: number | null | undefined) => (n && n > 0 ? `₹${n.toLocaleString("en-IN")}` : "Price at store");
@@ -72,10 +75,11 @@ export function PieceCard({ piece, likes, accent, onLike, onOpen, width }: { pie
               </AppText>
             </View>
           )}
-          {!piece.inStock && (
+          <OfferBadge pieceId={piece.id} accent={accent} />
+          {stockBadge(piece) && (
             <View style={styles.badge}>
               <AppText variant="micro" color="#f6c453">
-                Out of stock
+                {stockBadge(piece)}
               </AppText>
             </View>
           )}
@@ -162,9 +166,13 @@ export function QuickViewSheet({ piece, brand, slug, likes, accent, onLike, onCl
           </AppText>
         ) : null}
       </View>
-      <AppText variant="xs" color={piece.inStock ? "#6ee7b7" : "#f6c453"}>
-        {piece.inStock ? "In stock" : "Out of stock right now"}
-      </AppText>
+      <StockLine piece={piece} />
+      <PieceOffer pieceId={piece.id} accent={accent} />
+      {piece.fabric || piece.pattern ? (
+        <AppText variant="xs" color={colors.subtle}>
+          {[piece.fabric && `Fabric: ${piece.fabric}`, piece.pattern && `Pattern: ${piece.pattern}`].filter(Boolean).join(" · ")}
+        </AppText>
+      ) : null}
       {piece.description ? (
         <AppText variant="sm" color={colors.muted}>
           {piece.description}
@@ -181,16 +189,8 @@ export function QuickViewSheet({ piece, brand, slug, likes, accent, onLike, onCl
           ))}
         </View>
       )}
-      {piece.sizes.length > 0 && (
-        <AppText variant="xs" color={colors.subtle}>
-          Sizes: <AppText variant="xs">{piece.sizes.join(" · ")}</AppText>
-        </AppText>
-      )}
-      {piece.colors.length > 0 && (
-        <AppText variant="xs" color={colors.subtle}>
-          Colours: <AppText variant="xs">{piece.colors.join(" · ")}</AppText>
-        </AppText>
-      )}
+      {piece.sizes.length > 0 || piece.colors.length > 0 || (piece.variants?.length ?? 0) > 0 ? <SizeAvailability piece={piece} /> : null}
+      <SizeChartToggle chart={piece.sizeChart} fitNotes={piece.fitNotes} />
       <View style={styles.qvActions}>
         {piece.isDrapeReady && piece.images[0] ? (
           <Button
@@ -229,7 +229,11 @@ export function QuickViewSheet({ piece, brand, slug, likes, accent, onLike, onCl
             Link copied
           </AppText>
         ) : null}
+        <View style={styles.row}>
+          <AskBrand slug={slug} brand={brand} productId={piece.id} label="Ask about this piece" />
+        </View>
       </View>
+      <PieceReviews productId={piece.id} />
     </Sheet>
   );
 }

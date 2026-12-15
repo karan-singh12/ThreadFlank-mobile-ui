@@ -99,6 +99,9 @@ export default function CreditsScreen() {
         </AppText>
       </GlassCard>
 
+      {catalogueQuery.data?.paymentsMode === "sandbox" ? (
+        <Notice>Test mode: online payments aren’t connected yet. Paying opens a test checkout, no money moves, and the credits are added straight away.</Notice>
+      ) : null}
       {notice ? <Notice tone={notice.tone}>{notice.text}</Notice> : null}
 
       <OfferCard

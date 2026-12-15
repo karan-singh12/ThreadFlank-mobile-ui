@@ -1,3 +1,4 @@
+import type { ApiStorePiece } from "@/features/discover/api";
 import { apiRequest } from "@/lib/api/client";
 import { ENDPOINTS } from "@/lib/api/endpoints";
 
@@ -237,7 +238,7 @@ export const socialApi = {
     return (await apiRequest<EventDetail>(ENDPOINTS.events.plan(id, planId), { method: "PUT", token, body })).data;
   },
   async suggestPlan(token: string, id: string, planId: string) {
-    return (await apiRequest<{ raw: string; outfits: { outfits?: unknown[] } | null }>(ENDPOINTS.events.suggest(id, planId), { method: "POST", token, timeoutMs: 120_000 })).data;
+    return (await apiRequest<{ raw: string; outfits: { outfits?: unknown[] } | null; brandPicks?: { occasion: string; pieces: (ApiStorePiece & { brand: { name: string; slug: string } })[] } | null }>(ENDPOINTS.events.suggest(id, planId), { method: "POST", token, timeoutMs: 120_000 })).data;
   },
   async setGrwm(token: string, id: string, live: boolean) {
     return (await apiRequest<{ groupId: string; live: boolean }>(ENDPOINTS.events.grwm(id), { method: "POST", token, body: { live } })).data;

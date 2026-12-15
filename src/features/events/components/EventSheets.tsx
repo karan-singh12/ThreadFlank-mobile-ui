@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
 import { Pressable } from "@/components/ui/Pressable";
 import { AppText } from "@/components/ui/AppText";
 import { Notice } from "@/components/ui/Notice";
@@ -103,9 +103,12 @@ export function SuggestionsSheet({ open, eventId, planId, onClose }: { open: boo
           </AppText>
         </View>
       ) : outfits.length === 0 ? (
-        <AppText variant="sm" color={colors.subtle}>
-          {query.data?.raw}
-        </AppText>
+        <>
+          <AppText variant="sm" color={colors.subtle}>
+            {query.data?.raw}
+          </AppText>
+          <BrandPicks picks={query.data?.brandPicks ?? null} onOpen={onClose} />
+        </>
       ) : (
         <>
           {outfits.map((o, i) => (
@@ -153,13 +156,53 @@ export function SuggestionsSheet({ open, eventId, planId, onClose }: { open: boo
           <AppText variant="xs" color={colors.muted}>
             Drape a piece, save the look, then pick it for this event.
           </AppText>
+          <BrandPicks picks={query.data?.brandPicks ?? null} onOpen={onClose} />
         </>
       )}
     </Sheet>
   );
 }
 
+type Picks = Awaited<ReturnType<typeof socialApi.suggestPlan>>["brandPicks"];
+
+/** Brand pieces tagged for this occasion, to fill what the wardrobe is missing (web EventDetailView.BrandPicks). */
+function BrandPicks({ picks, onOpen }: { picks: Picks; onOpen: () => void }) {
+  if (!picks || picks.pieces.length === 0) return null;
+  return (
+    <View style={styles.picks} accessibilityLabel={`From brands for ${picks.occasion}`}>
+      <AppText variant="label" color={colors.subtle}>
+        From brands for {picks.occasion}
+      </AppText>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.picksRow}>
+        {picks.pieces.map((p) => (
+          <Pressable
+            key={p.id}
+            onPress={() => {
+              onOpen();
+              router.push({ pathname: "/brand/[slug]", params: { slug: p.brand.slug } });
+            }}
+            accessibilityLabel={`${p.title} by ${p.brand.name}`}
+            style={styles.pick}
+          >
+            <View style={styles.pickImage}>{p.images[0] ? <Photo src={p.images[0]} alt={p.title} style={StyleSheet.absoluteFill} /> : null}</View>
+            <AppText variant="micro" numberOfLines={1}>
+              {p.title}
+            </AppText>
+            <AppText variant="micro" color={colors.subtle} numberOfLines={1}>
+              {p.brand.name}
+            </AppText>
+          </Pressable>
+        ))}
+      </ScrollView>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  picks: { gap: 8, borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.08)", paddingTop: 12 },
+  picksRow: { gap: 8 },
+  pick: { width: 96, gap: 2 },
+  pickImage: { aspectRatio: 3 / 4, borderRadius: radius.md, overflow: "hidden", backgroundColor: "rgba(255,255,255,0.05)" },
   noticeBody: { gap: 4 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   look: { width: "31%", borderRadius: radius.md, overflow: "hidden", borderWidth: 1, borderColor: colors.line },

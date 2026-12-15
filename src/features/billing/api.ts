@@ -8,10 +8,12 @@ import { queryKeys } from "@/lib/queryKeys";
 // Credits: every generated image costs 1; packs are bought on the web (Razorpay checkout).
 
 export type CreditPack = { id: string; name: string; description: string | null; price: number; credits: number; featured: boolean };
-export type Catalogue = { paymentsEnabled: boolean; currency: string; freeCredits: number; videoCost: number; packs: CreditPack[] };
-export type Wallet = { balance: number; freeCredits: number; imageCost: number; videoCost: number; paymentsEnabled: boolean };
+/** sandbox = Razorpay is not connected yet: buying opens a test checkout and no money moves. */
+export type PaymentsMode = "live" | "test" | "sandbox" | null;
+export type Catalogue = { paymentsEnabled: boolean; paymentsMode?: PaymentsMode; currency: string; freeCredits: number; videoCost: number; packs: CreditPack[] };
+export type Wallet = { balance: number; freeCredits: number; imageCost: number; videoCost: number; paymentsEnabled: boolean; paymentsMode?: PaymentsMode };
 export type CreditTransaction = { id: string; delta: number; balanceAfter: number; reason: string; note: string | null; createdAt: string };
-export type CheckoutOrder = { orderId: string; amount: number; currency: string; keyId: string; pack: CreditPack };
+export type CheckoutOrder = { orderId: string; amount: number; currency: string; keyId: string; sandbox?: boolean; pack: CreditPack };
 
 export const billingApi = {
   async catalogue() {

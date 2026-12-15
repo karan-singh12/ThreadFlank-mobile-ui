@@ -30,6 +30,31 @@ export interface ApiShowcaseProduct {
   hasBuyLink: boolean;
   featured: boolean;
   newDrop: boolean;
+  /** "low" shows as "Only N left"; the count is shared only then. */
+  stockState?: "in" | "low" | "out";
+  stockLeft?: number;
+  /** Sizes and colours with availability (no stock numbers). */
+  variants?: ApiPieceVariant[];
+  sizeChart?: ApiSizeChart;
+  fitNotes?: string;
+  fabric?: string;
+  pattern?: string;
+}
+
+export interface ApiPieceVariant {
+  size: string;
+  color: string;
+  colorHex?: string;
+  price?: number;
+  available: boolean;
+  low: boolean;
+}
+
+/** The first column is the size; the rest are measurements in `unit`. */
+export interface ApiSizeChart {
+  unit: "in" | "cm";
+  columns: string[];
+  rows: string[][];
 }
 
 export interface ApiShowcaseDrop {
@@ -104,6 +129,8 @@ export interface ApiStore {
     followers: number;
     following: boolean;
     gstRegistered?: boolean;
+    /** Threadflank checked the GST number on the GST portal. */
+    gstVerified?: boolean;
     announcementText: string;
     flagshipAddress: string;
     isOnlineOnly: boolean;
@@ -115,6 +142,145 @@ export interface ApiStore {
   showcase: { pieces: ApiStorePiece[]; isFallback: boolean };
   newIn: ApiStorePiece[];
   drops: ApiShowcaseDrop[];
+  /** The brand's own arrangement from its Store Builder. Null (or missing) shows the standard page. */
+  layout?: ApiStoreLayout | null;
+}
+
+// ─── Store Builder, rankings, launches, campaigns and brand community (same as web) ───
+
+export type ApiStoreSectionType = "pinned" | "featured" | "new_arrivals" | "bestsellers" | "collection" | "occasion" | "category" | "launches" | "videos";
+
+export interface ApiStoreVideo {
+  id: string;
+  kind: "reel" | "clip";
+  url: string;
+  title: string;
+  aspectRatio: string;
+  poster?: string;
+}
+
+/** One section the brand placed on its store, already filled with live pieces, drops or videos. */
+export interface ApiStoreSection {
+  id: string;
+  type: ApiStoreSectionType;
+  title: string;
+  products?: ApiStorePiece[];
+  drops?: ApiShowcaseDrop[];
+  videos?: ApiStoreVideo[];
+}
+
+export interface ApiStoreLayout {
+  sections: ApiStoreSection[];
+  coverVideo: string | null;
+}
+
+export interface ApiRankedBrandCard {
+  id: string;
+  name: string;
+  slug: string;
+  logo: string;
+}
+
+export interface ApiRankedBrand {
+  rank: number;
+  score: number;
+  brand: ApiRankedBrandCard & { category: string; isVerified: boolean };
+}
+
+export interface ApiMostDraped {
+  drapes: number;
+  piece: ApiStorePiece;
+  brand: ApiRankedBrandCard;
+}
+
+export interface ApiPoll {
+  total: number;
+  myVote: number | null;
+  options: { label: string; votes: number; share: number }[];
+  endsAt?: string | null;
+  open?: boolean;
+}
+
+export interface ApiBrandUpdate {
+  id: string;
+  kind: "UPDATE" | "POLL";
+  body: string;
+  media: string[];
+  publishedAt: string;
+  poll: ApiPoll | null;
+}
+
+export interface ApiBrandThreadSummary {
+  id: string;
+  brand: { name: string; slug: string; logo: string };
+  unread: number;
+  status: "OPEN" | "CLOSED";
+  lastMessageAt: string;
+  last: { body: string; fromBrand: boolean } | null;
+}
+
+export interface ApiBrandThread {
+  id: string;
+  status: "OPEN" | "CLOSED";
+  brand: { name: string; slug: string; logo: string };
+  messages: { id: string; fromBrand: boolean; body: string; at: string }[];
+}
+
+export interface ApiReviews {
+  average: number | null;
+  count: number;
+  canReview: boolean;
+  mine: string | null;
+  items: { id: string; by: string; rating: number; body: string | null; brandReply: string | null; at: string }[];
+}
+
+export interface ApiCampaign {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  occasion: string;
+  bannerUrl: string;
+  startsAt: string;
+  endsAt: string;
+  status: "upcoming" | "live" | "ended";
+  brands: number;
+}
+
+export interface ApiCampaignPage {
+  campaign: ApiCampaign;
+  pieces: (ApiStorePiece & { brand: ApiRankedBrandCard })[];
+}
+
+export interface ApiLaunchCard {
+  id: string;
+  title: string;
+  collectionName: string;
+  launchDate: string;
+  bannerUrl: string;
+  teaserUrl: string;
+  waitlistCount: number;
+  brand: ApiRankedBrandCard;
+}
+
+export interface ApiLaunchPage {
+  drop: { id: string; title: string; collectionName: string; description: string; launchDate: string; bannerUrl: string; teaserUrl: string; waitlistCount: number; launched: boolean; joined: boolean };
+  brand: ApiRankedBrandCard & { themeAccent: string };
+  pieces: ApiStorePiece[];
+}
+
+/** A discount code or flash sale running on a brand's store. */
+export type ApiOffer = { id: string; kind: "COUPON" | "FLASH_SALE"; title: string; code: string | null; label: string; productIds: string[]; endsAt: string };
+
+export type ApiShopperLook = { id: string; imageUrl: string; caption: string | null; by: string };
+
+/** Empty list instead of an error, for rows that simply hide when there is nothing to show. */
+async function listOr<T>(path: string, token?: string | null): Promise<T[]> {
+  try {
+    return (await apiRequest<T[]>(path, { token: token ?? undefined })).data ?? [];
+  } catch {
+    return [];
+  }
 }
 
 export type StoreSort = "new" | "price_asc" | "price_desc" | "featured";
@@ -382,5 +548,67 @@ export const discoverApi = {
 
   async recordStoryView(token: string, storyId: string) {
     await apiRequest<unknown>(ENDPOINTS.discover.storyView(storyId), { method: "POST", token }).catch(() => undefined);
+  },
+
+  // ── Rankings (earned only; sponsored placement is the spotlight) ──
+  async rankedBrands(limit = 20): Promise<ApiRankedBrand[]> {
+    try {
+      return (await apiRequest<{ month: string; items: ApiRankedBrand[] }>(`${ENDPOINTS.discover.rankedBrands}?limit=${limit}`)).data?.items ?? [];
+    } catch {
+      return [];
+    }
+  },
+  mostDraped: (days: 7 | 30 = 7, limit = 20) => listOr<ApiMostDraped>(`${ENDPOINTS.discover.mostDraped}?days=${days}&limit=${limit}`),
+
+  // ── Launches and campaigns ──
+  async latestLaunches(): Promise<{ live: ApiLaunchCard[]; upcoming: ApiLaunchCard[] }> {
+    try {
+      return (await apiRequest<{ live: ApiLaunchCard[]; upcoming: ApiLaunchCard[] }>(ENDPOINTS.discover.latestLaunches)).data ?? { live: [], upcoming: [] };
+    } catch {
+      return { live: [], upcoming: [] };
+    }
+  },
+  /** A launch page: countdown before launch, the collection after. */
+  async launch(dropId: string, token?: string | null): Promise<ApiLaunchPage> {
+    return (await apiRequest<ApiLaunchPage>(ENDPOINTS.discover.launch(dropId), { token: token ?? undefined })).data;
+  },
+  campaigns: () => listOr<ApiCampaign>(ENDPOINTS.discover.campaigns),
+  async campaign(slug: string, token?: string | null): Promise<ApiCampaignPage> {
+    return (await apiRequest<ApiCampaignPage>(ENDPOINTS.discover.campaign(slug), { token: token ?? undefined })).data;
+  },
+
+  // ── Offers ──
+  brandOffers: (slug: string) => listOr<ApiOffer>(`/brands/${encodeURIComponent(slug)}/offers`),
+  async offerCopied(id: string) {
+    await apiRequest(`/brands/offers/${encodeURIComponent(id)}/copied`, { method: "POST" }).catch(() => undefined);
+  },
+
+  // ── Brand community ──
+  brandUpdates: (slug: string, token?: string | null) => listOr<ApiBrandUpdate>(`/brands/${encodeURIComponent(slug)}/updates`, token),
+  followingUpdates: (token: string) => listOr<ApiBrandUpdate & { brand: ApiRankedBrandCard }>("/brands/following/updates", token),
+  async vote(token: string, updateId: string, option: number): Promise<ApiPoll> {
+    return (await apiRequest<ApiPoll>(`/brands/updates/${updateId}/vote`, { method: "POST", token, body: { option } })).data;
+  },
+  async askBrand(token: string, slug: string, body: string, productId?: string): Promise<ApiBrandThread> {
+    return (await apiRequest<ApiBrandThread>(`/brands/${encodeURIComponent(slug)}/ask`, { method: "POST", token, body: { body, ...(productId ? { productId } : {}) } })).data;
+  },
+  async myBrandThreads(token: string): Promise<ApiBrandThreadSummary[]> {
+    return (await apiRequest<ApiBrandThreadSummary[]>("/brands/inbox/mine", { token })).data ?? [];
+  },
+  async brandThread(token: string, id: string): Promise<ApiBrandThread> {
+    return (await apiRequest<ApiBrandThread>(`/brands/inbox/${id}`, { token })).data;
+  },
+  async replyBrandThread(token: string, id: string, body: string): Promise<ApiBrandThread> {
+    return (await apiRequest<ApiBrandThread>(`/brands/inbox/${id}/reply`, { method: "POST", token, body: { body } })).data;
+  },
+  async pieceReviews(productId: string, token?: string | null): Promise<ApiReviews> {
+    return (await apiRequest<ApiReviews>(`/brands/products/${productId}/reviews`, { token: token ?? undefined })).data;
+  },
+  async reviewPiece(token: string, productId: string, rating: number, body?: string): Promise<ApiReviews> {
+    return (await apiRequest<ApiReviews>(`/brands/products/${productId}/reviews`, { method: "POST", token, body: { rating, ...(body?.trim() ? { body: body.trim() } : {}) } })).data;
+  },
+  shopperLooks: (slug: string) => listOr<ApiShopperLook>(`/brands/${encodeURIComponent(slug)}/looks`),
+  async sendLook(token: string, slug: string, lookId: string, caption: string, showName: boolean): Promise<{ id: string; status: string }> {
+    return (await apiRequest<{ id: string; status: string }>(`/brands/${encodeURIComponent(slug)}/looks`, { method: "POST", token, body: { lookId, caption: caption.trim() || undefined, showName } })).data;
   },
 };

@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Bell, ChevronDown } from "lucide-react-native";
+import { Bell } from "lucide-react-native";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Pressable } from "@/components/ui/Pressable";
@@ -51,7 +51,6 @@ export function AppHeader() {
           style={({ pressed }) => [styles.profile, (pressed || menuOpen) && styles.profileActive]}
         >
           <Avatar name={displayName(user)} src={user?.avatar} size={34} />
-          <ChevronDown size={16} color={colors.muted} />
         </Pressable>
       </View>
 
@@ -64,19 +63,18 @@ const styles = StyleSheet.create({
   bar: { height: 64, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: GUTTER },
   brand: { flexDirection: "row", alignItems: "center", gap: 10 },
   actions: { flexDirection: "row", alignItems: "center", gap: 8 },
+  // Just the avatar in a ring, same as the web header's account button.
   profile: {
+    width: 40,
     height: 40,
-    flexDirection: "row",
     alignItems: "center",
-    gap: 6,
-    padding: 2,
-    paddingRight: 10,
+    justifyContent: "center",
     borderRadius: 20,
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.15)",
     backgroundColor: "rgba(11,11,30,0.8)",
   },
-  profileActive: { borderColor: "rgba(127,98,246,0.6)" },
+  profileActive: { borderColor: "rgba(127,98,246,0.6)", transform: [{ scale: 1.05 }] },
   badge: {
     minWidth: 16,
     height: 16,
