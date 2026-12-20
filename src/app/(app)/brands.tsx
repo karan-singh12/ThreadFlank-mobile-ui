@@ -8,18 +8,17 @@ import { Screen } from "@/components/layout/Screen";
 import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
-import { GradientText } from "@/components/ui/GradientText";
 import { Photo } from "@/components/ui/Photo";
 import { Select } from "@/components/ui/Select";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { EmptyState } from "@/components/ui/States";
-import { AppHeader } from "@/features/app/AppHeader";
+import { StackHeader } from "@/components/layout/StackHeader";
 import { BrandBanner, BrandLogo, brandAccent, monogram } from "@/features/brands/BrandVisuals";
 import { discoverApi, type ApiBrandCard, type ApiSpotlight, type DirectorySort } from "@/features/discover/api";
 import { errorMessage } from "@/lib/api/client";
 import { colors, fonts, GUTTER, radius } from "@/theme";
 
-// Same directory as the web's /brands page (User-Panel/src/features/brands/BrandsView.tsx).
+// Same directory as the web's /brands page (User-Panel/src/features/brands/BrandsView.tsx), opened from Discover.
 const PAGE_SIZE = 24;
 const SORTS: { value: DirectorySort; label: string }[] = [
   { value: "featured", label: "Featured" },
@@ -98,15 +97,6 @@ export default function BrandsScreen() {
 
   const header = (
     <View style={styles.header}>
-      <View style={styles.titleBlock}>
-        <AppText variant="label" color={colors.cyan}>
-          BRANDS
-        </AppText>
-        <GradientText variant="h2">Every house, on you first</GradientText>
-        <AppText variant="sm" color={colors.muted}>
-          Step into a brand&apos;s store and drape any piece on your own selfie before you buy.
-        </AppText>
-      </View>
 
       <View style={styles.search}>
         <Search size={16} color={colors.muted} />
@@ -186,7 +176,7 @@ export default function BrandsScreen() {
   );
 
   return (
-    <Screen header={<AppHeader />} scroll={false} padded={false} tabBar>
+    <Screen header={<StackHeader title="All brands" />} scroll={false} padded={false}>
       <FlatList
         data={current?.items ?? []}
         keyExtractor={(b) => b.id}
@@ -321,7 +311,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 6 },
   list: { paddingHorizontal: GUTTER, paddingBottom: 120 },
   header: { gap: 14, paddingTop: 8, paddingBottom: 16 },
-  titleBlock: { gap: 6 },
   search: { height: 48, flexDirection: "row", alignItems: "center", gap: 8, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)", backgroundColor: "rgba(255,255,255,0.04)", paddingHorizontal: 16 },
   searchInput: { flex: 1, color: colors.ink, fontFamily: fonts.regular, fontSize: 14 },
   spotlight: { gap: 10, borderRadius: 22, borderWidth: 1, borderColor: "rgba(255,255,255,0.08)", backgroundColor: "rgba(255,255,255,0.03)", padding: 14 },

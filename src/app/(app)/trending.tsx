@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { Flame, Heart, MessageCircle, Sparkles } from "lucide-react-native";
+import { Heart, MessageCircle, Sparkles } from "lucide-react-native";
 import { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Pressable } from "@/components/ui/Pressable";
@@ -8,7 +8,6 @@ import { Screen } from "@/components/layout/Screen";
 import { StackHeader } from "@/components/layout/StackHeader";
 import { AppText } from "@/components/ui/AppText";
 import { Chip } from "@/components/ui/Chip";
-import { GradientText } from "@/components/ui/GradientText";
 import { Photo } from "@/components/ui/Photo";
 import { SkeletonGrid } from "@/components/ui/Skeleton";
 import { useAuth } from "@/features/auth/AuthProvider";
@@ -40,16 +39,6 @@ export default function TrendingScreen() {
 
   return (
     <Screen header={<StackHeader title="Trending" />} onRefresh={() => void query.refetch()} refreshing={query.isRefetching}>
-      <View style={styles.titleBlock}>
-        <View style={styles.titleRow}>
-          <Flame size={28} color="#fcd34d" />
-          <GradientText variant="h2">Trending now</GradientText>
-        </View>
-        <AppText variant="sm" color={colors.muted}>
-          The drops people are liking, discussing and draping this week.
-        </AppText>
-      </View>
-
       {categories.length > 0 && (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           {[["All", ranked.length] as [string, number], ...categories].map(([c, n]) => (
@@ -116,8 +105,6 @@ export default function TrendingScreen() {
 }
 
 const styles = StyleSheet.create({
-  titleBlock: { gap: 6 },
-  titleRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   chips: { gap: 8 },
   empty: { marginTop: 32 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },

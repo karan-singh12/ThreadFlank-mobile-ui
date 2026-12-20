@@ -195,6 +195,8 @@ export function useDynamicDiscover(token?: string | null) {
   }, [loading, spotlight, brandsDirectory]);
   const biddingWinners = promoted.brands;
 
+  const discoverOutfits = useMemo<ShelfOutfit[]>(() => apiPosts.map((p) => mapApiPostToShelfOutfit(p)), [apiPosts]);
+
   // Build dynamic Shelves from API posts
   const shelves = useMemo<DiscoverShelf[]>(() => {
     if (loading) return [];
@@ -342,6 +344,9 @@ export function useDynamicDiscover(token?: string | null) {
     shelves,
     categories,
     apiPostsCount: apiPosts.length,
+    /** Every post as an outfit, newest first, and the raw catalog previews: the Discover rows are built from these (shelves.ts). */
+    outfits: discoverOutfits,
+    showcase,
     apiBrandsCount: showcase.length,
     refetch,
   };

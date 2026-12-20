@@ -11,6 +11,7 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { brand } from "@/data/app-content";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { displayName } from "@/features/auth/types";
+import { useUnreadChats } from "@/features/messages/hooks";
 import { useNotifications } from "@/features/notifications/hooks";
 import { colors, GUTTER } from "@/theme";
 import { AccountSheet } from "./AccountSheet";
@@ -19,6 +20,8 @@ import { AccountSheet } from "./AccountSheet";
 export function AppHeader() {
   const { user } = useAuth();
   const { unread } = useNotifications();
+  // Messages has no tab: its unread count shows on the avatar, as on the web.
+  const unreadChats = useUnreadChats();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -47,10 +50,11 @@ export function AppHeader() {
         <Pressable
           onPress={() => setMenuOpen(true)}
           accessibilityRole="button"
-          accessibilityLabel="Account menu"
+          accessibilityLabel={unreadChats ? `Account menu, ${unreadChats} unread messages` : "Account menu"}
           style={({ pressed }) => [styles.profile, (pressed || menuOpen) && styles.profileActive]}
         >
           <Avatar name={displayName(user)} src={user?.avatar} size={34} />
+          {unreadChats > 0 && <View style={styles.chatDot} />}
         </Pressable>
       </View>
 
@@ -85,4 +89,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   badgeText: { fontSize: 10, lineHeight: 12 },
+  chatDot: { position: "absolute", top: 0, right: 0, width: 11, height: 11, borderRadius: 6, backgroundColor: colors.accentBright, borderWidth: 2, borderColor: colors.canvas },
 });
