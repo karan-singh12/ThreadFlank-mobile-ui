@@ -22,7 +22,6 @@ import { AddItemSheet } from "@/features/wardrobe/components/AddItemSheet";
 import { InsightsPanel } from "@/features/wardrobe/components/InsightsPanel";
 import { ItemCard } from "@/features/wardrobe/components/ItemCard";
 import { ItemDetailSheet } from "@/features/wardrobe/components/ItemDetailSheet";
-import { OccasionPlanner } from "@/features/wardrobe/components/OccasionPlanner";
 import { PriceSheet } from "@/features/wardrobe/components/PriceSheet";
 import { TodayStyleWidget } from "@/features/wardrobe/components/TodayStyleWidget";
 import { workspaceApi, type WardrobeItem } from "@/features/workspace/api";
@@ -30,10 +29,9 @@ import { useWardrobe, useWardrobeCache } from "@/features/workspace/hooks";
 import { errorMessage } from "@/lib/api/client";
 import { colors, fonts, gradients, GUTTER, radius, TAB_BAR_HEIGHT } from "@/theme";
 
-// Same three sections as the web's Wardrobe page (User-Panel/src/features/wardrobe/WardrobeView.tsx).
+// Same sections as the web's Wardrobe page (User-Panel/src/features/wardrobe/WardrobeView.tsx); the planner is its own tab.
 const TABS = [
   { id: "items", label: "My Wardrobe" },
-  { id: "planner", label: "Outfit Planner" },
   { id: "insights", label: "Insights" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -43,7 +41,6 @@ export default function WardrobeScreen() {
   const params = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>(TABS.some((t) => t.id === params.tab) ? (params.tab as Tab) : "items");
   const bottom = TAB_BAR_HEIGHT + insets.bottom + 16;
-  const wardrobe = useWardrobe();
 
   const tabs = <TabSwitch value={tab} onChange={setTab} options={TABS} />;
 
@@ -53,16 +50,6 @@ export default function WardrobeScreen() {
         <View style={styles.stack}>
           {tabs}
           <InsightsPanel />
-        </View>
-      </Screen>
-    );
-  }
-  if (tab === "planner") {
-    return (
-      <Screen header={<AppHeader />} tabBar keyboard>
-        <View style={styles.stack}>
-          {tabs}
-          <OccasionPlanner items={wardrobe.data ?? []} />
         </View>
       </Screen>
     );

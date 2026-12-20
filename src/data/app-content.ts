@@ -23,19 +23,22 @@ export type NavIcon =
   | "flame"
   | "scissors"
   | "lock"
-  | "bell";
+  | "bell"
+  | "feed"
+  | "planner";
 
 export const appNav = {
   /** Bottom tab bar. */
   tabs: [
     { id: "discover", label: "Discover", icon: "compass" },
-    { id: "brands", label: "Brands", icon: "store" },
+    { id: "feed", label: "Feed", icon: "feed" },
     { id: "drape", label: "Drape", icon: "shirt" },
     { id: "wardrobe", label: "Wardrobe", icon: "layers" },
-    { id: "messages", label: "Messages", icon: "message" },
+    { id: "planner", label: "Planner", icon: "planner" },
   ] as const,
   /** Account menu entries for the signed-in person. */
   account: [
+    { id: "messages", label: "Messages", href: "/messages", icon: "message" },
     { id: "saved", label: "Saved looks", href: "/saved", icon: "bookmark" },
     { id: "profile", label: "Profile", href: "/profile", icon: "user" },
     { id: "circle", label: "Twin circle", href: "/profile?tab=circle", icon: "users" },

@@ -51,10 +51,10 @@ export function mapApiPost(apiPost: ApiBrandPost): BrandPost {
     likes: apiPost.likesCount || 0,
     liked: apiPost.likedByMe || false,
     saved: apiPost.savedByMe || false,
-    tags: (apiPost.taggedProducts || []).map((t) => ({
-      name: t.name,
-      price: t.price ? (t.price.startsWith("$") || t.price.startsWith("₹") ? t.price : `$${t.price}`) : "$0",
-    })),
+    // Prices are rupees; a tag with no price is left out rather than shown as ₹0.
+    tags: (apiPost.taggedProducts || [])
+      .filter((t) => parseInt((t.price || "").replace(/[^0-9]/g, ""), 10) > 0)
+      .map((t) => ({ name: t.name, price: `₹${parseInt(t.price.replace(/[^0-9]/g, ""), 10).toLocaleString("en-IN")}` })),
     comments: (apiPost.latestComments ?? []).map(toPostComment),
     commentsCount: apiPost.commentsCount || 0,
     variants: apiPost.variants ?? [],

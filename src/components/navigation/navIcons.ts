@@ -1,7 +1,9 @@
 import {
   Bell,
   Bookmark,
+  CalendarDays,
   CalendarHeart,
+  Clapperboard,
   Compass,
   Flame,
   Gem,
@@ -38,4 +40,6 @@ export const NAV_ICONS: Record<NavIcon, LucideIcon> = {
   scissors: Scissors,
   lock: Lock,
   bell: Bell,
+  feed: Clapperboard,
+  planner: CalendarDays,
 };

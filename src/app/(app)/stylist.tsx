@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { BadgeCheck, CheckCircle2, Scissors, Send } from "lucide-react-native";
+import { CheckCircle2, Scissors, Send } from "lucide-react-native";
 import { useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { Pressable } from "@/components/ui/Pressable";
@@ -8,7 +8,6 @@ import { Screen } from "@/components/layout/Screen";
 import { StackHeader } from "@/components/layout/StackHeader";
 import { AppText } from "@/components/ui/AppText";
 import { Button } from "@/components/ui/Button";
-import { GradientText } from "@/components/ui/GradientText";
 import { Notice } from "@/components/ui/Notice";
 import { Photo } from "@/components/ui/Photo";
 import { Sheet } from "@/components/ui/Sheet";
@@ -60,15 +59,6 @@ export default function StylistScreen() {
   const looks = queue.data ?? [];
   return (
     <Screen header={<StackHeader title="Review queue" />} onRefresh={() => void queue.refetch()} refreshing={queue.isRefetching}>
-      <View style={styles.titleBlock}>
-        <View style={styles.row}>
-          <BadgeCheck size={26} color={colors.accentBright} />
-          <GradientText variant="h2">Review queue</GradientText>
-        </View>
-        <AppText variant="sm" color={colors.muted}>
-          Looks shoppers want a professional opinion on. Suggest fit, drape, accessories or alterations.
-        </AppText>
-      </View>
       {queue.isError ? <Notice tone="error">{errorMessage(queue.error)}</Notice> : null}
       {queue.isLoading ? (
         <Loader />
@@ -186,7 +176,6 @@ const styles = StyleSheet.create({
   centerContent: { flexGrow: 1, justifyContent: "center" },
   left: { alignSelf: "flex-start" },
   gate: { alignItems: "center", gap: 10, paddingHorizontal: 12 },
-  titleBlock: { gap: 6 },
   row: { flexDirection: "row", alignItems: "center", gap: 8 },
   empty: { marginTop: 40 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },

@@ -10,6 +10,7 @@ import { appNav, type NavIcon } from "@/data/app-content";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { displayName } from "@/features/auth/types";
 import { useWallet } from "@/features/billing/api";
+import { useUnreadChats } from "@/features/messages/hooks";
 import { colors, radius } from "@/theme";
 
 function MenuRow({ label, icon, onPress, danger }: { label: string; icon: NavIcon | typeof LogOut; onPress: () => void; danger?: boolean }) {
@@ -28,6 +29,7 @@ function MenuRow({ label, icon, onPress, danger }: { label: string; icon: NavIco
 /** The web's profile dropdown as a bottom sheet: identity, credits, account pages, more, sign out. */
 export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { user, logout } = useAuth();
+  const unreadChats = useUnreadChats();
   const { data: wallet } = useWallet();
   const name = displayName(user);
 
@@ -76,7 +78,7 @@ export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => 
 
       <View style={styles.group}>
         {appNav.account.map((item) => (
-          <MenuRow key={item.id} label={item.label} icon={item.icon} onPress={() => go(item.href)} />
+          <MenuRow key={item.id} label={item.id === "messages" && unreadChats > 0 ? `${item.label} · ${unreadChats > 9 ? "9+" : unreadChats} unread` : item.label} icon={item.icon} onPress={() => go(item.href)} />
         ))}
       </View>
 
