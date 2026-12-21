@@ -20,7 +20,7 @@ import { errorMessage } from "@/lib/api/client";
 import { queryKeys } from "@/lib/queryKeys";
 import { colors, radius } from "@/theme";
 
-/** Verified stylists' review queue: looks shoppers asked a professional about. */
+// Verified stylists' review queue: looks shoppers asked a professional about
 export default function StylistScreen() {
   const { token } = useAuth();
   const client = useQueryClient();

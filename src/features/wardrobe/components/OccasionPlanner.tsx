@@ -16,7 +16,7 @@ import { openExternal } from "@/lib/links";
 import { colors, fonts, radius } from "@/theme";
 
 // Same planner as the web's Planner tab (User-Panel/src/features/wardrobe/OccasionPlannerView.tsx):
-// pick the occasion, answer two or three quick questions, get complete looks you can drape.
+// pick the occasion, answer two or three quick questions, get complete looks you can drape
 
 const OCCASIONS: { id: string; label: string; hint: string; icon: LucideIcon; tint: string }[] = [
   { id: "wedding", label: "Wedding", hint: "Haldi to reception", icon: Gem, tint: "rgba(246,196,83,0.28)" },
@@ -44,7 +44,7 @@ const shopLinks = (q: string) => [
   { label: "Amazon", href: `https://www.amazon.in/s?k=${encodeURIComponent(q)}` },
 ];
 
-/** One labelled question of the details card. */
+// One labelled question of the details card
 function Row({ label, children, first }: { label: string; children: ReactNode; first?: boolean }) {
   return (
     <View style={[styles.qRow, !first && styles.qDivider]}>
@@ -80,7 +80,7 @@ export function OccasionPlanner({ items }: { items: WardrobeItem[] }) {
 
   const toggleEvent = (evt: string) => setEvents((prev) => (prev.includes(evt) ? (prev.length > 1 ? prev.filter((e) => e !== evt) : prev) : [...prev, evt]));
 
-  /** The plan in one line, so it is clear what will be asked for. */
+  // The plan in one line, so it is clear what will be asked for
   const summary = [
     occasion === "wedding" ? `${duration.replace(" Days", "-day").replace(" Day", "-day")} wedding` : occasion === "festive" ? festival : occ.label,
     occasion === "wedding" ? `${events.length} ${events.length === 1 ? "ceremony" : "ceremonies"}` : null,
@@ -123,7 +123,7 @@ export function OccasionPlanner({ items }: { items: WardrobeItem[] }) {
 
   return (
     <View style={styles.col}>
-      {/* What this page does, in three steps. */}
+      {/* How it works, in three steps */}
       <View style={styles.steps}>
         {steps.map((t, i) => (
           <View key={t} style={styles.stepItem}>

@@ -9,14 +9,8 @@ import type { CheckoutOrder } from "./api";
 
 export type CheckoutResult = { orderId: string; paymentId: string; signature: string };
 
-/**
- * Razorpay Standard Checkout inside a WebView (the native SDK isn't available in Expo Go).
- * The page opens Checkout for a server-created order and posts the signed result back; the
- * caller sends it to the server to verify. UPI app links are handed to the phone.
- *
- * While Razorpay keys are not set the server returns a sandbox order: a test checkout stands in
- * for Razorpay and reports success the same way, so the verify step is unchanged. No money moves.
- */
+// Razorpay Checkout in a WebView (no native SDK in Expo Go); the caller verifies the signed result
+// Without Razorpay keys the server returns a sandbox order and a test checkout stands in
 export function RazorpayCheckout({
   order,
   prefill,
@@ -100,7 +94,7 @@ export function RazorpayCheckout({
       else if (msg.type === "dismiss") onDismiss();
       else if (msg.type === "error") onError(msg.message ?? "Payment failed.");
     } catch {
-      // Ignore anything that isn't our message.
+      // Ignore anything that isn't our message
     }
   };
 
@@ -122,7 +116,7 @@ export function RazorpayCheckout({
                 </AppText>
               </View>
             )}
-            // UPI apps (upi://, intent://, tez://…) open outside the WebView.
+            // UPI apps (upi://, intent://, tez://…) open outside the WebView
             onShouldStartLoadWithRequest={(req) => {
               if (/^https?:|^about:|^data:/i.test(req.url)) return true;
               Linking.openURL(req.url).catch(() => onError("No app on this phone can open that payment method."));

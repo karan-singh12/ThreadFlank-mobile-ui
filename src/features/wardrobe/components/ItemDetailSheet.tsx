@@ -21,7 +21,7 @@ type Props = {
   onRemove: (item: WardrobeItem) => void;
 };
 
-/** A wardrobe piece up close: cost per wear, wears, tags, and the same actions as the web's item detail. */
+// A wardrobe piece up close: cost per wear, wears, tags, and the same actions as the web's item detail
 export function ItemDetailSheet({ item, busy, onClose, onWorn, onUndo, onEditPrice, onRemove }: Props) {
   if (!item) return null;
   const unworn = isUnworn(item);

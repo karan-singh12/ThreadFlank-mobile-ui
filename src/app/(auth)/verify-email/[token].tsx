@@ -12,11 +12,11 @@ const copy = authContent.verifyEmail;
 
 type State = "verifying" | "done" | "invalid";
 
-/** Opened from the verification email's deep link: threadflank://verify-email/<token>. Same flow as the web page. */
+// Opened from the email's deep link threadflank://verify-email/<token>; same flow as the web page
 export default function VerifyEmailScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const [state, setState] = useState<State>(token ? "verifying" : "invalid");
-  // The token is single-use, so it must be sent only once.
+  // The token is single-use, so it must be sent only once
   const started = useRef(false);
 
   useEffect(() => {

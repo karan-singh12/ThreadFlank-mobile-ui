@@ -12,7 +12,7 @@ import { colourHex, EVENT_COLOURS } from "../hooks";
 
 const SWATCHES = EVENT_COLOURS.map((c) => ({ name: c.name, hex: c.hex }));
 
-/** One person's planned look for an event: photo, status, main colour, and pick / ideas / lock actions. */
+// One person's planned look for an event: photo, status, main colour, and pick / ideas / lock actions
 export function PlanCard({
   plan,
   warned,

@@ -48,7 +48,7 @@ export default function MessagesScreen() {
   const filteredRooms = useMemo(() => rooms.filter((r) => !q || r.name.toLowerCase().includes(q)), [rooms, q]);
   const filteredFriends = useMemo(() => friends.filter((f) => !q || (f.username ?? "").toLowerCase().includes(q) || f.email.toLowerCase().includes(q)), [friends, q]);
   const isOnline = (f: FriendUser) => presence.has(f.id) || Boolean(f.isOnline);
-  // The row of friends above the chats, online first, like Instagram's active strip.
+  // The row of friends above the chats, online first, like Instagram's active strip
   const activeStrip = useMemo(() => [...friends].sort((a, b) => Number(isOnline(b)) - Number(isOnline(a))).slice(0, 16), [friends, presence]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const startChat = async (friend: FriendUser) => {

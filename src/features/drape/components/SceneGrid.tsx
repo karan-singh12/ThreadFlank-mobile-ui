@@ -10,13 +10,13 @@ import { drapeContent as copy } from "@/data/studio-content";
 import type { StudioScene } from "@/features/workspace/api";
 import { colors, gradients, radius } from "@/theme";
 
-/** Colour stops pulled from a scene's CSS gradient (admin-curated), for a native gradient. */
+// Colour stops pulled from a scene's CSS gradient (admin-curated), for a native gradient
 export function sceneStops(scene: Pick<StudioScene, "cssGradient">): [string, string, ...string[]] {
   const stops = scene.cssGradient?.match(/#[0-9a-f]{6}\b/gi);
   return stops && stops.length >= 2 ? (stops as [string, string, ...string[]]) : ["#2a2548", "#0d0c1f"];
 }
 
-/** Filter chips for the scene categories (hidden when there's only one category). */
+// Filter chips for the scene categories (hidden when there's only one category)
 export function SceneTabs({ categories, value, onChange }: { categories: string[]; value: string; onChange: (c: string) => void }) {
   if (categories.length <= 2) return null;
   return (
@@ -28,10 +28,7 @@ export function SceneTabs({ categories, value, onChange }: { categories: string[
   );
 }
 
-/**
- * The scene the next render is placed in: image or gradient tiles, four across at 4:3, as on the web.
- * Tile size comes from the measured grid width: a % width with aspectRatio collapses in a wrapping row on RN 0.88.
- */
+// Scene tiles, four across at 4:3; sized from the measured width (see useGridTiles)
 export function SceneGrid({ scenes, selectedId, onSelect }: { scenes: StudioScene[]; selectedId?: string; onSelect: (id: string) => void }) {
   const [gridWidth, setGridWidth] = useState(0);
   const tileWidth = gridWidth > 0 ? Math.floor((gridWidth - GAP * (COLUMNS - 1)) / COLUMNS) : 0;

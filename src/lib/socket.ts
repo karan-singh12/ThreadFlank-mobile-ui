@@ -3,7 +3,7 @@ import { io, type Socket } from "socket.io-client";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { WS_BASE_URL } from "@/lib/api/config";
 
-// One app-wide Socket.IO connection for chat, presence, notifications and GRWM updates.
+// One app-wide Socket.IO connection for chat, presence, notifications and GRWM updates
 let shared: { token: string; socket: Socket; refs: number } | null = null;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
@@ -16,7 +16,7 @@ function acquire(token: string) {
   if (!shared) {
     const socket = io(WS_BASE_URL, {
       auth: { token },
-      // React Native has no XHR polling quirks to work around; websocket first is fastest.
+      // React Native has no XHR polling quirks to work around; websocket first is fastest
       transports: ["websocket", "polling"],
       reconnectionAttempts: 10,
       reconnectionDelay: 2000,
@@ -39,7 +39,7 @@ function release(socket: Socket) {
   }
 }
 
-/** The shared socket for the signed-in user (null while signed out). */
+// The shared socket for the signed-in user (null while signed out)
 export function useAppSocket() {
   const { token } = useAuth();
   const subscribe = useCallback(
@@ -58,7 +58,7 @@ export function useAppSocket() {
   return useSyncExternalStore(subscribe, () => (token && shared?.token === token ? shared.socket : null));
 }
 
-/** Whether the shared socket is currently connected. */
+// Whether the shared socket is currently connected
 export function useSocketConnected() {
   const socket = useAppSocket();
   return useSyncExternalStore(
@@ -70,7 +70,7 @@ export function useSocketConnected() {
   );
 }
 
-/** Subscribes to one server event on the shared socket. */
+// Subscribes to one server event on the shared socket
 export function useSocketEvent<T = unknown>(event: string, handler: (payload: T) => void) {
   const socket = useAppSocket();
   const ref = useRef(handler);

@@ -9,7 +9,7 @@ import { colors, radius } from "@/theme";
 import { stockBadge } from "./PieceDetails";
 import { rupees } from "./StoreParts";
 
-/** A piece in a campaign or launch grid; opens the brand's store (as the web cards link there). */
+// A piece in a campaign or launch grid; opens the brand's store (as the web cards link there)
 export function PieceTile({ piece, brandSlug, brandName }: { piece: ApiStorePiece; brandSlug: string; brandName?: string }) {
   const badge = stockBadge(piece);
   return (
@@ -46,7 +46,7 @@ export function PieceTile({ piece, brandSlug, brandName }: { piece: ApiStorePiec
 }
 
 const styles = StyleSheet.create({
-  // maxWidth keeps a lone last tile in a two-column list at half width.
+  // maxWidth keeps a lone last tile in a two-column list at half width
   card: { flex: 1, maxWidth: "48.5%", borderRadius: radius.card, overflow: "hidden", borderWidth: 1, borderColor: "rgba(255,255,255,0.07)", backgroundColor: "#0e0f26" },
   image: { aspectRatio: 3 / 4, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.5)" },
   badge: { position: "absolute", left: 8, top: 8, borderRadius: 6, backgroundColor: "rgba(0,0,0,0.75)", paddingHorizontal: 7, paddingVertical: 2 },

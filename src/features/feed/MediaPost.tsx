@@ -14,14 +14,14 @@ import { timeAgo } from "@/lib/format";
 import { colors, GUTTER, radius } from "@/theme";
 import type { ApiFeedMedia } from "./api";
 
-// The phone version of the web Feed's MediaPost (User-Panel/src/features/feed/MediaPost.tsx).
+// The phone version of the web Feed's MediaPost (User-Panel/src/features/feed/MediaPost.tsx)
 
 const KIND_LABEL: Record<ApiFeedMedia["kind"], string> = { reel: "Reel", clip: "Motion clip", shoot: "Model shoot" };
 const rupees = (n: number) => (n > 0 ? `₹${n.toLocaleString("en-IN")}` : "Price at store");
 const aspect = (ratio: string) => (ratio === "16:9" ? 16 / 9 : ratio === "1:1" ? 1 : 4 / 5);
 const openBrand = (slug: string) => router.push({ pathname: "/brand/[slug]", params: { slug } });
 
-/** Plays muted while it is the post on screen (`active`), pauses when scrolled away. Tap to pause. */
+// Plays muted while it is the post on screen (`active`), pauses when scrolled away. Tap to pause
 function FeedVideo({ src, title, active }: { src: string; title: string; active: boolean }) {
   const player = useVideoPlayer(assetUrl(src), (p) => {
     p.loop = true;
@@ -38,7 +38,7 @@ function FeedVideo({ src, title, active }: { src: string; title: string; active:
 
   const toggleMute = () => {
     const next = !muted;
-    // expo-video's player is a native object; setting `muted` on it is the documented way to toggle sound.
+    // expo-video's player is a native object; setting `muted` on it is the documented way to toggle sound
     // eslint-disable-next-line react-hooks/immutability
     player.muted = next;
     setMuted(next);
@@ -63,7 +63,7 @@ function FeedVideo({ src, title, active }: { src: string; title: string; active:
   );
 }
 
-/** A reel, motion clip or model shoot from a brand's AI studio, as a feed post. AI media is always labelled. */
+// A brand's AI reel, clip or model shoot as a feed post; AI media is always labelled
 function MediaPostImpl({ item, active }: { item: ApiFeedMedia; active: boolean }) {
   const { brand, piece } = item;
   const garment = piece?.image || item.poster || "";

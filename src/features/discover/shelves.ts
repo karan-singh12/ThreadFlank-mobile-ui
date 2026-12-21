@@ -1,12 +1,12 @@
-// Same rows as the web's Discover (User-Panel/src/features/discover/shelves.ts); keep the two in step.
+// Same rows as the web's Discover (User-Panel/src/features/discover/shelves.ts); keep the two in step
 import type { ShelfOutfit } from "@/data/discover-shelves";
 import { API_BASE_URL } from "@/lib/api/config";
 import type { ApiMostDraped, ApiShowcaseBrand, ApiShowcaseProduct } from "./api";
 
-/** One row of Discover: a title, a short line under it, and the pieces in it. */
+// One row of Discover: a title, a short line under it, and the pieces in it
 export type Shelf = { id: string; title: string; sub: string; items: ShelfOutfit[] };
 
-/** Discover shows at most this many rows, each with at least MIN pieces and at most MAX. */
+// Discover shows at most this many rows, each with at least MIN pieces and at most MAX
 export const MAX_SHELVES = 20;
 const MIN = 4;
 const MAX = 16;
@@ -41,7 +41,7 @@ type Entry = { o: ShelfOutfit; p?: ApiShowcaseProduct; order: number };
 
 const titleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
-/** Most common values first, ignoring blanks; case-insensitive. */
+// Most common values first, ignoring blanks; case-insensitive
 function topValues(values: string[], n: number) {
   const counts = new Map<string, { label: string; n: number }>();
   for (const v of values) {
@@ -53,14 +53,10 @@ function topValues(values: string[], n: number) {
   return [...counts.values()].sort((a, b) => b.n - a.n).slice(0, n);
 }
 
-/**
- * Discover's rows, built only from what brands really published: trending, most draped, new, picks,
- * sale and price bands, then occasions, categories, colours and brands. A row that would have fewer
- * than four pieces is left out, so nothing looks empty.
- */
+// Rows built from real brand posts; a row with fewer than four pieces is dropped
 export function buildShelves({ outfits, showcase, mostDraped }: { outfits: ShelfOutfit[]; showcase: ApiShowcaseBrand[]; mostDraped: ApiMostDraped[] }): Shelf[] {
   // One entry per piece: feed posts first (they keep the newest-first order and like counts),
-  // then catalog previews add the facts posts don't carry.
+  // then catalog previews add the facts posts don't carry
   const byId = new Map<string, Entry>();
   outfits.forEach((o, i) => byId.set(o.id, { o, order: i }));
   let order = outfits.length;

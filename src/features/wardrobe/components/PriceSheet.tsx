@@ -9,7 +9,7 @@ import { workspaceApi, type WardrobeItem } from "@/features/workspace/api";
 import { errorMessage } from "@/lib/api/client";
 import { colors } from "@/theme";
 
-/** "Price paid" for an item — powers its cost per wear. */
+// "Price paid" for an item — powers its cost per wear
 export function PriceSheet({ item, onClose, onSaved }: { item: WardrobeItem | null; onClose: () => void; onSaved: (next: WardrobeItem) => void }) {
   const { token } = useAuth();
   const [value, setValue] = useState("");

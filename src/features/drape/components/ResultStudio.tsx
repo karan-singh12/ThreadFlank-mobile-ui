@@ -33,7 +33,7 @@ const TOOLS: { id: Tool; label: string }[] = [
   { id: "makeup", label: copy.makeupLabel },
 ];
 
-/** Everything you can do with a finished render: save, share, download, poses and makeup (shoppers make photos; motion video is a brand tool). */
+// Actions on a finished render: save, share, download, poses and makeup (motion video is a brand tool)
 export function ResultStudio({
   result,
   pieces,
@@ -108,8 +108,7 @@ export function ResultStudio({
     onView({ kind: "main" });
   };
 
-
-  /** Keeps our own copies of the render and poses, then saves the look. Returns its id. */
+  // Keeps our own copies of the render and poses, then saves the look. Returns its id
   const save = async () => {
     if (!token) throw new Error("Sign in to save looks");
     if (lookId) return lookId;
@@ -258,7 +257,6 @@ export function ResultStudio({
             </View>
           </View>
         )}
-
 
         {toolError ? (
           <Notice tone="error">

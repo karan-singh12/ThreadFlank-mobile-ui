@@ -5,7 +5,7 @@ import { socialApi } from "@/features/social/api";
 import { useCircle } from "@/features/workspace/hooks";
 import { EventForm } from "./EventForm";
 
-/** Create-event sheet; opens the new event's screen once it's saved. */
+// Create-event sheet; opens the new event's screen once it's saved
 export function NewEventSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { token } = useAuth();
   const circle = useCircle();

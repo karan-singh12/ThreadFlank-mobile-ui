@@ -18,7 +18,7 @@ import { discoverApi, type ApiBrandCard, type ApiSpotlight, type DirectorySort }
 import { errorMessage } from "@/lib/api/client";
 import { colors, fonts, GUTTER, radius } from "@/theme";
 
-// Same directory as the web's /brands page (User-Panel/src/features/brands/BrandsView.tsx), opened from Discover.
+// Same directory as the web's BrandsView, opened from Discover
 const PAGE_SIZE = 24;
 const SORTS: { value: DirectorySort; label: string }[] = [
   { value: "featured", label: "Featured" },
@@ -42,7 +42,7 @@ export default function BrandsScreen() {
   const key = `${q}|${category}|${sort}`;
   const [reload, setReload] = useState(0);
 
-  // Typing is instant; the request follows 350ms after the last keystroke.
+  // Typing is instant; the request follows 350ms after the last keystroke
   useEffect(() => {
     if (text.trim() === q) return;
     const t = setTimeout(() => setQ(text.trim()), 350);
@@ -223,7 +223,7 @@ export default function BrandsScreen() {
   );
 }
 
-/** A tall plate that reads like the brand's own lookbook cover; the whole card opens its store. */
+// A tall plate that reads like the brand's own lookbook cover; the whole card opens its store
 function BrandPlate({ brand }: { brand: ApiBrandCard }) {
   const accent = brandAccent(brand.themeAccent);
   const deck = brand.previews.filter((p) => p.image).slice(0, 3);

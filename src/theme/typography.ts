@@ -1,6 +1,6 @@
 import type { TextStyle } from "react-native";
 
-/** Familjen Grotesk, as on the web (`--font-sans`). Loaded in the root layout. */
+// Familjen Grotesk, as on the web (`--font-sans`). Loaded in the root layout
 export const fonts = {
   regular: "FamiljenGrotesk_400Regular",
   medium: "FamiljenGrotesk_500Medium",
@@ -8,7 +8,7 @@ export const fonts = {
   bold: "FamiljenGrotesk_700Bold",
 } as const;
 
-/** Mobile sizes of the web type scale (the clamp() minimums at 390px). */
+// Mobile sizes of the web type scale (the clamp() minimums at 390px)
 export const type = {
   display: { fontSize: 44, lineHeight: 50, letterSpacing: -1.3, fontFamily: fonts.medium },
   h1: { fontSize: 34, lineHeight: 40, letterSpacing: -1.2, fontFamily: fonts.medium },

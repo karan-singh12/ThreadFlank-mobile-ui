@@ -14,7 +14,7 @@ import { workspaceApi } from "@/features/workspace/api";
 import { errorMessage } from "@/lib/api/client";
 import { colors, fonts, radius } from "@/theme";
 
-// The phone version of the web's brands/StoreCommunity.tsx: polls, updates, Ask the brand, reviews and shopper looks.
+// Phone version of the web's StoreCommunity: polls, updates, Ask the brand, reviews and looks
 
 const ago = (iso: string) => {
   const d = Math.round((Date.now() - new Date(iso).getTime()) / 86_400_000);
@@ -22,7 +22,7 @@ const ago = (iso: string) => {
 };
 const toLogin = () => router.push("/login");
 
-/** A poll: tap to vote, see the shares once you have. */
+// A poll: tap to vote, see the shares once you have
 export function PollCard({ update, accent = colors.accent }: { update: ApiBrandUpdate; accent?: string }) {
   const { token } = useAuth();
   const [poll, setPoll] = useState(update.poll!);
@@ -32,7 +32,7 @@ export function PollCard({ update, accent = colors.accent }: { update: ApiBrandU
     try {
       setPoll({ ...poll, ...(await discoverApi.vote(token, update.id, i)) });
     } catch {
-      /* closed or offline: nothing changes */
+      // closed or offline: nothing changes
     }
   };
   return (
@@ -61,7 +61,7 @@ export function PollCard({ update, accent = colors.accent }: { update: ApiBrandU
   );
 }
 
-/** The brand's latest updates and polls. Hidden when there are none. */
+// The brand's latest updates and polls. Hidden when there are none
 export function StoreUpdates({ slug, accent }: { slug: string; accent: string }) {
   const { token } = useAuth();
   const [items, setItems] = useState<ApiBrandUpdate[]>([]);
@@ -93,17 +93,17 @@ export function StoreUpdates({ slug, accent }: { slug: string; accent: string })
   );
 }
 
-/** "Ask the brand": the shopper's open conversation with this brand, and a box to write. */
+// "Ask the brand": the shopper's open conversation with this brand, and a box to write
 export function AskBrand({ slug, brand, productId, label = "Ask the brand", startOpen = false }: { slug: string; brand: string; productId?: string; label?: string; startOpen?: boolean }) {
   const { token } = useAuth();
-  // startOpen: arrived from a "brand replied" notification (?inbox=1), so show the conversation straight away.
+  // startOpen: arrived from a "brand replied" notification, so show the conversation
   const [open, setOpen] = useState(startOpen && Boolean(token));
   const [thread, setThread] = useState<ApiBrandThread | null>(null);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  // Each time the sheet opens, pick up the shopper's open conversation with this brand, if any.
+  // Each time the sheet opens, pick up the shopper's open conversation with this brand, if any
   useEffect(() => {
     if (!open || !token) return;
     let live = true;
@@ -201,7 +201,7 @@ function Stars({ n, size = 13 }: { n: number; size?: number }) {
   );
 }
 
-/** Reviews and rating for a piece, and a way to write one for shoppers who tried it on. */
+// Reviews and rating for a piece, and a way to write one for shoppers who tried it on
 export function PieceReviews({ productId }: { productId: string }) {
   const { token } = useAuth();
   const [data, setData] = useState<ApiReviews | null>(null);
@@ -311,7 +311,7 @@ export function PieceReviews({ productId }: { productId: string }) {
   );
 }
 
-/** "Styled by shoppers": approved looks, and sending one of your own saved looks to the brand. */
+// "Styled by shoppers": approved looks, and sending one of your own saved looks to the brand
 export function ShopperLooks({ slug, brand }: { slug: string; brand: string }) {
   const { token } = useAuth();
   const [items, setItems] = useState<ApiShopperLook[]>([]);

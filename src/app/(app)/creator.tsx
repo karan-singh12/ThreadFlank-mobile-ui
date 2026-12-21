@@ -29,7 +29,7 @@ const STATUS: Record<CollabStatus, { label: string; color: string }> = {
   CANCELLED: { label: "Called off by the brand", color: colors.subtle },
 };
 
-/** A verified stylist's collab requests from brands (the web's /creator): accept, deliver, and see what the link brought in. */
+// A stylist's brand collab requests (web /creator): accept, deliver, see what the link brought in
 export default function CreatorScreen() {
   const { token } = useAuth();
   const queryClient = useQueryClient();

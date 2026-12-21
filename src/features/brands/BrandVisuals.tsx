@@ -5,7 +5,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { AppText } from "@/components/ui/AppText";
 import { assetUrl } from "@/lib/api/config";
 
-/** "Raw Mango Atelier" becomes "RM": what a brand without a (working) logo shows instead. */
+// "Raw Mango Atelier" becomes "RM": what a brand without a (working) logo shows instead
 export const monogram = (name: string) =>
   name
     .split(/\s+/)
@@ -14,10 +14,10 @@ export const monogram = (name: string) =>
     .map((w) => w[0].toUpperCase())
     .join("") || "•";
 
-/** The brand's own accent colour, or the app's violet when it isn't a valid hex. */
+// The brand's own accent colour, or the app's violet when it isn't a valid hex
 export const brandAccent = (hex?: string | null) => (hex && /^#[0-9a-f]{6}$/i.test(hex) ? hex : "#6645eb");
 
-/** Round brand logo. A missing or broken image falls back to the brand's initials, as on the web. */
+// Round brand logo. A missing or broken image falls back to the brand's initials, as on the web
 export function BrandLogo({ src, name, size = 44, ring, style }: { src?: string | null; name: string; size?: number; ring?: string; style?: StyleProp<ViewStyle> }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const uri = assetUrl(src);
@@ -37,7 +37,7 @@ export function BrandLogo({ src, name, size = 44, ring, style }: { src?: string 
   );
 }
 
-/** Cover image. With no image (or a broken one) the brand colour shows as a soft gradient, as on the web. */
+// Cover image. With no image (or a broken one) the brand colour shows as a soft gradient, as on the web
 export function BrandBanner({ src, accent, dim = 1 }: { src?: string | null; accent: string; dim?: number }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const uri = assetUrl(src);

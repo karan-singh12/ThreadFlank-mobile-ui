@@ -5,7 +5,7 @@ import { colors, radius } from "@/theme";
 import { AppText } from "./AppText";
 import { Button } from "./Button";
 
-/** Centered spinner for loading screens and panels. */
+// Centered spinner for loading screens and panels
 export function Loader({ label, style }: { label?: string; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.center, style]}>
@@ -19,7 +19,7 @@ export function Loader({ label, style }: { label?: string; style?: StyleProp<Vie
   );
 }
 
-/** Dashed-border empty state with an optional icon and action (web empty panels). */
+// Dashed-border empty state with an optional icon and action (web empty panels)
 export function EmptyState({
   icon: Icon,
   title,
@@ -53,7 +53,7 @@ export function EmptyState({
   );
 }
 
-/** Error panel with a retry button. */
+// Error panel with a retry button
 export function ErrorState({ message, onRetry, style }: { message: string; onRetry?: () => void; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.empty, style]}>

@@ -11,7 +11,7 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** Round avatar: the photo, or the first letter on the accent violet. */
+// Round avatar: the photo, or the first letter on the accent violet
 export function Avatar({ name, src, size = 40, online, style }: Props) {
   const initial = (name || "?").trim().charAt(0).toUpperCase();
   return (

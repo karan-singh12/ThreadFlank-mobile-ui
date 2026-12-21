@@ -6,7 +6,7 @@ import { queryKeys } from "@/lib/queryKeys";
 import { useSetCreditBalance } from "@/features/billing/api";
 import { workspaceApi, type Look, type TwinGenerateInput, type TwinInput, type WardrobeItem } from "./api";
 
-/** A circle member as the UI sees it (managed profile or linked friend). */
+// A circle member as the UI sees it (managed profile or linked friend)
 export type CircleMember = {
   id: string;
   kind: "PROFILE" | "USER";
@@ -19,14 +19,14 @@ export type CircleMember = {
   heightCm?: number;
   weightKg?: number;
   skinTone?: string;
-  /** Source photo of the real person (relative upload path); resolve with `assetUrl`. */
+  // Source photo of the real person (relative upload path); resolve with `assetUrl`
   photo?: string;
-  /** Generated full-body persistent twin. */
+  // Generated full-body persistent twin
   twin?: string;
   avatar?: string | null;
 };
 
-/** Anyone an outfit can be draped on: you, or a circle member. */
+// Anyone an outfit can be draped on: you, or a circle member
 export type Person = {
   id: string;
   name: string;
@@ -43,10 +43,10 @@ export type Person = {
 
 export const SELF_ID = "me";
 
-/** The image a try-on dresses: the generated full-body twin when there is one, else the selfie (face only). */
+// Try-ons dress the full-body twin when there is one, else the selfie
 export const baseImage = (p?: Person) => p?.twin || p?.photo;
 
-/** True when `baseImage` is the full-body twin rather than a selfie. */
+// True when `baseImage` is the full-body twin rather than a selfie
 export const hasBodyTwin = (p?: Person) => Boolean(p?.twin);
 
 const toMember = (m: CircleMemberRow): CircleMember => ({
@@ -89,7 +89,7 @@ export function useTwin() {
     mutationFn: (input: TwinInput) => workspaceApi.saveTwin(token!, input),
     onSuccess: (next) => client.setQueryData(queryKeys.twin(token), next),
   });
-  // Builds the portrait and body twin from the selfie; the server saves them on the profile.
+  // Builds the portrait and body twin from the selfie; the server saves them on the profile
   const generate = useMutation({
     mutationFn: (input: TwinGenerateInput) => workspaceApi.generateTwin(token!, input),
     onSuccess: ({ creditsLeft, ...next }) => {
@@ -112,7 +112,7 @@ export function useScenes() {
   return useQuery({ queryKey: queryKeys.scenes, queryFn: workspaceApi.scenes, staleTime: 5 * 60_000 });
 }
 
-/** Patch a cached list after a mutation without refetching. */
+// Patch a cached list after a mutation without refetching
 export function useListCache<T extends { id: string }>(key: readonly unknown[]) {
   const client = useQueryClient();
   return useMemo(
@@ -131,7 +131,7 @@ export function useListCache<T extends { id: string }>(key: readonly unknown[]) 
 export const useWardrobeCache = () => useListCache<WardrobeItem>(queryKeys.wardrobe(useTokenOrNull()));
 export const useLooksCache = () => useListCache<Look>(queryKeys.looks(useTokenOrNull()));
 
-/** Your Twin Circle (members you manage + circles you belong to), with mutations that refresh it. */
+// Your Twin Circle (members you manage + circles you belong to), with mutations that refresh it
 export function useCircle() {
   const token = useTokenOrNull();
   const client = useQueryClient();
@@ -162,7 +162,7 @@ export function useCircle() {
   };
 }
 
-/** You first, then your active circle members, in one list for pickers. */
+// You first, then your active circle members, in one list for pickers
 export function usePeople() {
   const { user } = useAuth();
   const { twin, loading } = useTwin();

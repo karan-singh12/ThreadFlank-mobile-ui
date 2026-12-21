@@ -47,7 +47,7 @@ export default function SignupScreen() {
     try {
       if (await signup({ username, email, password: pw })) setSentTo(email);
     } catch (error) {
-      // The backend reports a taken email as a plain 400 message; attach it to the field.
+      // The backend reports a taken email as a plain 400 message; attach it to the field
       if (error instanceof ApiError && error.status === 400 && /email/i.test(error.message) && /registered|exists/i.test(error.message)) {
         setError("email", { type: "server", message: error.message });
         return;

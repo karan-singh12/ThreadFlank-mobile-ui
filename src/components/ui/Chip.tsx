@@ -12,13 +12,13 @@ type ChipProps = {
   onPress?: () => void;
   icon?: LucideIcon;
   size?: "sm" | "md";
-  /** Leading content, e.g. a colour swatch. */
+  // Leading content, e.g. a colour swatch
   leading?: ReactNode;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
-/** Pill chip; selected uses the web's off-white `.chip-on` with dark text. */
+// Pill chip; selected uses the web's off-white `.chip-on` with dark text
 export function Chip({ label, selected = false, onPress, icon: Icon, size = "md", leading, disabled, style }: ChipProps) {
   const height = size === "sm" ? 34 : 38;
   const color = selected ? colors.chipOnText : colors.subtle;
@@ -49,7 +49,7 @@ export function Chip({ label, selected = false, onPress, icon: Icon, size = "md"
 
 type Option<T extends string> = { id: T; label: string; icon?: LucideIcon };
 
-/** Single-choice pill row (web `Segmented`). Scrolls horizontally when `scroll` is set. */
+// Single-choice pill row (web `Segmented`). Scrolls horizontally when `scroll` is set
 export function Segmented<T extends string>({
   value,
   onChange,
@@ -80,7 +80,7 @@ export function Segmented<T extends string>({
   );
 }
 
-/** Underline-free tab switcher inside a glass track (web: rounded-full track with `.chip-on` active tab). */
+// Underline-free tab switcher inside a glass track (web: rounded-full track with `.chip-on` active tab)
 export function TabSwitch<T extends string>({ value, onChange, options, style }: { value: T; onChange: (v: T) => void; options: readonly Option<T>[]; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.track, style]} accessibilityRole="tablist">
@@ -104,7 +104,7 @@ export function TabSwitch<T extends string>({ value, onChange, options, style }:
 const styles = StyleSheet.create({
   chip: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: radius.pill, overflow: "visible" },
   round: { borderRadius: radius.pill },
-  // The web's .glass-pill: a faint white fill with a 1px light rim.
+  // The web's .glass-pill: a faint white fill with a 1px light rim
   idle: { borderWidth: 1, borderColor: "rgba(255,255,255,0.1)", backgroundColor: "rgba(255,255,255,0.07)" },
   disabled: { opacity: 0.4 },
   pressed: { opacity: 0.8 },

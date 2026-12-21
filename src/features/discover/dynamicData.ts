@@ -15,7 +15,7 @@ import {
   type BrandCatalogItem,
 } from "@/data/discover-shelves";
 
-/** The same name matching the server uses, so "Navratri Men" and "navratri  men" are one category. */
+// The same name matching the server uses, so "Navratri Men" and "navratri  men" are one category
 const slugOf = (v: string) => v.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function extractPrice(post: ApiBrandPost): number {
@@ -27,7 +27,7 @@ function extractPrice(post: ApiBrandPost): number {
     const num = parseInt(raw.replace(/[^0-9]/g, ""), 10);
     if (!isNaN(num) && num > 0) return num;
   }
-  // Unknown: the UI shows "Price at store" instead of a made-up number.
+  // Unknown: the UI shows "Price at store" instead of a made-up number
   return 0;
 }
 
@@ -39,7 +39,7 @@ function extractFabric(caption: string = ""): string {
   return "";
 }
 
-/** Convert a backend ApiBrandPost into our ShelfOutfit shape */
+// Convert a backend ApiBrandPost into our ShelfOutfit shape
 export function mapApiPostToShelfOutfit(post: ApiBrandPost): ShelfOutfit {
   const firstImage = Array.isArray(post.images) && post.images.length > 0 ? post.images[0] : PLACEHOLDER_IMAGE;
 
@@ -61,7 +61,7 @@ export function mapApiPostToShelfOutfit(post: ApiBrandPost): ShelfOutfit {
     imageUrl: firstImage,
     category,
     occasion: category,
-    // No try-on counter exists yet, so this is 0 rather than a guess built from likes.
+    // No try-on counter exists yet, so this is 0 rather than a guess built from likes
     drapesCount: 0,
     likesCount: post.likesCount || 0,
     sharesCount: post.sharesCount || 0,
@@ -72,7 +72,7 @@ export function mapApiPostToShelfOutfit(post: ApiBrandPost): ShelfOutfit {
 
 const PLACEHOLDER_IMAGE = "/logo-emblem.webp";
 
-/** A brand as the brand panel set it up: its own catalog, its own drops. Nothing here is invented. */
+// A brand as the brand panel set it up: its own catalog, its own drops. Nothing here is invented
 export function mapShowcaseBrand(entry: ApiShowcaseBrand): BrandDetail {
   const { brand, products, drops } = entry;
   const social = brand.socialLinks ?? {};
@@ -93,7 +93,7 @@ export function mapShowcaseBrand(entry: ApiShowcaseBrand): BrandDetail {
     drapesCount: 0,
     likesCount: 0,
     isDrapeReady: p.isDrapeReady,
-    // Buy goes through the backend so the brand sees the click, then lands on the brand's own store page.
+    // Buy goes through the backend so the brand sees the click, then lands on the brand's own store page
     buyUrl: p.hasBuyLink ? `${API_BASE_URL}/brands/products/${p.id}/go` : "",
     collection: "",
   }));
@@ -103,7 +103,7 @@ export function mapShowcaseBrand(entry: ApiShowcaseBrand): BrandDetail {
     name: brand.name,
     slug: brand.slug,
     logo,
-    // Only a real photo is used as the cover. With none, the card shows the brand colour instead of a stretched logo.
+    // Only a real photo is used as the cover, never a stretched logo
     banner: text(social.banner) || products.find((p) => p.images.length > 0)?.images[0] || "",
     story: brand.description ?? "",
     category: brand.category || "Fashion",
@@ -119,14 +119,14 @@ export function mapShowcaseBrand(entry: ApiShowcaseBrand): BrandDetail {
   };
 }
 
-/** Hook that loads real brands & posts from backend and creates dynamic Spotify-style shelves */
+// Hook that loads real brands & posts from backend and creates dynamic Spotify-style shelves
 export function useDynamicDiscover(token?: string | null) {
   const [loading, setLoading] = useState(true);
   const [showcase, setShowcase] = useState<ApiShowcaseBrand[]>([]);
   const [spotlight, setSpotlight] = useState<ApiSpotlight>({ period: null, brands: [] });
   const [adminCategories, setAdminCategories] = useState<ApiDiscoverCategory[]>([]);
   const [apiPosts, setApiPosts] = useState<ApiBrandPost[]>([]);
-  // Bumped by pull-to-refresh to load everything again.
+  // Bumped by pull-to-refresh to load everything again
   const [reload, setReload] = useState(0);
   const refetch = useCallback(() => setReload((n) => n + 1), []);
 
@@ -160,7 +160,7 @@ export function useDynamicDiscover(token?: string | null) {
     };
   }, [token, reload]);
 
-  // Brands that really won the latest runway auction. Empty until an auction has closed with winners.
+  // Brands that really won the latest runway auction. Empty until an auction has closed with winners
   const brandsDirectory = useMemo<BrandDetail[]>(() => (loading ? [] : showcase.map(mapShowcaseBrand)), [loading, showcase]);
 
   const toPromoted = (b: BrandDetail, rank: number, tagline?: string): BiddingWinnerBrand => {
@@ -186,7 +186,7 @@ export function useDynamicDiscover(token?: string | null) {
       return detail ? [toPromoted(detail, w.rank, w.category)] : [];
     });
     if (winners.length > 0) return { brands: winners, isAuction: true };
-    // No auction has closed yet: show real brands (ones with pieces first, then verified), labelled as plain brands, not as promoted.
+    // No auction closed yet: show real brands, unlabelled rather than promoted
     const ranked = [...brandsDirectory]
       .sort((a, b) => Number(b.catalog.length > 0) - Number(a.catalog.length > 0) || Number(b.isVerified) - Number(a.isVerified) || a.name.localeCompare(b.name))
       .slice(0, 10)
@@ -197,7 +197,6 @@ export function useDynamicDiscover(token?: string | null) {
 
   const discoverOutfits = useMemo<ShelfOutfit[]>(() => apiPosts.map((p) => mapApiPostToShelfOutfit(p)), [apiPosts]);
 
-  // Build dynamic Shelves from API posts
   const shelves = useMemo<DiscoverShelf[]>(() => {
     if (loading) return [];
     if (apiPosts.length === 0) return [];
@@ -262,10 +261,10 @@ export function useDynamicDiscover(token?: string | null) {
       },
     ];
 
-    // A shelf with nothing in it is hidden rather than padded with demo outfits.
+    // A shelf with nothing in it is hidden rather than padded with demo outfits
     const dynamicShelves = baseShelves.filter((shelf) => shelf.items.length > 0);
 
-    // One shelf per category the admin set up, in the admin's order. A category with nothing in it is skipped.
+    // One shelf per admin category, in the admin's order; empty ones are skipped
     if (adminCategories.length > 0) {
       for (const cat of adminCategories) {
         const items = dynamicOutfits.filter((o) => slugOf(o.category) === cat.slug);
@@ -280,7 +279,7 @@ export function useDynamicDiscover(token?: string | null) {
         });
       }
     } else {
-      // No categories set up yet: group by what the pieces themselves say.
+      // No categories set up yet: group by what the pieces themselves say
       categoryMap.forEach((items, catName) => {
         if (items.length >= 2) {
           dynamicShelves.push({
@@ -344,7 +343,7 @@ export function useDynamicDiscover(token?: string | null) {
     shelves,
     categories,
     apiPostsCount: apiPosts.length,
-    /** Every post as an outfit, newest first, and the raw catalog previews: the Discover rows are built from these (shelves.ts). */
+    // Every post as an outfit, plus the raw catalog previews the rows are built from
     outfits: discoverOutfits,
     showcase,
     apiBrandsCount: showcase.length,

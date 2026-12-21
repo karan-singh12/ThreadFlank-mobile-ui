@@ -3,7 +3,7 @@ import { AppHeader } from "@/features/app/AppHeader";
 import { OccasionPlanner } from "@/features/wardrobe/components/OccasionPlanner";
 import { useWardrobe } from "@/features/workspace/hooks";
 
-/** Planner tab: the web's /planner page (User-Panel/src/features/wardrobe/OccasionPlannerView.tsx). */
+// Planner tab: the web's /planner page (User-Panel/src/features/wardrobe/OccasionPlannerView.tsx)
 export default function PlannerScreen() {
   const wardrobe = useWardrobe();
   return (

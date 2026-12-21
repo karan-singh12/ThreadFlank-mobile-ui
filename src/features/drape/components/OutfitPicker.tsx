@@ -29,10 +29,7 @@ const SOURCES: { id: OutfitSource; label: string; icon: LucideIcon }[] = [
 
 const SOURCE_NAMES: Record<OutfitSource, string> = { link: "From a link", upload: "Your photo", wardrobe: "From your wardrobe", describe: "Described" };
 
-/**
- * Pick a garment from a store link, a photo, the wardrobe or a description. `slotType` comes from the
- * outfit slot: a type limits the Indian-wear kinds to it, and null (accessories) hides them.
- */
+// Garment from a link, photo, wardrobe or description; `slotType` fixes the garment type
 export function OutfitPicker({
   value,
   onChange,

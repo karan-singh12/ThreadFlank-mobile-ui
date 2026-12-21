@@ -1,4 +1,4 @@
-/** Design tokens mirrored from the web app's globals.css (`@theme inline`). */
+// Design tokens mirrored from the web app's globals.css (`@theme inline`)
 export const colors = {
   canvas: "#010214",
   surface: "#0b0b1e",
@@ -26,33 +26,33 @@ export const colors = {
   btnLightText: "#090a1a",
 } as const;
 
-/** Linear gradients (top → bottom unless noted) behind the web's utility classes. */
+// Linear gradients (top → bottom unless noted) behind the web's utility classes
 export const gradients = {
-  /** .btn-primary: deep violet, as on the web */
+  // .btn-primary: deep violet, as on the web
   primary: ["#3f20be", "#190c4d"] as const,
-  /** .btn-light */
+  // .btn-light
   light: ["#ffffff", "#f1f0f7"] as const,
-  /** .chip-on: selected chip, tab or segment (a light pill with dark text, as on the web) */
+  // .chip-on: selected chip, tab or segment (a light pill with dark text, as on the web)
   chipOn: ["rgba(255,255,255,0.95)", "rgba(228,227,240,0.9)"] as const,
-  /** .card-violet */
+  // .card-violet
   card: ["rgba(102,69,235,0.12)", "rgba(14,15,27,0.55)"] as const,
-  /** .card-violet-strong */
+  // .card-violet-strong
   cardStrong: ["rgba(102,69,235,0.17)", "rgba(21,22,38,0.55)"] as const,
-  /** Lavender light along the top edge of glass cards (horizontal). */
+  // Lavender light along the top edge of glass cards (horizontal)
   cardEdge: ["transparent", "rgba(196,177,250,0.45)", "transparent"] as const,
-  /** .glass-pill */
+  // .glass-pill
   glassPill: ["rgba(255,255,255,0.15)", "rgba(171,171,171,0.05)"] as const,
-  /** .bubble-mine */
+  // .bubble-mine
   bubbleMine: ["#7b5cf2", "#6645eb", "#3f63dd"] as const,
-  /** .chrome heading text */
+  // .chrome heading text
   chrome: ["#ffffff", "#ffffff", "#85849a"] as const,
   chromeSoft: ["#ffffff", "#b9b8c9"] as const,
   chromeDim: ["#c3c2d2", "#6c6a80"] as const,
-  /** Story ring (unseen). */
+  // Story ring (unseen)
   storyRing: ["#7f62f6", "#1fc5db"] as const,
 };
 
-/** Placeholder tones for images that haven't loaded (the web `Art` component's TONES). */
+// Placeholder tones for images that haven't loaded (the web `Art` component's TONES)
 export const tones: Record<string, readonly [string, string, ...string[]]> = {
   violet: ["#e5ddff", "#8b6cf2", "#2b1c66"],
   slate: ["#e3e6ee", "#8d93a8", "#3a3f55"],

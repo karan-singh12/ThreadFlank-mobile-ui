@@ -7,10 +7,7 @@ import type { ApiStoreVideo } from "@/features/discover/api";
 import { assetUrl } from "@/lib/api/config";
 import { radius } from "@/theme";
 
-/**
- * The brand's looping cover video behind the store hero. Muted, with a pause button, since moving
- * content that runs longer than a few seconds has to be stoppable (web StoreMedia.CoverVideo).
- */
+// Muted looping cover video; pausable because it runs longer than a few seconds
 export function CoverVideo({ src }: { src: string }) {
   const player = useVideoPlayer(assetUrl(src), (p) => {
     p.loop = true;
@@ -37,7 +34,7 @@ export function CoverVideo({ src }: { src: string }) {
 const widthFor = (ratio: string) => (ratio === "16:9" ? 300 : ratio === "1:1" ? 220 : 180);
 const aspectFor = (ratio: string) => (ratio === "16:9" ? 16 / 9 : ratio === "1:1" ? 1 : 9 / 16);
 
-/** The brand's launch reels and motion clips. Each plays muted on tap; tap again to pause. */
+// The brand's launch reels and motion clips. Each plays muted on tap; tap again to pause
 export function VideoRail({ videos }: { videos: ApiStoreVideo[] }) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.rail}>
@@ -49,7 +46,7 @@ export function VideoRail({ videos }: { videos: ApiStoreVideo[] }) {
 }
 
 function TapVideo({ video }: { video: ApiStoreVideo }) {
-  // Not playing until tapped, so a rail of reels doesn't download them all at once.
+  // Not playing until tapped, so a rail of reels doesn't download them all at once
   const player = useVideoPlayer(assetUrl(video.url), (p) => {
     p.loop = true;
     p.muted = true;

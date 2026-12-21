@@ -1,4 +1,4 @@
-/** Every backend route the app calls, in one place (same as the web app's ENDPOINTS). */
+// Every backend route the app calls, in one place (same as the web app's ENDPOINTS)
 export const ENDPOINTS = {
   auth: {
     login: "/user/auth/login",

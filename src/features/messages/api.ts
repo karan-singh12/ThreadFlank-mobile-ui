@@ -12,7 +12,7 @@ function page(options: { take?: number; before?: string }) {
 }
 
 export const chatApi = {
-  // ─── Conversations (DMs) ──────────────────────────────────────────────────
+  // Conversations (DMs)
   async getConversations(token: string): Promise<ChatRoom[]> {
     return (await apiRequest<{ conversations: ChatRoom[] }>(ENDPOINTS.chat.conversations, { token })).data?.conversations ?? [];
   },
@@ -25,7 +25,7 @@ export const chatApi = {
     return (await apiRequest<{ messages: ChatMessage[] }>(`${ENDPOINTS.chat.conversationMessages(conversationId)}${page(options)}`, { token })).data?.messages ?? [];
   },
 
-  // ─── Groups ───────────────────────────────────────────────────────────────
+  // Groups
   async getGroups(token: string): Promise<ChatRoom[]> {
     return (await apiRequest<{ groups: ChatRoom[] }>(ENDPOINTS.chat.groups, { token })).data?.groups ?? [];
   },
@@ -42,7 +42,7 @@ export const chatApi = {
     await apiRequest<unknown>(ENDPOINTS.chat.leaveGroup(groupId), { method: "POST", token });
   },
 
-  // ─── Messages HTTP fallback & actions ─────────────────────────────────────
+  // Messages HTTP fallback & actions
   async sendMessage(
     token: string,
     body: { conversationId?: string; groupId?: string; content: string; attachmentUrl?: string; attachmentType?: string; replyToId?: string }
@@ -58,12 +58,12 @@ export const chatApi = {
     await apiRequest<unknown>(ENDPOINTS.chat.message(messageId), { method: "DELETE", token });
   },
 
-  // ─── Search ───────────────────────────────────────────────────────────────
+  // Search
   async searchChat(token: string, query: string): Promise<ChatSearchResult> {
     return (await apiRequest<ChatSearchResult>(`${ENDPOINTS.chat.search}?query=${encodeURIComponent(query)}`, { token })).data ?? { users: [], groups: [], messages: [] };
   },
 
-  // ─── Friends ──────────────────────────────────────────────────────────────
+  // Friends
   async fetchFriendsList(token: string): Promise<FriendUser[]> {
     return (await apiRequest<FriendUser[]>(ENDPOINTS.users.friends.list, { token })).data ?? [];
   },
@@ -88,7 +88,7 @@ export const chatApi = {
     return (await apiRequest<FriendUser[]>(ENDPOINTS.users.friends.suggestions, { token })).data ?? [];
   },
 
-  // ─── Media attachment upload ──────────────────────────────────────────────
+  // Media attachment upload
   async uploadMedia(token: string, file: LocalFile): Promise<string> {
     return assetUrl(await uploadFile(token, file, "chat"));
   },

@@ -12,10 +12,10 @@ type AuthContextValue = {
   user: AuthUser | null;
   token: string | null;
   login: (payload: LoginPayload) => Promise<AuthUser>;
-  /** Creates the account. Resolves true when the user must verify their email before logging in. */
+  // Creates the account. Resolves true when the user must verify their email before logging in
   signup: (payload: SignupPayload) => Promise<boolean>;
   logout: () => Promise<void>;
-  /** Replaces the cached user after a profile edit or refresh. */
+  // Replaces the cached user after a profile edit or refresh
   setUser: (user: AuthUser) => Promise<void>;
 };
 
@@ -33,7 +33,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await clearSession();
   }, [queryClient]);
 
-  // Restore the saved session on launch.
+  // Restore the saved session on launch
   useEffect(() => {
     let live = true;
     readSession().then((saved) => live && setSession(saved));
@@ -42,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Any authenticated request answered with 401 ends the session.
+  // Any authenticated request answered with 401 ends the session
   useEffect(() => {
     setUnauthorizedHandler(() => {
       void logout();
@@ -50,7 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => setUnauthorizedHandler(null);
   }, [logout]);
 
-  // Confirm a restored token with the server and refresh the cached user.
+  // Confirm a restored token with the server and refresh the cached user
   useEffect(() => {
     if (!token) return;
     const controller = new AbortController();
@@ -61,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         void writeSession({ token, user });
       })
       .catch((error) => {
-        // Only a definitive rejection ends the session; network hiccups keep it.
+        // Only a definitive rejection ends the session; network hiccups keep it
         if (error instanceof ApiError && error.status === 401) void logout();
       });
     return () => controller.abort();
@@ -106,7 +106,7 @@ export function useAuth() {
   return ctx;
 }
 
-/** The signed-in token; screens under the (app) group are only rendered when there is one. */
+// The signed-in token; screens under the (app) group are only rendered when there is one
 export function useToken() {
   const { token } = useAuth();
   if (!token) throw new Error("useToken called while signed out");

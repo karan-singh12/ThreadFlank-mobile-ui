@@ -27,7 +27,7 @@ function twinToBody(t: TwinProfile | null): BodyValues {
   return { photo: t.selfieUrl || "", gender: t.gender ?? "", age: str(t.age), heightCm: str(t.heightCm), weightKg: str(t.weightKg), skinTone: t.skinTone ?? "" };
 }
 
-/** Your selfie, body details, generated twin and default Drape scene. */
+// Your selfie, body details, generated twin and default Drape scene
 export function TwinTab() {
   const { twin, loading, save, generate } = useTwin();
   if (loading) return <Loader />;
@@ -51,12 +51,12 @@ function TwinEditor({
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   const scene = scenes.find((b) => b.id === sceneId) ?? scenes.find((b) => b.isDefault) ?? scenes[0];
-  // The generated twin: a clean portrait and the full-body photo Drape dresses.
+  // The generated twin: a clean portrait and the full-body photo Drape dresses
   const [built, setBuilt] = useState({ portrait: initial?.avatarUrl ?? "", body: initial?.baseAvatarUrl ?? "" });
   const [building, setBuilding] = useState(false);
 
-  // A new selfie is saved straight away, so it's never lost and Drape can use it at once.
-  // It also clears the old twin, which was built from the previous face.
+  // A new selfie is saved straight away, so it's never lost and Drape can use it at once
+  // It also clears the old twin, which was built from the previous face
   const changeBody = (next: BodyValues) => {
     setBody(next);
     if (next.photo !== body.photo) {
@@ -67,7 +67,7 @@ function TwinEditor({
     }
   };
 
-  // Builds the portrait and full-body twin from the selfie. The server stores both and saves them on the profile.
+  // Builds the portrait and full-body twin from the selfie; the server saves both on the profile
   const build = async () => {
     if (!body.photo) {
       setNotice({ tone: "error", text: copy.generate.needSelfie });

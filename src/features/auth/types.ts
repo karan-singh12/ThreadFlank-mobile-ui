@@ -1,6 +1,6 @@
 export type UserRole = "USER" | "ADMIN";
 
-/** User object returned by /user/auth/login, /user/auth/signup and /users/profile. */
+// User object returned by /user/auth/login, /user/auth/signup and /users/profile
 export type AuthUser = {
   id: string;
   email: string;

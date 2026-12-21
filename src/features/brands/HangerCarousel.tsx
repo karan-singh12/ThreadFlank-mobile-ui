@@ -11,20 +11,20 @@ import { colors, radius } from "@/theme";
 
 type Piece = { id: string; title: string; images: string[] };
 
-/** How far a neighbour sits from the centre, in widths of the centre card: about half of it shows. */
+// How far a neighbour sits from the centre, in widths of the centre card: about half of it shows
 const NEAR = 0.55;
 const FAR = 0.33;
-/** The card is this share of the rail's width (at most MAX_CARD wide). */
+// The card is this share of the rail's width (at most MAX_CARD wide)
 const CARD = 0.58;
 const MAX_CARD = 300;
-/** Room above the cards for the rail and the hangers. */
+// Room above the cards for the rail and the hangers
 const HOOK_SPACE = 36;
-/** The hanger's hook, above the card's top edge: everything hangs, scales and tilts from here. */
+// The hanger's hook, above the card's top edge: everything hangs, scales and tilts from here
 const PIVOT_Y = -26;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-/** Follows the phone's Reduce Motion setting. */
+// Follows the phone's Reduce Motion setting
 function useReduceMotion() {
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
@@ -41,11 +41,7 @@ function useReduceMotion() {
   return reduce;
 }
 
-/**
- * The store's showcase as garments on a rail (the web's HangerCarousel): the piece in front hangs
- * full size and in focus, the ones either side hang half-hidden behind it. Swipe or use the arrows
- * to move along; tap a side piece to bring it forward; tap the front one to open it.
- */
+// Garments on a rail: front piece in focus, neighbours half-hidden behind it
 export function HangerCarousel({ items, index, onIndex, onOpen, label }: { items: Piece[]; index: number; onIndex: (i: number) => void; onOpen: (i: number) => void; label: string }) {
   const n = items.length;
   const reduce = useReduceMotion();
@@ -56,7 +52,7 @@ export function HangerCarousel({ items, index, onIndex, onOpen, label }: { items
 
   const [position] = useState(() => new Animated.Value(index));
   const [swing] = useState(() => new Animated.Value(0));
-  // The piece in front, kept in a ref too so a swipe always starts from where the rail is.
+  // The piece in front, kept in a ref too so a swipe always starts from where the rail is
   const current = useRef(index);
 
   const go = useCallback(
@@ -66,7 +62,7 @@ export function HangerCarousel({ items, index, onIndex, onOpen, label }: { items
       current.current = t;
       Animated.spring(position, { toValue: t, useNativeDriver: true, friction: 9, tension: 70 }).start();
       if (changed && !reduce) {
-        // The piece that arrives in front swings on its hanger, then settles.
+        // The piece that arrives in front swings on its hanger, then settles
         swing.setValue(1);
         Animated.spring(swing, { toValue: 0, useNativeDriver: true, friction: 2.6, tension: 38 }).start();
       }
@@ -75,7 +71,7 @@ export function HangerCarousel({ items, index, onIndex, onOpen, label }: { items
     [n, onIndex, position, reduce, swing]
   );
 
-  // The parent can change the index too (e.g. a fresh store): follow it.
+  // The parent can change the index too (e.g. a fresh store): follow it
   useEffect(() => {
     if (index !== current.current) {
       current.current = index;
@@ -84,7 +80,7 @@ export function HangerCarousel({ items, index, onIndex, onOpen, label }: { items
   }, [index, position]);
 
   // Swipes use the responder props directly (no PanResponder), so the handlers below are plain
-  // event handlers. Only sideways drags are claimed, so the page still scrolls up and down.
+  // event handlers. Only sideways drags are claimed, so the page still scrolls up and down
   const touch = useRef<{ x: number; y: number; lastX: number; lastT: number; vx: number } | null>(null);
   const onTouchStart = (e: GestureResponderEvent) => {
     const { pageX, pageY, timestamp } = e.nativeEvent;
@@ -113,7 +109,7 @@ export function HangerCarousel({ items, index, onIndex, onOpen, label }: { items
     const dx = e.nativeEvent.pageX - t.x;
     const s = step || 1;
     const dir = dx !== 0 ? Math.sign(dx) : Math.sign(t.vx);
-    // A short flick is enough to move one piece.
+    // A short flick is enough to move one piece
     const flick = Math.abs(dx) > s * 0.25 || Math.abs(t.vx) > 0.45;
     go(current.current + (flick ? -dir * Math.max(1, Math.round(Math.abs(dx) / s)) : 0));
   };
@@ -171,7 +167,7 @@ export function HangerCarousel({ items, index, onIndex, onOpen, label }: { items
                     transform: [
                       { translateX: position.interpolate({ inputRange, outputRange: [x2, x1, 0, -x1, -x2], extrapolate: "clamp" }) },
                       { scale: position.interpolate({ inputRange, outputRange: [0.66, 0.8, 1, 0.8, 0.66], extrapolate: "clamp" }) },
-                      // Pushed along the rail, a hanging garment tilts out from its hook.
+                      // Pushed along the rail, a hanging garment tilts out from its hook
                       { rotate: position.interpolate({ inputRange, outputRange: ["-3.5deg", "-3.5deg", "0deg", "3.5deg", "3.5deg"], extrapolate: "clamp" }) },
                     ],
                   },
@@ -186,7 +182,7 @@ export function HangerCarousel({ items, index, onIndex, onOpen, label }: { items
                     style={[styles.photo, front && styles.photoFront]}
                   >
                     {p.images[0] ? <Photo src={p.images[0]} alt={p.title} style={StyleSheet.absoluteFill} /> : <Shirt size={28} color={colors.subtle} />}
-                    {/* Pieces behind are in shadow. */}
+                    {/* Pieces behind are in shadow */}
                     <Animated.View
                       pointerEvents="none"
                       style={[styles.shade, { opacity: position.interpolate({ inputRange, outputRange: [0.72, 0.58, 0, 0.58, 0.72], extrapolate: "clamp" }) }]}
@@ -209,7 +205,7 @@ export function HangerCarousel({ items, index, onIndex, onOpen, label }: { items
   );
 }
 
-/** A wire hanger: the hook on the rail and the shoulders the garment hangs from. */
+// A wire hanger: the hook on the rail and the shoulders the garment hangs from
 function Hanger() {
   return (
     <View pointerEvents="none" style={styles.hanger}>

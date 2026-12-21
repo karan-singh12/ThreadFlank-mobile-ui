@@ -41,9 +41,9 @@ export default function LoginScreen() {
     setResent(false);
     try {
       await login(values);
-      // The protected-route guard switches to the app once the session is set.
+      // The protected-route guard switches to the app once the session is set
     } catch (error) {
-      // The backend answers 403 when the password is right but the email isn't verified yet.
+      // The backend answers 403 when the password is right but the email isn't verified yet
       if (error instanceof ApiError && error.status === 403) {
         setUnverifiedEmail(values.email);
         return;

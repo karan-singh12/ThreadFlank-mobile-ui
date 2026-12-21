@@ -13,13 +13,13 @@ type Props = {
   color?: string;
   variant?: "glass" | "plain" | "solid";
   disabled?: boolean;
-  /** Small dot or count in the corner, e.g. unread notifications. */
+  // Small dot or count in the corner, e.g. unread notifications
   badge?: ReactNode;
   style?: StyleProp<ViewStyle>;
   fill?: string;
 };
 
-/** Round icon-only button (web: `size-10 rounded-full border border-white/12`). */
+// Round icon-only button (web: `size-10 rounded-full border border-white/12`)
 export function IconButton({ icon: Icon, onPress, label, size = 40, iconSize = 18, color = colors.ink, variant = "glass", disabled, badge, style, fill }: Props) {
   return (
     <Pressable

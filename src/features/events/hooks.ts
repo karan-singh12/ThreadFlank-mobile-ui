@@ -7,13 +7,13 @@ import { useSocketEvent } from "@/lib/socket";
 export const formatEventDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "Date to be decided";
 
-/** Your circle's events, upcoming and past. */
+// Your circle's events, upcoming and past
 export function useEvents() {
   const { token } = useAuth();
   return useQuery({ queryKey: queryKeys.events(token), queryFn: () => socialApi.events(token!), enabled: Boolean(token) });
 }
 
-/** One event, kept live while people pick outfits or start a GRWM session. */
+// One event, kept live while people pick outfits or start a GRWM session
 export function useEventDetail(id: string) {
   const { token } = useAuth();
   const client = useQueryClient();
@@ -26,7 +26,7 @@ export function useEventDetail(id: string) {
 
   return {
     ...query,
-    /** Replace the cached event with a server response (plans and warnings come back with every change). */
+    // Replace the cached event with a server response (plans and warnings come back with every change)
     setEvent: (next: EventDetail) => {
       client.setQueryData(key, next);
       void client.invalidateQueries({ queryKey: queryKeys.events(token) });

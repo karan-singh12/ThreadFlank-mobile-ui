@@ -3,10 +3,7 @@ import { useEffect } from "react";
 import { Animated, Dimensions, Easing, StyleSheet, View, type DimensionValue, type StyleProp, type ViewStyle } from "react-native";
 import { GUTTER, radius as radii } from "@/theme";
 
-/**
- * Loading placeholders, the web's `.shimmer`: a faint block with a lavender light sweeping across.
- * Every block shares one animated value, so the whole screen shimmers in sync with a single animation.
- */
+// Shimmer placeholders; every block shares one animated value so the screen shimmers in sync
 const sweep = new Animated.Value(0);
 let running = 0;
 let loop: Animated.CompositeAnimation | null = null;
@@ -41,7 +38,7 @@ export function Skeleton({ width = "100%", height, radius = radii.md, style }: {
   );
 }
 
-/** A few lines of text: the last one shorter, as real paragraphs end. */
+// A few lines of text: the last one shorter, as real paragraphs end
 export function SkeletonLines({ lines = 2, height = 12, gap = 8, style }: { lines?: number; height?: number; gap?: number; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[{ gap }, style]}>
@@ -52,7 +49,7 @@ export function SkeletonLines({ lines = 2, height = 12, gap = 8, style }: { line
   );
 }
 
-/** Page heading placeholder: eyebrow, title, one line of copy. */
+// Page heading placeholder: eyebrow, title, one line of copy
 export function SkeletonHeading({ style }: { style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.heading, style]}>
@@ -63,7 +60,7 @@ export function SkeletonHeading({ style }: { style?: StyleProp<ViewStyle> }) {
   );
 }
 
-/** A horizontal row of chips. */
+// A horizontal row of chips
 export function SkeletonChips({ count = 4, style }: { count?: number; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.row, style]}>
@@ -74,7 +71,7 @@ export function SkeletonChips({ count = 4, style }: { count?: number; style?: St
   );
 }
 
-/** Two-column grid of portrait cards with a caption, as the wardrobe, saved looks and store grids. */
+// Two-column grid of portrait cards with a caption, as the wardrobe, saved looks and store grids
 export function SkeletonGrid({ count = 4, ratio = 3 / 4, caption = true, style }: { count?: number; ratio?: number; caption?: boolean; style?: StyleProp<ViewStyle> }) {
   const width = (SCREEN - GUTTER * 2 - 12) / 2;
   return (
@@ -89,7 +86,7 @@ export function SkeletonGrid({ count = 4, ratio = 3 / 4, caption = true, style }
   );
 }
 
-/** List rows: avatar circle plus two lines (notifications, chats, queues). */
+// List rows: avatar circle plus two lines (notifications, chats, queues)
 export function SkeletonRows({ count = 6, style }: { count?: number; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.rows, style]}>

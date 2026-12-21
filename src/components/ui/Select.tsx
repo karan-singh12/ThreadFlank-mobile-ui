@@ -17,7 +17,7 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** The web's `<select>` as a field that opens a bottom-sheet list. */
+// The web's `<select>` as a field that opens a bottom-sheet list
 export function Select({ label, value, options, onChange, placeholder = "Choose…", style }: Props) {
   const [open, setOpen] = useState(false);
   const current = options.find((o) => o.value === value);

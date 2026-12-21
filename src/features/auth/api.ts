@@ -8,7 +8,7 @@ export const authApi = {
   },
 
   async signup(payload: SignupPayload) {
-    // A session, or (when email verification is on) only a flag: the emailed link must be used first.
+    // A session, or (when email verification is on) only a flag: the emailed link must be used first
     return (await apiRequest<AuthSession | { requiresVerification: true; user: AuthUser }>(ENDPOINTS.auth.signup, { method: "POST", body: payload })).data;
   },
 
@@ -16,12 +16,12 @@ export const authApi = {
     return (await apiRequest<null>(ENDPOINTS.auth.verifyEmail, { method: "POST", body: payload })).message;
   },
 
-  /** Resolves with the server's message; the backend never reveals whether the email exists. */
+  // Resolves with the server's message; the backend never reveals whether the email exists
   async resendVerification(payload: ForgotPasswordPayload) {
     return (await apiRequest<null>(ENDPOINTS.auth.resendVerification, { method: "POST", body: payload })).message;
   },
 
-  /** Resolves with the server's message; the backend never reveals whether the email exists. */
+  // Resolves with the server's message; the backend never reveals whether the email exists
   async forgotPassword(payload: ForgotPasswordPayload) {
     return (await apiRequest<null>(ENDPOINTS.auth.forgotPassword, { method: "POST", body: payload })).message;
   },
@@ -30,7 +30,7 @@ export const authApi = {
     return (await apiRequest<null>(ENDPOINTS.auth.resetPassword, { method: "POST", body: payload })).message;
   },
 
-  /** Confirms a stored token is still accepted and returns the live user. */
+  // Confirms a stored token is still accepted and returns the live user
   async profile(token: string, signal?: AbortSignal) {
     return (await apiRequest<AuthUser>(ENDPOINTS.users.profile, { token, signal })).data;
   },

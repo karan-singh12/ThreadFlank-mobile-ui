@@ -26,7 +26,7 @@ import { SELF_ID, baseImage, usePeople, useScenes, useTwin, useWardrobe, type Pe
 import { errorMessage, OutOfCreditsError } from "@/lib/api/client";
 import { colors, GUTTER, TAB_BAR_HEIGHT } from "@/theme";
 
-/** How often the progress copy advances while a render runs. */
+// How often the progress copy advances while a render runs
 const STEP_MS = 5000;
 const FALLBACK_SCENE: StudioScene = { id: "studio", name: "Studio", category: "Studio", cssGradient: "radial-gradient(circle at 50% 30%, #2a2548 0%, #0d0c1f 70%)" };
 const nameOf = (p: Person) => (p.isSelf ? "You" : p.name);
@@ -58,7 +58,7 @@ export default function DrapeScreen() {
   const [step, setStep] = useState(0);
   const abortRef = useRef<AbortController | null>(null);
 
-  // ─── Scene: the user's saved default (on their twin profile), else the admin default ──
+  // Scene: the user's saved default (on their twin profile), else the admin default
   const categories = useMemo(() => ["all", ...Array.from(new Set(scenes.map((s) => s.category).filter(Boolean)))], [scenes]);
   const displayedScenes = useMemo(() => (sceneCategory === "all" ? scenes : scenes.filter((s) => s.category === sceneCategory)), [scenes, sceneCategory]);
   const sceneId = sceneChoice ?? twin?.backgroundId ?? null;
@@ -68,8 +68,8 @@ export default function DrapeScreen() {
     void saveTwin({ backgroundId: id }).catch(() => undefined);
   };
 
-  // ─── A garment passed in from Discover or a brand store (?image=), the Wardrobe (?item=) or Trending ──
-  // Same rules as the web: the garment type comes from ?type= or the piece's category, and ?piece= credits the brand.
+  // A garment passed in from Discover or a brand store (?image=), the Wardrobe (?item=) or Trending
+  // As on the web: garment type from ?type= or the piece's category, and ?piece= credits the brand
   const preload = useMemo((): Outfit | null => {
     const item = wardrobeItems.find((i) => i.id === params.item);
     if (item) return outfitFromItem(item);
@@ -92,13 +92,13 @@ export default function DrapeScreen() {
     if (!preload || preload.preview === preloaded) return;
     setPreloaded(preload.preview);
     const category = wardrobeItems.find((i) => i.id === preload.itemId)?.category;
-    // A new garment from outside replaces that slot for the person it was opened for.
+    // A new garment from outside replaces that slot for the person it was opened for
     setMembers((prev) => ({ ...prev, [initialPerson]: withPiece(prev[initialPerson] ?? emptyMember(), slotForOutfit(preload, category), preload) }));
     setRun({ status: "idle" });
     setView({ kind: "main" });
   }, [preload, preloaded, wardrobeItems, initialPerson]);
 
-  // ─── People in the look ─────────────────────────────────────────────────────
+  // People in the look
   const selectedPeople = useMemo(() => {
     const list = selectedIds.map((id) => people.find((p) => p.id === id)).filter((p): p is Person => Boolean(p));
     return list.length > 0 ? list : [people[0] ?? { id: SELF_ID, name: "You", relation: "You", isSelf: true }];
@@ -113,7 +113,7 @@ export default function DrapeScreen() {
   const removePerson = (id: string) => setSelectedIds((prev) => (prev.length <= 1 ? prev : prev.filter((x) => x !== id)));
   const updateMember = (id: string, next: MemberSpec) => setMembers((prev) => ({ ...prev, [id]: next }));
 
-  // ─── Can we render? ─────────────────────────────────────────────────────────
+  // Can we render?
   const missingTwins = selectedPeople.filter((p) => !baseImage(p));
   const anyOutfit = selectedPeople.some((p) => filledPieces(members[p.id]).length > 0);
   const running = run.status === "running";
@@ -138,7 +138,7 @@ export default function DrapeScreen() {
 
   const finish = (image: string, extra: Partial<Result> = {}) => setRun({ status: "done", result: { image, poses: [], history: [], ...extra } });
 
-  /** One request for everyone: the backend dresses each person in all their pieces and places them in the scene. */
+  // One request dresses everyone and places them in the scene
   const generate = async () => {
     if (!token) return;
     abortRef.current?.abort();
@@ -157,7 +157,7 @@ export default function DrapeScreen() {
         finish(res.imageUrl, { note: partial });
         return;
       }
-      // The group couldn't be composed into one photo: show everyone's render side by side.
+      // The group couldn't be composed into one photo: show everyone's render side by side
       const images = res.people.map((p) => p.imageUrl);
       if (images.length) finish(images[0], { collage: images, note: [copy.group.collage, partial].filter(Boolean).join(" ") });
       else setRun({ status: "error", message: res.composeError || "Couldn't combine the renders into one image. Try again." });
@@ -283,9 +283,7 @@ export default function DrapeScreen() {
         </View>
       </ScrollView>
 
-      {/* The Drape button, docked above the tab bar as on the web. It sits on a solid backing so a
-          disabled button dims instead of showing the page through it; the reason it is disabled is
-          read out to screen readers, as the web gives it as a tooltip. */}
+      {/* Docked above the tab bar on a solid backing so a disabled button dims; screen readers hear why it's disabled */}
       <View style={[styles.dock, { bottom: dockBottom }]} pointerEvents="box-none">
         <View style={styles.dockBacking}>
           {!running && shortOfCredits ? (

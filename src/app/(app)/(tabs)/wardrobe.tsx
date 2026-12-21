@@ -29,7 +29,7 @@ import { useWardrobe, useWardrobeCache } from "@/features/workspace/hooks";
 import { errorMessage } from "@/lib/api/client";
 import { colors, fonts, gradients, GUTTER, radius, TAB_BAR_HEIGHT } from "@/theme";
 
-// Same sections as the web's Wardrobe page (User-Panel/src/features/wardrobe/WardrobeView.tsx); the planner is its own tab.
+// Same sections as the web's WardrobeView; the planner is its own tab
 const TABS = [
   { id: "items", label: "My Wardrobe" },
   { id: "insights", label: "Insights" },
@@ -175,7 +175,7 @@ function ItemsTab({ tabs, bottom }: { tabs: ReactNode; bottom: number }) {
     </View>
   );
 
-  // The first cell is the "Add a piece" tile, as on the web; a spacer keeps an odd last row half-width.
+  // The first cell is the "Add a piece" tile, as on the web; a spacer keeps an odd last row half-width
   const cells: (WardrobeItem | typeof ADD)[] = items.length ? [ADD, ...shown] : [];
   if (cells.length % 2) cells.push(SPACER);
 

@@ -24,7 +24,7 @@ import { colors, fonts, GUTTER, radius, TAB_BAR_HEIGHT } from "@/theme";
 type Tab = "looks" | "events";
 const OCCASION_FILTERS = [{ id: "all", label: "All Occasions" }, ...OCCASIONS];
 
-/** Saved looks and circle events share one screen, as on the web. */
+// Saved looks and circle events share one screen, as on the web
 export default function SavedScreen() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ tab?: string; look?: string }>();
@@ -35,7 +35,7 @@ export default function SavedScreen() {
     if (params.tab === "events" || params.tab === "looks") setTab(params.tab);
   }, [params.tab]);
 
-  // Notification links point at /saved?look=<id>.
+  // Notification links point at /saved?look=<id>
   useEffect(() => {
     if (params.look) router.push({ pathname: "/look/[id]", params: { id: params.look } });
   }, [params.look]);

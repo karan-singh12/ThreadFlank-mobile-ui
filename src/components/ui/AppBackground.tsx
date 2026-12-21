@@ -2,10 +2,7 @@ import { StyleSheet, View, useWindowDimensions } from "react-native";
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from "react-native-svg";
 import { colors } from "@/theme";
 
-/**
- * The dark canvas with the web app's still violet and blue glows (AppShell's blurred
- * circles), drawn as SVG radial gradients since React Native views can't blur.
- */
+// The web's violet and blue glows as SVG radial gradients, since React Native views can't blur
 export function AppBackground({ variant = "app" }: { variant?: "app" | "auth" }) {
   const { width, height } = useWindowDimensions();
   const strong = variant === "auth";

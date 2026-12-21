@@ -15,7 +15,7 @@ const SPOT: Record<Glow["at"], ViewStyle> = {
   "bottom-right": { bottom: -70, right: -50 },
 };
 
-/** Soft colour glow inside a card (the web's blurred circle), drawn as a radial gradient. */
+// Soft colour glow inside a card (the web's blurred circle), drawn as a radial gradient
 export function CardGlow({ glow, size = 200 }: { glow: Glow; size?: number }) {
   const id = `glow-${glow.at}-${glow.color.replace("#", "")}`;
   return (
@@ -33,7 +33,7 @@ export function CardGlow({ glow, size = 200 }: { glow: Glow; size?: number }) {
   );
 }
 
-/** Small dark keycap holding an icon (web `.keycap` + `.icon-silver`). */
+// Small dark keycap holding an icon (web `.keycap` + `.icon-silver`)
 export function Keycap({ icon: Icon, size = 28, iconSize = 14 }: { icon: LucideIcon; size?: number; iconSize?: number }) {
   return (
     <View style={[styles.keycap, { width: size, height: size, borderRadius: size * 0.3 }]}>
@@ -42,7 +42,7 @@ export function Keycap({ icon: Icon, size = 28, iconSize = 14 }: { icon: LucideI
   );
 }
 
-/** One card in a control rail: violet glass with a colour glow, a keycap icon and a title row. */
+// One card in a control rail: violet glass with a colour glow, a keycap icon and a title row
 export function Step({ label, icon, glow, aside, children, style }: { label: string; icon: LucideIcon; glow: Glow; aside?: ReactNode; children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return (
     <GlassCard padding={14} style={style}>

@@ -12,7 +12,7 @@ import type { MemberSpec, Outfit } from "./types";
 
 type WithCredits<T> = T & { creditsLeft?: number };
 
-/** Drape responses are wrapped by the API ({ data: { …, creditsLeft } }); returns the inner result. */
+// Drape responses are wrapped by the API ({ data: { …, creditsLeft } }); returns the inner result
 async function drapeRequest<T>(path: string, body: unknown, opts: { signal?: AbortSignal; timeoutMs?: number; token: string; onCredits?: (n?: number) => void }) {
   const res = await apiRequest<WithCredits<T>>(path, { method: "POST", token: opts.token, body, signal: opts.signal, timeoutMs: opts.timeoutMs ?? 240_000 });
   const result = (res.data ?? (res as unknown as WithCredits<T>)) as WithCredits<T>;
@@ -20,13 +20,13 @@ async function drapeRequest<T>(path: string, body: unknown, opts: { signal?: Abo
   return result;
 }
 
-// ─── Outfit helpers ─────────────────────────────────────────────────────────
+// Outfit helpers
 
 export const emptyMember = (): MemberSpec => ({ pieces: {}, notes: "" });
 
 export const filledPieces = (m: MemberSpec | undefined) => DRAPE_SLOTS.flatMap((s) => (m?.pieces[s.id] ? [{ slot: s.id, outfit: m.pieces[s.id]! }] : []));
 
-/** Sets one slot. A full outfit and a top/bottom can't both be worn, so picking one clears the other. */
+// Sets one slot. A full outfit and a top/bottom can't both be worn, so picking one clears the other
 export function withPiece(m: MemberSpec, slot: DrapeSlot, outfit: Outfit | null): MemberSpec {
   const pieces = { ...m.pieces };
   if (outfit) {
@@ -53,7 +53,7 @@ export function outfitFromItem(item: WardrobeItem): Outfit {
   return { source: "wardrobe", preview: item.image, label: item.name, type: typeForCategory(item.category), itemId: item.id };
 }
 
-/** Which slot a wardrobe item or a garment type belongs in. */
+// Which slot a wardrobe item or a garment type belongs in
 export function slotForOutfit(outfit: Outfit, category?: string): DrapeSlot {
   const byCategory = DRAPE_SLOTS.find((s) => s.wardrobe && s.wardrobe === category);
   if (byCategory) return byCategory.id;
@@ -70,7 +70,7 @@ export function hostOf(url: string) {
 const PARTNER = ["partner", "spouse", "wife", "husband", "girlfriend", "boyfriend", "fiance", "fiancé", "fiancée"];
 const FAMILY = ["parent", "child", "family", "mother", "father", "son", "daughter"];
 
-/** Mirrors the backend: Partner → couple, Parent/Child/Family → family, all siblings → siblings, else friends. */
+// Mirrors the backend: Partner → couple, Parent/Child/Family → family, all siblings → siblings, else friends
 export function resolvePosture(people: Person[], posture: GroupPosture): Exclude<GroupPosture, "auto"> | null {
   if (people.length < 2) return null;
   if (posture !== "auto") return posture;
@@ -85,9 +85,9 @@ export const postureLabel = (id: GroupPosture | null) => GROUP_POSTURES.find((p)
 
 export const skinLabel = (hex?: string | null) => SKIN_TONES.find((t) => t.hex === hex)?.label;
 
-// ─── Render requests ────────────────────────────────────────────────────────
+// Render requests
 
-/** Own uploads and local photos are inlined as data URIs; public product URLs pass through for the server to fetch. */
+// Own uploads and local photos are inlined; public URLs pass through for the server to fetch
 async function sendable(path: string, max: number) {
   return isOwnAsset(path) ? toDataUrl(path, max) : path;
 }
@@ -114,7 +114,7 @@ export type GroupDrapeInput = {
   styling: string;
 };
 
-/** The request body for POST /drape/group: one entry per person with their twin, body and every piece. */
+// The request body for POST /drape/group: one entry per person with their twin, body and every piece
 async function buildGroupPayload({ people, members, posture, scene, styling }: GroupDrapeInput) {
   const specs = await Promise.all(
     people.map(async (p) => {
@@ -157,7 +157,7 @@ export type GroupDrapeResult = {
   composeError?: string;
 };
 
-/** Renders everyone in one request: each twin is dressed, then the group is composed into one photo. */
+// Renders everyone in one request: each twin is dressed, then the group is composed into one photo
 export async function runGroupDrape(input: GroupDrapeInput, opts: { token: string; signal?: AbortSignal; onCredits?: (n?: number) => void }) {
   return drapeRequest<GroupDrapeResult>(ENDPOINTS.drape.group, await buildGroupPayload(input), { ...opts, timeoutMs: 300_000 });
 }
@@ -167,17 +167,17 @@ export type LookEdit =
   | { mode: "makeup"; makeup: { lipstick?: string; eyeshadow?: string; blush?: number; finish?: string } }
   | { mode: "describe"; prompt: string };
 
-/** Re-poses a look, applies makeup, or dresses a person from a text prompt. */
+// Re-poses a look, applies makeup, or dresses a person from a text prompt
 export async function editLook(image: string, edit: LookEdit, opts: { token: string; signal?: AbortSignal; onCredits?: (n?: number) => void }) {
   return (await drapeRequest<{ imageUrl: string }>(ENDPOINTS.drape.lookEdit, { image: await editableImage(image), ...edit }, opts)).imageUrl;
 }
 
-/** "Make it move": turns a look into a short video (1–3 minutes). */
+// "Make it move": turns a look into a short video (1–3 minutes)
 export async function animateLook(image: string, motion: string, opts: { token: string; signal?: AbortSignal; onCredits?: (n?: number) => void }) {
   return (await drapeRequest<{ videoUrl: string }>(ENDPOINTS.drape.animate, { image: await editableImage(image), motion }, { ...opts, timeoutMs: 400_000 })).videoUrl;
 }
 
-/** Finds the main product image on a store page (scraped by the web app's server route). */
+// Finds the main product image on a store page (scraped by the web app's server route)
 export async function fetchGarmentImage(url: string) {
   let res: Response;
   try {

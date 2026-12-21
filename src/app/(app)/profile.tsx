@@ -21,7 +21,7 @@ import { colors } from "@/theme";
 const TABS = ["twin", "circle", "stylist", "account"] as const;
 type Tab = (typeof TABS)[number];
 
-/** Your profile: twin (selfie + body), Twin Circle, stylist application and account. */
+// Your profile: twin (selfie + body), Twin Circle, stylist application and account
 export default function ProfileScreen() {
   const params = useLocalSearchParams<{ tab?: string }>();
   const initial = (TABS as readonly string[]).includes(params.tab ?? "") ? (params.tab as Tab) : "twin";

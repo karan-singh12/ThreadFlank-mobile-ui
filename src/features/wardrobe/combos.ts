@@ -7,13 +7,13 @@ const UNWORN_DAYS = 90;
 const DAY_MS = 86_400_000;
 export { UNWORN_DAYS };
 
-/** Owned for 90+ days and never worn, or last worn 90+ days ago. */
+// Owned for 90+ days and never worn, or last worn 90+ days ago
 export function isUnworn(item: WardrobeItem) {
   const ref = item.lastWornAt ?? item.createdAt;
   return Date.now() - new Date(ref).getTime() > UNWORN_DAYS * DAY_MS;
 }
 
-/** Small deterministic PRNG so a given "shuffle" seed always yields the same set. */
+// Small deterministic PRNG so a given "shuffle" seed always yields the same set
 function rng(seed: number) {
   let a = seed >>> 0;
   return () => {
@@ -36,7 +36,7 @@ function shuffle<T>(list: T[], r: () => number) {
   return out;
 }
 
-/** Most common occasion tag across the pieces, else casual. */
+// Most common occasion tag across the pieces, else casual
 function occasionFor(pieces: WardrobeItem[]) {
   const counts = new Map<string, number>();
   for (const tag of pieces.flatMap((p) => p.tags.map((t) => t.toLowerCase()))) {
@@ -46,11 +46,7 @@ function occasionFor(pieces: WardrobeItem[]) {
   return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "casual";
 }
 
-/**
- * Builds outfit combinations only from owned items: a top + bottom pair or a one-piece
- * (dress / ethnic set), finished with shoes, an optional layer and an optional accessory.
- * Shown instantly while the AI stylist works, and as its fallback.
- */
+// Owned-only combos (top + bottom or a one-piece, plus extras), shown while the AI stylist works
 export function buildCombos(items: WardrobeItem[], seed: number, count = 3): Combo[] {
   const r = rng(seed);
   const by = (...cats: string[]) => items.filter((i) => cats.includes(i.category));

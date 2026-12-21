@@ -9,7 +9,7 @@ import { colors, radius } from "@/theme";
 
 const OffersContext = createContext<ApiOffer[]>([]);
 
-/** Loads the brand's running offers once for the whole store screen (web StoreOffers). */
+// Loads the brand's running offers once for the whole store screen (web StoreOffers)
 export function OffersProvider({ slug, children }: { slug: string; children: ReactNode }) {
   const [offers, setOffers] = useState<ApiOffer[]>([]);
   useEffect(() => {
@@ -22,7 +22,7 @@ export function OffersProvider({ slug, children }: { slug: string; children: Rea
   return <OffersContext.Provider value={offers}>{children}</OffersContext.Provider>;
 }
 
-/** The offer covering a piece: one naming the piece beats a whole-store one. */
+// The offer covering a piece: one naming the piece beats a whole-store one
 export function useOfferFor(pieceId: string): ApiOffer | null {
   const offers = useContext(OffersContext);
   return useMemo(() => offers.find((o) => o.productIds.includes(pieceId)) ?? offers.find((o) => o.productIds.length === 0) ?? null, [offers, pieceId]);
@@ -30,7 +30,7 @@ export function useOfferFor(pieceId: string): ApiOffer | null {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** "2d 4h" while there's time; "03:12:09" in the last day. */
+// "2d 4h" while there's time; "03:12:09" in the last day
 export function timeLeft(endsAt: string, now: number) {
   const ms = Math.max(0, new Date(endsAt).getTime() - now);
   const s = Math.floor(ms / 1000);
@@ -63,7 +63,7 @@ function CopyCode({ offer }: { offer: ApiOffer }) {
       setTimeout(() => setCopied(false), 2000);
       void discoverApi.offerCopied(offer.id);
     } catch {
-      // The code is still on screen to type.
+      // The code is still on screen to type
     }
   };
   return (
@@ -76,7 +76,7 @@ function CopyCode({ offer }: { offer: ApiOffer }) {
   );
 }
 
-/** The store's running offers, under the hero. Hidden when there are none. */
+// The store's running offers, under the hero. Hidden when there are none
 export function OfferStrip({ accent }: { accent: string }) {
   const offers = useContext(OffersContext);
   if (offers.length === 0) return null;
@@ -116,7 +116,7 @@ export function OfferStrip({ accent }: { accent: string }) {
   );
 }
 
-/** Small pill on a piece card. */
+// Small pill on a piece card
 export function OfferBadge({ pieceId, accent }: { pieceId: string; accent: string }) {
   const offer = useOfferFor(pieceId);
   if (!offer) return null;
@@ -129,7 +129,7 @@ export function OfferBadge({ pieceId, accent }: { pieceId: string; accent: strin
   );
 }
 
-/** The offer line in the quick view: label, code to copy, countdown. */
+// The offer line in the quick view: label, code to copy, countdown
 export function PieceOffer({ pieceId, accent }: { pieceId: string; accent: string }) {
   const offer = useOfferFor(pieceId);
   if (!offer) return null;

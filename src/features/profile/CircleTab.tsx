@@ -28,7 +28,7 @@ import { BodyForm, bodySummary, EMPTY_BODY, toNumber, type BodyValues } from "./
 const RELATION_OPTIONS = RELATIONS.map((r) => ({ value: r, label: r }));
 const str = (n: number | null | undefined) => (n ? String(n) : "");
 
-/** Your Twin Circle: managed profiles for family without an account, and friends linked by invite. */
+// Your Twin Circle: managed profiles for family without an account, and friends linked by invite
 export function CircleTab() {
   const circle = useCircle();
   const [editing, setEditing] = useState<CircleMember | "new" | null>(null);
@@ -218,7 +218,7 @@ export function CircleTab() {
 
 type MemberInput = { name: string; relation: string; gender?: string; age?: number; heightCm?: number; weightKg?: number; skinTone?: string; photo?: string };
 
-/** Add or edit a circle member: name, relation, selfie and body details, plus consent. */
+// Add or edit a circle member: name, relation, selfie and body details, plus consent
 function MemberSheet({ editing, onClose, onSave }: { editing: CircleMember | "new" | null; onClose: () => void; onSave: (m: MemberInput) => Promise<void> }) {
   const initial = editing && editing !== "new" ? editing : null;
   return (
@@ -281,7 +281,7 @@ function MemberForm({ initial, onSave }: { initial: CircleMember | null; onSave:
   );
 }
 
-/** Invite a friend (an existing account) into your circle with a relation. */
+// Invite a friend (an existing account) into your circle with a relation
 function InviteSheet({ open, existing, onClose, onInvite }: { open: boolean; existing: Set<string>; onClose: () => void; onInvite: (userId: string, relation: string) => Promise<void> }) {
   const { token } = useAuth();
   const friends = useQuery({ queryKey: queryKeys.friends(token).concat("invite"), queryFn: () => chatApi.fetchFriendsList(token!), enabled: Boolean(open && token) });

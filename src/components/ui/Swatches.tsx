@@ -3,7 +3,7 @@ import { Pressable } from "@/components/ui/Pressable";
 import { colors } from "@/theme";
 import { AppText } from "./AppText";
 
-/** Colour swatch picker (makeup shades, skin tones). */
+// Colour swatch picker (makeup shades, skin tones)
 export function Swatches({
   label,
   options,

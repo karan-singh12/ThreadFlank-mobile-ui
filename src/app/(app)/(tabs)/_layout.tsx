@@ -2,10 +2,7 @@ import { Tabs } from "expo-router/js-tabs";
 import { TabBar } from "@/components/navigation/TabBar";
 import { colors } from "@/theme";
 
-/**
- * Same five tabs as the web app: Discover, Feed, Drape, Wardrobe, Planner. Saved looks and Messages
- * stay tab screens (so their links keep working) but have no tab: they open from the account menu.
- */
+// Same five tabs as the web; Saved and Messages stay screens without a tab so their links still work
 export default function TabsLayout() {
   return (
     <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.canvas }, animation: "fade", lazy: true }}>

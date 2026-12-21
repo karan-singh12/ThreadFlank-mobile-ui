@@ -1,7 +1,7 @@
-// Same client as the web (User-Panel/src/features/feed/api.ts).
+// Same client as the web (User-Panel/src/features/feed/api.ts)
 import { apiRequest } from "@/lib/api/client";
 
-/** One thing a brand made in its AI studio: a promo reel, a motion clip, or a piece shot on a model. */
+// One thing a brand made in its AI studio: a promo reel, a motion clip, or a piece shot on a model
 export interface ApiFeedMedia {
   id: string;
   kind: "reel" | "clip" | "shoot";
@@ -10,22 +10,22 @@ export interface ApiFeedMedia {
   poster?: string;
   aspectRatio: string;
   title: string;
-  /** A shoot on an AI model (false for a studio photo tool). */
+  // A shoot on an AI model (false for a studio photo tool)
   onModel?: boolean;
   at: string;
   brand: { id: string; name: string; slug: string; logoUrl: string | null; isVerified: boolean };
-  /** The catalog piece it shows, while that piece is live. */
+  // The catalog piece it shows, while that piece is live
   piece?: { id: string; title: string; price: number; image: string };
 }
 
 export interface ApiFeedMediaPage {
   items: ApiFeedMedia[];
-  /** Pass back as `before` for the next page; null at the end. */
+  // Pass back as `before` for the next page; null at the end
   nextCursor: string | null;
 }
 
 export const feedApi = {
-  /** Brands' finished reels, clips and model shoots, newest first. An older backend without the route gives an empty page. */
+  // Brands' finished AI media, newest first; older backends without the route return an empty page
   async media(params: { before?: string | null; limit?: number; brandId?: string } = {}): Promise<ApiFeedMediaPage> {
     const q = new URLSearchParams();
     if (params.before) q.set("before", params.before);

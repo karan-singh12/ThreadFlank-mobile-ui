@@ -10,15 +10,15 @@ type Props = {
   src?: string | null;
   alt?: string;
   fit?: ImageContentFit;
-  /** Gradient shown while there's no image (or it failed), as the web's `Art` tones. */
+  // Gradient shown while there's no image (or it failed), as the web's `Art` tones
   tone?: string;
   style?: StyleProp<ViewStyle>;
-  /** Show the alt text's initials on the placeholder. */
+  // Show the alt text's initials on the placeholder
   initials?: boolean;
   transition?: number;
 };
 
-/** Remote or local image resolved through `assetUrl`, with a tone gradient fallback. */
+// Remote or local image resolved through `assetUrl`, with a tone gradient fallback
 export function Photo({ src, alt = "", fit = "cover", tone = "violet", style, initials = false, transition = 180 }: Props) {
   const [failed, setFailed] = useState(false);
   const uri = assetUrl(src);

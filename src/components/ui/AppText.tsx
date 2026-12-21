@@ -10,7 +10,7 @@ export type AppTextProps = TextProps & {
   align?: TextStyle["textAlign"];
 };
 
-/** Text in the app's font and type scale. Defaults to body copy in white. */
+// Text in the app's font and type scale. Defaults to body copy in white
 export function AppText({ variant = "body", color = colors.ink, weight, align, style, ...props }: AppTextProps) {
   return (
     <Text

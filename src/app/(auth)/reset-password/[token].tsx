@@ -19,7 +19,7 @@ import { colors } from "@/theme";
 
 const copy = authContent.resetPassword;
 
-/** Opened from the reset email's deep link: threadflank://reset-password/<token>. */
+// Opened from the reset email's deep link: threadflank://reset-password/<token>
 export default function ResetPasswordScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const [formError, setFormError] = useState<string | null>(null);

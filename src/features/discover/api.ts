@@ -12,9 +12,9 @@ export interface ApiBrand {
   socialLinks?: Record<string, string> | null;
 }
 
-// ─── Brand directory and store (same shapes as the web app's discover/api.ts) ───
+// Brand directory and store (same shapes as the web app's discover/api.ts)
 
-/** A garment from a brand's own catalog, as shoppers see it (no SKU, no internal counters). */
+// A garment from a brand's own catalog, as shoppers see it (no SKU, no internal counters)
 export interface ApiShowcaseProduct {
   id: string;
   title: string;
@@ -30,10 +30,10 @@ export interface ApiShowcaseProduct {
   hasBuyLink: boolean;
   featured: boolean;
   newDrop: boolean;
-  /** "low" shows as "Only N left"; the count is shared only then. */
+  // "low" shows as "Only N left"; the count is shared only then
   stockState?: "in" | "low" | "out";
   stockLeft?: number;
-  /** Sizes and colours with availability (no stock numbers). */
+  // Sizes and colours with availability (no stock numbers)
   variants?: ApiPieceVariant[];
   sizeChart?: ApiSizeChart;
   fitNotes?: string;
@@ -50,7 +50,7 @@ export interface ApiPieceVariant {
   low: boolean;
 }
 
-/** The first column is the size; the rest are measurements in `unit`. */
+// The first column is the size; the rest are measurements in `unit`
 export interface ApiSizeChart {
   unit: "in" | "cm";
   columns: string[];
@@ -70,7 +70,7 @@ export interface ApiShowcaseDrop {
   joined: boolean;
 }
 
-/** One card on the Brands page (brands are paged in 24 at a time). */
+// One card on the Brands page (brands are paged in 24 at a time)
 export interface ApiBrandCard {
   id: string;
   name: string;
@@ -105,14 +105,14 @@ export interface ApiStorePiece extends ApiShowcaseProduct {
 export interface ApiStoreFacets {
   categories: { name: string; count: number; cover: string }[];
   occasions: { name: string; count: number }[];
-  /** The brand's own groupings (e.g. "Wedding Edit 2026"), biggest first. */
+  // The brand's own groupings (e.g. "Wedding Edit 2026"), biggest first
   collections: { name: string; count: number; cover: string }[];
   pieces: number;
   minPrice: number | null;
   maxPrice: number | null;
 }
 
-/** A brand's virtual store: everything the top of its page needs in one call. */
+// A brand's virtual store: everything the top of its page needs in one call
 export interface ApiStore {
   brand: {
     id: string;
@@ -129,7 +129,7 @@ export interface ApiStore {
     followers: number;
     following: boolean;
     gstRegistered?: boolean;
-    /** Threadflank checked the GST number on the GST portal. */
+    // Threadflank checked the GST number on the GST portal
     gstVerified?: boolean;
     announcementText: string;
     flagshipAddress: string;
@@ -142,11 +142,11 @@ export interface ApiStore {
   showcase: { pieces: ApiStorePiece[]; isFallback: boolean };
   newIn: ApiStorePiece[];
   drops: ApiShowcaseDrop[];
-  /** The brand's own arrangement from its Store Builder. Null (or missing) shows the standard page. */
+  // The brand's own arrangement from its Store Builder. Null (or missing) shows the standard page
   layout?: ApiStoreLayout | null;
 }
 
-// ─── Store Builder, rankings, launches, campaigns and brand community (same as web) ───
+// Store Builder, rankings, launches, campaigns and brand community (same as web)
 
 export type ApiStoreSectionType = "pinned" | "featured" | "new_arrivals" | "bestsellers" | "collection" | "occasion" | "category" | "launches" | "videos";
 
@@ -159,7 +159,7 @@ export interface ApiStoreVideo {
   poster?: string;
 }
 
-/** One section the brand placed on its store, already filled with live pieces, drops or videos. */
+// One section the brand placed on its store, already filled with live pieces, drops or videos
 export interface ApiStoreSection {
   id: string;
   type: ApiStoreSectionType;
@@ -269,12 +269,12 @@ export interface ApiLaunchPage {
   pieces: ApiStorePiece[];
 }
 
-/** A discount code or flash sale running on a brand's store. */
+// A discount code or flash sale running on a brand's store
 export type ApiOffer = { id: string; kind: "COUPON" | "FLASH_SALE"; title: string; code: string | null; label: string; productIds: string[]; endsAt: string };
 
 export type ApiShopperLook = { id: string; imageUrl: string; caption: string | null; by: string };
 
-/** Empty list instead of an error, for rows that simply hide when there is nothing to show. */
+// Empty list instead of an error, for rows that simply hide when there is nothing to show
 async function listOr<T>(path: string, token?: string | null): Promise<T[]> {
   try {
     return (await apiRequest<T[]>(path, { token: token ?? undefined })).data ?? [];
@@ -319,7 +319,7 @@ export interface ApiShowcaseBrand {
   drops: ApiShowcaseDrop[];
 }
 
-/** A Discover category the admin set up, in the admin's order. */
+// A Discover category the admin set up, in the admin's order
 export interface ApiDiscoverCategory {
   id: string;
   name: string;
@@ -364,12 +364,12 @@ export interface ApiBrandPost {
   likesCount: number;
   commentsCount: number;
   sharesCount?: number;
-  /** The brand has set a store link, so Buy can go through the tracked redirect. */
+  // The brand has set a store link, so Buy can go through the tracked redirect
   hasBuyLink?: boolean;
   likedByMe: boolean;
-  /** Saved to the viewer's Saved looks. */
+  // Saved to the viewer's Saved looks
   savedByMe?: boolean;
-  /** The two newest comments, oldest first, for the preview under the post. */
+  // The two newest comments, oldest first, for the preview under the post
   latestComments?: ApiPostComment[];
   publishedAt: string;
   brand: { id: string; name: string; slug: string; logoUrl: string | null; isVerified: boolean };
@@ -384,7 +384,7 @@ export interface ApiBrandStory {
   expiresAt: string;
   createdAt: string;
   viewsCount?: number;
-  /** Whether the signed-in viewer has seen it. */
+  // Whether the signed-in viewer has seen it
   viewed?: boolean;
   brand: { id: string; name: string; slug: string; logoUrl: string | null; isVerified: boolean };
 }
@@ -395,7 +395,7 @@ export interface ApiPostComment {
   userId: string;
   content: string;
   createdAt: string;
-  /** Public author fields; the API never sends emails with comments. */
+  // Public author fields; the API never sends emails with comments
   user?: { id: string; username: string; avatar: string | null };
 }
 
@@ -419,7 +419,7 @@ function query(params: Record<string, string | number | boolean | null | undefin
 }
 
 export const discoverApi = {
-  /** One page of brand cards: search, category and sort are done by the server. */
+  // One page of brand cards: search, category and sort are done by the server
   async directory(params: { page?: number; limit?: number; q?: string; category?: string; sort?: DirectorySort }, signal?: AbortSignal): Promise<ApiDirectoryPage> {
     return (await apiRequest<ApiDirectoryPage>(ENDPOINTS.discover.directory + query(params), { signal })).data;
   },
@@ -434,7 +434,7 @@ export const discoverApi = {
 
   async store(slug: string, token?: string | null): Promise<ApiStore> {
     const store = (await apiRequest<ApiStore>(ENDPOINTS.discover.store(slug), { token })).data;
-    // A backend that predates collections does not send them; show the store without that section.
+    // A backend that predates collections does not send them; show the store without that section
     store.facets.collections ??= [];
     return store;
   },
@@ -443,7 +443,7 @@ export const discoverApi = {
     return (await apiRequest<ApiPiecesPage>(ENDPOINTS.discover.pieces(slug) + query({ ...q }), { token, signal })).data;
   },
 
-  /** Approved brands with their real catalog preview and upcoming drops. */
+  // Approved brands with their real catalog preview and upcoming drops
   async showcase(token?: string | null): Promise<ApiShowcaseBrand[]> {
     try {
       return (await apiRequest<ApiShowcaseBrand[]>(ENDPOINTS.discover.showcase, { token })).data ?? [];
@@ -452,7 +452,7 @@ export const discoverApi = {
     }
   },
 
-  /** The categories admins manage for Discover, in order. Empty if none are set up. */
+  // The categories admins manage for Discover, in order. Empty if none are set up
   async categories(): Promise<ApiDiscoverCategory[]> {
     try {
       return (await apiRequest<ApiDiscoverCategory[]>(ENDPOINTS.discover.categories)).data ?? [];
@@ -461,7 +461,7 @@ export const discoverApi = {
     }
   },
 
-  /** Brands that won the latest runway auction. */
+  // Brands that won the latest runway auction
   async spotlight(): Promise<ApiSpotlight> {
     try {
       return (await apiRequest<ApiSpotlight>(ENDPOINTS.discover.spotlight)).data ?? { period: null, brands: [] };
@@ -510,12 +510,12 @@ export const discoverApi = {
     return (await apiRequest<{ liked: boolean; likesCount: number }>(ENDPOINTS.discover.like(postId), { method: "POST", token })).data;
   },
 
-  /** Counts a share of a post (fire and forget). */
+  // Counts a share of a post (fire and forget)
   async recordShare(token: string | null | undefined, postId: string) {
     await apiRequest<unknown>(ENDPOINTS.discover.share(postId), { method: "POST", token }).catch(() => undefined);
   },
 
-  /** Save a brand post to the user's Saved looks, or remove it. */
+  // Save a brand post to the user's Saved looks, or remove it
   async toggleSave(token: string, postId: string) {
     return (await apiRequest<{ saved: boolean; lookId?: string }>(ENDPOINTS.discover.save(postId), { method: "POST", token })).data;
   },
@@ -524,12 +524,12 @@ export const discoverApi = {
     return (await apiRequest<ApiBrandPost>(ENDPOINTS.discover.post(postId), { token })).data;
   },
 
-  /** Comments on a brand post, oldest first. */
+  // Comments on a brand post, oldest first
   async listComments(token: string | null | undefined, postId: string) {
     return (await apiRequest<ApiPostComment[]>(ENDPOINTS.discover.comments(postId), { token })).data ?? [];
   },
 
-  /** Delete one of your own comments; returns the post's new comment count. */
+  // Delete one of your own comments; returns the post's new comment count
   async deleteComment(token: string, postId: string, commentId: string) {
     return (await apiRequest<{ commentsCount: number }>(ENDPOINTS.discover.comment(postId, commentId), { method: "DELETE", token })).data;
   },
@@ -550,7 +550,7 @@ export const discoverApi = {
     await apiRequest<unknown>(ENDPOINTS.discover.storyView(storyId), { method: "POST", token }).catch(() => undefined);
   },
 
-  // ── Rankings (earned only; sponsored placement is the spotlight) ──
+  // Rankings (earned only; sponsored placement is the spotlight)
   async rankedBrands(limit = 20): Promise<ApiRankedBrand[]> {
     try {
       return (await apiRequest<{ month: string; items: ApiRankedBrand[] }>(`${ENDPOINTS.discover.rankedBrands}?limit=${limit}`)).data?.items ?? [];
@@ -560,7 +560,7 @@ export const discoverApi = {
   },
   mostDraped: (days: 7 | 30 = 7, limit = 20) => listOr<ApiMostDraped>(`${ENDPOINTS.discover.mostDraped}?days=${days}&limit=${limit}`),
 
-  // ── Launches and campaigns ──
+  // Launches and campaigns
   async latestLaunches(): Promise<{ live: ApiLaunchCard[]; upcoming: ApiLaunchCard[] }> {
     try {
       return (await apiRequest<{ live: ApiLaunchCard[]; upcoming: ApiLaunchCard[] }>(ENDPOINTS.discover.latestLaunches)).data ?? { live: [], upcoming: [] };
@@ -568,7 +568,7 @@ export const discoverApi = {
       return { live: [], upcoming: [] };
     }
   },
-  /** A launch page: countdown before launch, the collection after. */
+  // A launch page: countdown before launch, the collection after
   async launch(dropId: string, token?: string | null): Promise<ApiLaunchPage> {
     return (await apiRequest<ApiLaunchPage>(ENDPOINTS.discover.launch(dropId), { token: token ?? undefined })).data;
   },
@@ -577,13 +577,13 @@ export const discoverApi = {
     return (await apiRequest<ApiCampaignPage>(ENDPOINTS.discover.campaign(slug), { token: token ?? undefined })).data;
   },
 
-  // ── Offers ──
+  // Offers
   brandOffers: (slug: string) => listOr<ApiOffer>(`/brands/${encodeURIComponent(slug)}/offers`),
   async offerCopied(id: string) {
     await apiRequest(`/brands/offers/${encodeURIComponent(id)}/copied`, { method: "POST" }).catch(() => undefined);
   },
 
-  // ── Brand community ──
+  // Brand community
   brandUpdates: (slug: string, token?: string | null) => listOr<ApiBrandUpdate>(`/brands/${encodeURIComponent(slug)}/updates`, token),
   followingUpdates: (token: string) => listOr<ApiBrandUpdate & { brand: ApiRankedBrandCard }>("/brands/following/updates", token),
   async vote(token: string, updateId: string, option: number): Promise<ApiPoll> {

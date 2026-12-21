@@ -32,7 +32,7 @@ const REASONS: Record<string, string> = {
   ADMIN: "Adjustment",
 };
 
-/** Your credit balance, the packs on sale (paid in Razorpay Checkout) and recent credit history. */
+// Your credit balance, the packs on sale (paid in Razorpay Checkout) and recent credit history
 export default function CreditsScreen() {
   const { token, user } = useAuth();
   const toast = useToast();
@@ -67,7 +67,7 @@ export default function CreditsScreen() {
       setNotice({ tone: "success", text: copy.paid(res.credits, res.balance) });
       toast.show(`${res.credits} credits added`);
     } catch (e) {
-      // The webhook still credits a captured payment; refresh to pick it up.
+      // The webhook still credits a captured payment; refresh to pick it up
       setNotice({ tone: "error", text: errorMessage(e) });
       void refetchWallet();
     } finally {

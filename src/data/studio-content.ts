@@ -1,9 +1,9 @@
-// Copy and option lists for Drape, Wardrobe and Profile. Components only read these shapes.
+// Copy and option lists for Drape, Wardrobe and Profile. Components only read these shapes
 
-/** Max people in a Twin Circle besides you: for now one (matches the backend limit). */
+// Max people in a Twin Circle besides you: for now one (matches the backend limit)
 export const MEMBER_LIMIT = 1;
 
-/** People in one Drape look: you plus one circle member (matches the backend limit). */
+// People in one Drape look: you plus one circle member (matches the backend limit)
 export const LOOK_MAX_PEOPLE = 2;
 
 export const SKIN_TONES = [
@@ -25,7 +25,7 @@ export const GENDERS = [
 
 export const RELATIONS = ["Partner", "Family", "Friend", "Sibling", "Parent", "Child"] as const;
 
-/** Scene backdrops. Admin-curated in the database; empty until created by admin. */
+// Scene backdrops. Admin-curated in the database; empty until created by admin
 export type BackgroundItem = { id: string; label: string; css: string; stops: string[] };
 export const BACKGROUNDS: readonly BackgroundItem[] = [];
 
@@ -56,7 +56,7 @@ export const OCCASIONS = [
   { id: "travel", label: "Travel" },
 ] as const;
 
-/** Garment slots the try-on model understands. */
+// Garment slots the try-on model understands
 export const GARMENT_TYPES = [
   { id: "upper_body", label: "Top", category: "Tops" },
   { id: "lower_body", label: "Bottom", category: "Bottoms" },
@@ -65,10 +65,7 @@ export const GARMENT_TYPES = [
 
 export type GarmentType = (typeof GARMENT_TYPES)[number]["id"];
 
-/**
- * Outfit slots per person in Drape. `type` is the garment type the picker's ethnic
- * kinds filter on (null for accessories); `wardrobe` is the wardrobe tab it opens on.
- */
+// Outfit slots per person; `type` filters the ethnic kinds, `wardrobe` is the tab the picker opens on
 export const DRAPE_SLOTS = [
   { id: "top", label: "Top", type: "upper_body", wardrobe: "Tops" },
   { id: "bottom", label: "Bottom", type: "lower_body", wardrobe: "Bottoms" },
@@ -82,7 +79,7 @@ export const DRAPE_SLOTS = [
 
 export type DrapeSlot = (typeof DRAPE_SLOTS)[number]["id"];
 
-/** How a group stands together. "auto" follows the relations set in the Twin Circle. */
+// How a group stands together. "auto" follows the relations set in the Twin Circle
 export const GROUP_POSTURES = [
   { id: "auto", label: "Auto", hint: "Follows how you're related" },
   { id: "couple", label: "Couple", hint: "Close, arm around the waist" },

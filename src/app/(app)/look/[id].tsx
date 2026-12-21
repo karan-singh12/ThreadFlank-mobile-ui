@@ -32,7 +32,7 @@ function LookVideo({ src }: { src: string }) {
   return <VideoView player={player} contentFit="contain" nativeControls fullscreenOptions={{ enable: true }} style={StyleSheet.absoluteFill} />;
 }
 
-/** A saved look with its poses and video, stylist feedback and sharing. */
+// A saved look with its poses and video, stylist feedback and sharing
 export default function LookScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { token } = useAuth();

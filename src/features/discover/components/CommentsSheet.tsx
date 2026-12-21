@@ -17,14 +17,14 @@ type Props = {
   open: boolean;
   onClose: () => void;
   postId: string;
-  /** Comments already shown on the card, for an instant first paint. */
+  // Comments already shown on the card, for an instant first paint
   initial: PostComment[];
-  /** Keeps the card's preview and count in sync. */
+  // Keeps the card's preview and count in sync
   onChange: (comments: PostComment[], count: number) => void;
   autoFocus?: boolean;
 };
 
-/** All comments on a post with an input pinned to the bottom (the web's inline comment list + form). */
+// All comments on a post with an input pinned to the bottom (the web's inline comment list + form)
 export function CommentsSheet({ open, onClose, postId, initial, onChange, autoFocus }: Props) {
   const { user, token } = useAuth();
   const [comments, setComments] = useState<PostComment[]>(initial);

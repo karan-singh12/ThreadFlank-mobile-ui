@@ -13,7 +13,7 @@ import { errorMessage } from "@/lib/api/client";
 import { colors } from "@/theme";
 import { formatEventDate, useEvents } from "../hooks";
 
-/** Real events for your Twin Circle: everyone's planned look in one place. A tab of the Saved screen. */
+// Real events for your Twin Circle: everyone's planned look in one place. A tab of the Saved screen
 export function EventsPanel({ onCreate }: { onCreate: () => void }) {
   const circle = useCircle();
   const query = useEvents();

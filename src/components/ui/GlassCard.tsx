@@ -11,7 +11,7 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** The web's `.card-violet`: violet-tinted glass with a lavender light along the top edge. */
+// The web's `.card-violet`: violet-tinted glass with a lavender light along the top edge
 export function GlassCard({ children, strong = false, padding = 20, radius: r = radius.panel, style }: Props) {
   return (
     <View style={[styles.card, { borderRadius: r, borderColor: strong ? "rgba(255,255,255,0.1)" : "rgba(255,255,255,0.08)" }, style]}>

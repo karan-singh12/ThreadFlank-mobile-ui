@@ -24,9 +24,7 @@ import { buildShelves, type Shelf } from "@/features/discover/shelves";
 import { WEB_ORIGIN } from "@/lib/api/config";
 import { colors, fonts, GUTTER, radius, TAB_BAR_HEIGHT } from "@/theme";
 
-// Same page as the web's Discover (User-Panel/src/features/discover/DiscoverView.tsx): brands and
-// shopping in one long page. Search, top brands, the three brands in the spotlight, up to twenty
-// categorised rows, then every outfit in a grid. No page title.
+// Same page as the web's Discover: search, top brands, spotlight, categorised rows, then every outfit
 const copy = {
   search: "Search outfits, brands",
   clearSearch: "Clear search",
@@ -49,9 +47,9 @@ const copy = {
   clearFilters: "Clear filters",
 };
 
-/** How many brands the spotlight shows. */
+// How many brands the spotlight shows
 const SPOTLIGHT = 3;
-/** The grid renders this many more cards each time the end comes near. */
+// The grid renders this many more cards each time the end comes near
 const PAGE = 24;
 const GAP = 12;
 
@@ -86,7 +84,7 @@ export default function DiscoverScreen() {
 
   const shelves = useMemo(() => buildShelves({ outfits, showcase, mostDraped }), [outfits, showcase, mostDraped]);
 
-  // The grid's category chips: the categories outfits really have, most pieces first.
+  // The grid's category chips: the categories outfits really have, most pieces first
   const chips = useMemo(() => {
     const counts = new Map<string, { label: string; n: number }>();
     for (const o of outfits) {
@@ -120,12 +118,12 @@ export default function DiscoverScreen() {
     if (!chips.some((c) => c.id === id)) return undefined;
     return () => {
       pickCategory(id);
-      // The rows above hide while filtering, so the grid moves to just under the search.
+      // The rows above hide while filtering, so the grid moves to just under the search
       scrollRef.current?.scrollTo({ y: 0, animated: true });
     };
   };
 
-  // Render more of the grid as the end comes near.
+  // Render more of the grid as the end comes near
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { layoutMeasurement, contentOffset, contentSize } = e.nativeEvent;
     if (visible < shown.length && layoutMeasurement.height + contentOffset.y >= contentSize.height - 1200) setVisible((v) => v + PAGE);
@@ -143,7 +141,7 @@ export default function DiscoverScreen() {
         scrollEventThrottle={200}
         refreshControl={<RefreshControl refreshing={false} onRefresh={refresh} tintColor={colors.accentBright} colors={[colors.accentBright]} progressBackgroundColor={colors.surface} />}
       >
-        {/* Search only: no page title. */}
+        {/* Search only, no page title */}
         <View style={styles.searchWrap}>
           <View style={styles.search}>
             <Search size={16} color={colors.muted} />
@@ -181,7 +179,7 @@ export default function DiscoverScreen() {
               </>
             )}
 
-            {/* Every outfit; category chips filter it. In the page flow, never sticky. */}
+            {/* Every outfit; category chips filter it and never stick */}
             <View style={[styles.grid, filtering && styles.gridFiltering]}>
               {!filtering && (
                 <AppText variant="title" weight="medium" style={styles.pad}>
@@ -233,7 +231,7 @@ export default function DiscoverScreen() {
   );
 }
 
-/* ── Loading: the page in outline ── */
+// Loading: the page in outline
 function DiscoverSkeleton() {
   return (
     <View style={styles.skeleton} accessibilityLabel="Loading Discover">
@@ -297,7 +295,7 @@ function SeeAll({ label, onPress }: { label: string; onPress: () => void }) {
   );
 }
 
-/* ── Every brand as a round logo with the story ring, the first thing on the page ── */
+// Every brand as a round logo with the story ring, the first thing on the page
 function BrandRow({ brands }: { brands: BrandDetail[] }) {
   if (brands.length === 0) return null;
   return (
@@ -321,11 +319,7 @@ function BrandRow({ brands }: { brands: BrandDetail[] }) {
   );
 }
 
-/**
- * The top three brands as lookbook covers with their logo, line and three pieces. Discover bid
- * winners carry a gold rank and a Sponsored tag; with no auction closed yet, real brands are featured
- * without either.
- */
+// Top three brands: auction winners (Sponsored), or real brands before any auction closes
 function BrandSpotlight({ brands, details, sponsored }: { brands: BiddingWinnerBrand[]; details: BrandDetail[]; sponsored: boolean }) {
   const { width } = useWindowDimensions();
   const top = brands.slice(0, SPOTLIGHT);
@@ -395,7 +389,7 @@ function BrandSpotlight({ brands, details, sponsored }: { brands: BiddingWinnerB
   );
 }
 
-/* ── One categorised row of listings ── */
+// One categorised row of listings
 function ShelfRow({ shelf, onOpen, onSeeAll }: { shelf: Shelf; onOpen: (o: ShelfOutfit) => void; onSeeAll?: () => void }) {
   return (
     <View style={styles.section}>
@@ -411,7 +405,7 @@ function ShelfRow({ shelf, onOpen, onSeeAll }: { shelf: Shelf; onOpen: (o: Shelf
   );
 }
 
-/* ── The one outfit card, a plain product listing: photo with Save, brand, name, price. Tap opens the quick view. ── */
+// Outfit card: photo with Save, brand, name, price; tap opens the quick view
 function ListingCard({ outfit, onOpen }: { outfit: ShelfOutfit; onOpen: () => void }) {
   const { token } = useAuth();
   const [saved, setSaved] = useState(false);
@@ -479,7 +473,7 @@ function ListingCard({ outfit, onOpen }: { outfit: ShelfOutfit; onOpen: () => vo
   );
 }
 
-/* ── Quick view, as the web's OutfitQuickModal ── */
+// Quick view, as the web's OutfitQuickModal
 function OutfitQuickSheet({ outfit, onClose }: { outfit: ShelfOutfit | null; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
   if (!outfit) return null;

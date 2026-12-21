@@ -1,11 +1,11 @@
 import * as SecureStore from "expo-secure-store";
 import type { AuthSession } from "./types";
 
-// Same key names as the web app's localStorage session.
+// Same key names as the web app's localStorage session
 const TOKEN_KEY = "tf_token";
 const USER_KEY = "tf_user";
 
-/** Reads the JWT `exp` claim without verifying the signature (the server does that). */
+// Reads the JWT `exp` claim without verifying the signature (the server does that)
 export function isExpired(token: string) {
   try {
     const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
@@ -16,7 +16,7 @@ export function isExpired(token: string) {
   }
 }
 
-/** The stored session, or null when there is none or it has expired / is corrupt. */
+// The stored session, or null when there is none or it has expired / is corrupt
 export async function readSession(): Promise<AuthSession | null> {
   try {
     const [token, rawUser] = await Promise.all([SecureStore.getItemAsync(TOKEN_KEY), SecureStore.getItemAsync(USER_KEY)]);

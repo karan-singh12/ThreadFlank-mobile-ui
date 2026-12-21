@@ -21,7 +21,7 @@ import { colors, radius } from "@/theme";
 const copy = wardrobeContent.form;
 const CATEGORY_OPTIONS = WARDROBE_CATEGORIES.map((c) => ({ value: c, label: c }));
 
-/** Add a piece you own: a photo (camera, gallery or product link), details, and a duplicate check. */
+// Add a piece you own: a photo (camera, gallery or product link), details, and a duplicate check
 export function AddItemSheet({ open, onClose, onAdded }: { open: boolean; onClose: () => void; onAdded: (item: WardrobeItem) => void }) {
   const { token } = useAuth();
   const [image, setImage] = useState("");
@@ -38,7 +38,7 @@ export function AddItemSheet({ open, onClose, onAdded }: { open: boolean; onClos
 
   useEffect(() => {
     if (open) return;
-    // Start fresh next time.
+    // Start fresh next time
     setImage("");
     setLink("");
     setName("");
@@ -52,7 +52,7 @@ export function AddItemSheet({ open, onClose, onAdded }: { open: boolean; onClos
     setBusy(null);
   }, [open]);
 
-  // "You already own something similar": check as the name/category/colour settle.
+  // "You already own something similar": check as the name/category/colour settle
   useEffect(() => {
     if (!token || name.trim().length < 3) return;
     const id = setTimeout(() => {

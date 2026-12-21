@@ -8,7 +8,7 @@ import { OCCASIONS } from "@/data/studio-content";
 import type { Look } from "@/features/workspace/api";
 import { colors, radius } from "@/theme";
 
-/** A saved look in the grid: occasion badge, like, media badges, pieces and delete. */
+// A saved look in the grid: occasion badge, like, media badges, pieces and delete
 function LookCardImpl({ look, busy, onOpen, onToggleLike, onRemove }: { look: Look; busy: boolean; onOpen: () => void; onToggleLike: () => void; onRemove: () => void }) {
   const occasion = OCCASIONS.find((o) => o.id === look.occasion)?.label ?? look.occasion;
   return (

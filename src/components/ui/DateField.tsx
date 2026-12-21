@@ -11,10 +11,7 @@ import { Sheet } from "./Sheet";
 const toYmd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const fromYmd = (s: string) => (s ? new Date(`${s}T12:00:00`) : null);
 
-/**
- * A date input (the web's `<input type="date">`): the system dialog on Android, an inline
- * calendar in a sheet on iOS. `value` is "YYYY-MM-DD" or "".
- */
+// Date input: system dialog on Android, calendar sheet on iOS; `value` is "YYYY-MM-DD" or ""
 export function DateField({ label, value, onChange, minimumDate }: { label: string; value: string; onChange: (value: string) => void; minimumDate?: Date }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Date>(fromYmd(value) ?? new Date());

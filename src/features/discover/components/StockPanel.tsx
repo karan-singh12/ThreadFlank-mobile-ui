@@ -10,10 +10,7 @@ import { colors, radius } from "@/theme";
 import type { ApiVariant } from "../api";
 import { drapeParams } from "../model";
 
-/**
- * Stock-aware "Try this on your twin": pick a colour and size that's actually available,
- * then drape that exact variant.
- */
+// Pick an in-stock colour and size, then drape that exact variant
 export function StockPanel({ variants, postImage, brandName }: { variants: ApiVariant[]; postImage: string; brandName: string }) {
   const products = useMemo(() => {
     const map = new Map<string, ApiVariant[]>();
@@ -24,7 +21,7 @@ export function StockPanel({ variants, postImage, brandName }: { variants: ApiVa
   const rows = products.find(([name]) => name === productName)?.[1] ?? [];
   const colours = [...new Map(rows.map((v) => [v.color, v])).values()];
   const [chosenColour, setColour] = useState<string | undefined>(undefined);
-  // Default to the first colour that has stock; a product switch resets the choice.
+  // Default to the first colour that has stock; a product switch resets the choice
   const colour = colours.some((c) => c.color === chosenColour)
     ? chosenColour
     : (colours.find((c) => rows.some((r) => r.color === c.color && r.inStock)) ?? colours[0])?.color;

@@ -17,7 +17,7 @@ export function useBrands() {
   });
 }
 
-/** Feed posts for a category and (optionally) one brand. */
+// Feed posts for a category and (optionally) one brand
 export function usePosts(category: string, brandId: string) {
   const { token } = useAuth();
   return useQuery({
@@ -33,7 +33,7 @@ export function usePosts(category: string, brandId: string) {
   });
 }
 
-/** Active brand stories, with brand rings (unseen first) and view recording. */
+// Active brand stories, with brand rings (unseen first) and view recording
 export function useStories(brands: Brand[]) {
   const { token } = useAuth();
   const client = useQueryClient();
@@ -47,7 +47,7 @@ export function useStories(brands: Brand[]) {
     return brands.map((b) => ({ ...b, hasStory: has.has(b.id), hasNewStory: unseen.has(b.id) }));
   }, [brands, stories]);
 
-  /** Story groups in carousel order, brands with unseen stories first (as Instagram does). */
+  // Story groups in carousel order, brands with unseen stories first (as Instagram does)
   const groups = useMemo<StoryGroup[]>(() => {
     const map = new Map<string, StoryGroup>();
     for (const s of stories) {
