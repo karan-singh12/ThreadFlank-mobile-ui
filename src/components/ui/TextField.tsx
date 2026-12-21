@@ -11,19 +11,19 @@ export type TextFieldProps = Omit<TextInputProps, "style"> & {
   icon?: LucideIcon;
   error?: string;
   hint?: ReactNode;
-  /** Right-aligned slot inside the input, e.g. a visibility toggle. */
+  // Right-aligned slot inside the input, e.g. a visibility toggle
   trailing?: ReactNode;
-  /** Extra content on the label row, e.g. "Forgot password?". */
+  // Extra content on the label row, e.g. "Forgot password?"
   labelAction?: ReactNode;
-  /** "lg" is the auth form field (52px); "md" the compact in-app field (44px). */
+  // "lg" is the auth form field (52px); "md" the compact in-app field (44px)
   size?: "md" | "lg";
-  /** Uppercase small label, as the web's in-app `Label`. */
+  // Uppercase small label, as the web's in-app `Label`
   capsLabel?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
   multiline?: boolean;
 };
 
-/** Labelled text input matching the web's TextField / Field (border glow on focus, red on error). */
+// Labelled text input matching the web's TextField / Field (border glow on focus, red on error)
 export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function TextField(
   { label, icon: Icon, error, hint, trailing, labelAction, size = "lg", capsLabel, containerStyle, multiline, onFocus, onBlur, ...props },
   ref
@@ -87,7 +87,7 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
   );
 });
 
-/** Password input with a show/hide toggle. */
+// Password input with a show/hide toggle
 export const PasswordField = forwardRef<TextInputInstance, Omit<TextFieldProps, "icon" | "trailing" | "secureTextEntry">>(function PasswordField(props, ref) {
   const [visible, setVisible] = useState(false);
   const Toggle = visible ? EyeOff : Eye;

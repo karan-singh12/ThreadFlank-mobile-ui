@@ -21,7 +21,7 @@ import { colors } from "@/theme";
 
 const CHANNEL_ICONS: Record<string, LucideIcon> = { email: Mail, brands: Handshake, privacy: ShieldCheck };
 
-/** Questions, feedback or a brand partnership (works signed in or out). */
+// Questions, feedback or a brand partnership (works signed in or out)
 export default function ContactScreen() {
   const { user } = useAuth();
   const params = useLocalSearchParams<{ topic?: string }>();

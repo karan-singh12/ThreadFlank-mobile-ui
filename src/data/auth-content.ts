@@ -1,4 +1,4 @@
-// Copy for the authentication pages. Components read only from here.
+// Copy for the authentication pages. Components read only from here
 
 export const authContent = {
   backToHome: "Back to home",

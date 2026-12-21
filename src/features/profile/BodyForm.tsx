@@ -14,7 +14,7 @@ import { pickImage, uploadFile } from "@/lib/media";
 import { colors, radius } from "@/theme";
 
 export type BodyValues = {
-  /** The person's selfie (upload path). Drape keeps their face from it. */
+  // The person's selfie (upload path). Drape keeps their face from it
   photo: string;
   gender: string;
   age: string;
@@ -38,10 +38,7 @@ export function bodySummary(p: { heightCm?: number | null; weightKg?: number | n
 
 const digits = (v: string) => v.replace(/[^\d]/g, "");
 
-/**
- * A selfie plus body details, shared by your own profile and circle members. Drape renders the
- * person from these directly: the face from the selfie, the build from the details.
- */
+// Drape takes the face from the selfie and the build from these details
 export function BodyForm({ value, onChange }: { value: BodyValues; onChange: (next: BodyValues) => void }) {
   const set = <K extends keyof BodyValues>(key: K, v: BodyValues[K]) => onChange({ ...value, [key]: v });
 
@@ -98,7 +95,7 @@ export function BodyForm({ value, onChange }: { value: BodyValues; onChange: (ne
   );
 }
 
-/** The selfie: taken with the front camera, or picked from the gallery. */
+// The selfie: taken with the front camera, or picked from the gallery
 function SelfiePicker({ value, onChange }: { value: string; onChange: (photo: string) => void }) {
   const { token } = useAuth();
   const [uploading, setUploading] = useState(false);

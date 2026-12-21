@@ -7,13 +7,10 @@ import { AppText } from "./AppText";
 export type ChartSeries = { key: string; label: string; color: string };
 export type ChartRow = { label: string; values: Record<string, number> };
 
-/** Validated pair for success/failure stacks on the dark surface (same as the web). */
+// Validated pair for success/failure stacks on the dark surface (same as the web)
 export const CHART_COLORS = { series1: "#3987e5", critical: "#d03b3b" } as const;
 
-/**
- * Small column chart (single or stacked series), as the web's BarChart: ≤24px columns with a
- * rounded data end, a legend for 2+ series, and tap-to-inspect instead of hover.
- */
+// Column chart like the web's, with tap-to-inspect instead of hover
 export function BarChart({
   rows,
   series,

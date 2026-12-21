@@ -90,7 +90,7 @@ export interface BrandDetail {
   websiteUrl: string;
   collections: string[];
   catalog: BrandCatalogItem[];
-  /** Upcoming and live drops from the brand panel. */
+  // Upcoming and live drops from the brand panel
   drops?: BrandDropItem[];
 }
 
@@ -479,7 +479,7 @@ export const ALL_BRANDS_DIRECTORY: BrandDetail[] = [
   },
 ];
 
-// ─── 10 Spotify-Style Discover Shelves ──────────────────────────────────────────
+// 10 Spotify-Style Discover Shelves
 
 export interface DiscoverShelf {
   id: string;

@@ -1,7 +1,7 @@
 import { apiRequest } from "@/lib/api/client";
 import { ENDPOINTS } from "@/lib/api/endpoints";
 
-// Same shapes as the web app's features/creator/api.ts.
+// Same shapes as the web app's features/creator/api.ts
 
 export type CollabKind = "DRAPE_LOOK" | "UNBOXING" | "LAUNCH_PROMO";
 export type CollabStatus = "PENDING" | "ACCEPTED" | "DECLINED" | "DONE" | "CANCELLED";
@@ -25,7 +25,7 @@ export type CreatorCollab = {
 
 export type CreatorStatus = "PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED" | null;
 
-/** A verified stylist's collab requests from brands. */
+// A verified stylist's collab requests from brands
 export const creatorApi = {
   async status(token: string) {
     return (await apiRequest<{ status: CreatorStatus }>(ENDPOINTS.creator.status, { token })).data;

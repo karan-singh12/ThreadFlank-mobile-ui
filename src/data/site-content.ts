@@ -1,9 +1,7 @@
-// Copy for the public pages: Pricing, Contact, Terms, Disclaimer.
-// Plan prices follow the PRD (§4.7). Legal copy is a product draft — have it reviewed before launch.
+// Copy for the public pages: Pricing, Contact, Terms, Disclaimer
+// Plan prices follow the PRD (§4.7). Legal copy is a product draft — have it reviewed before launch
 
-import { MEMBER_LIMIT } from "./studio-content";
-
-/** Placeholder inbox until the real support address is set up. */
+// Placeholder inbox until the real support address is set up
 export const SUPPORT_EMAIL = "support@threadflank.com";
 
 export const LEGAL_UPDATED = "September 27, 2026";
@@ -12,11 +10,11 @@ export type Plan = {
   id: string;
   name: string;
   blurb: string;
-  /** Monthly price in ₹; `null` means custom / contact sales. */
+  // Monthly price in ₹; `null` means custom / contact sales
   monthly: number | null;
-  /** Per-month price when billed yearly. */
+  // Per-month price when billed yearly
   yearly: number | null;
-  /** One-time price (lifetime plans). */
+  // One-time price (lifetime plans)
   once?: number;
   features: string[];
   cta: string;
@@ -41,10 +39,7 @@ export const pricingContent = {
   custom: "Custom",
   popular: "Most popular",
   currentPlan: "Your plan",
-  /**
-   * Shoppers buy one-time credit packs: 1 credit = 1 generated image. The live packs, prices and
-   * free allowance come from the API (set in the admin panel); these are shown until it answers.
-   */
+  // Fallback credit packs (1 credit = 1 image), shown until the API answers
   credits: {
     fallback: {
       paymentsEnabled: false,

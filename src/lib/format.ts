@@ -1,4 +1,4 @@
-/** Short relative time: "just now", "5m", "3h", "2d", then a date. */
+// Short relative time: "just now", "5m", "3h", "2d", then a date
 export function ago(iso: string | null | undefined) {
   if (!iso) return "";
   const s = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
@@ -9,13 +9,13 @@ export function ago(iso: string | null | undefined) {
   return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 }
 
-/** "2h ago" style for feeds. */
+// "2h ago" style for feeds
 export function timeAgo(iso: string | null | undefined) {
   const short = ago(iso);
   return !short || short === "just now" || !/\d[mhd]$/.test(short) ? short : `${short} ago`;
 }
 
-/** Indian rupees without decimals, e.g. ₹1,299. */
+// Indian rupees without decimals, e.g. ₹1,299
 export function rupees(n: number | null | undefined) {
   if (n == null || Number.isNaN(n)) return "";
   return `₹${Math.round(n).toLocaleString("en-IN")}`;
@@ -25,7 +25,7 @@ export function clockTime(iso: string) {
   return new Date(iso).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
 }
 
-/** Day label for chat separators: Today, Yesterday, or a date. */
+// Day label for chat separators: Today, Yesterday, or a date
 export function dayLabel(iso: string) {
   const d = new Date(iso);
   const today = new Date();

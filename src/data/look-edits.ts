@@ -1,4 +1,4 @@
-// Options for the post-render edits in Drape: poses, makeup and motion.
+// Options for the post-render edits in Drape: poses, makeup and motion
 
 export const POSES = [
   { id: "front", label: "Front" },
@@ -11,7 +11,7 @@ export const POSES = [
 
 export type PoseId = (typeof POSES)[number]["id"];
 
-/** Prompt fragment per pose, used server-side by /api/look-edit. */
+// Prompt fragment per pose, used server-side by /api/look-edit
 export const POSE_PROMPTS: Record<string, string> = {
   front: "standing straight and facing the camera, arms relaxed",
   "three-quarter": "standing turned about 45 degrees to their left in a three-quarter view, looking at the camera",

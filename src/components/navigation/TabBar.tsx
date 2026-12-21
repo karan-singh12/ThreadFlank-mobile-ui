@@ -9,14 +9,10 @@ import { appNav } from "@/data/app-content";
 import { colors, gradients, TAB_BAR_HEIGHT } from "@/theme";
 import { NAV_ICONS } from "./navIcons";
 
-/** Background of the tab bar and the system navigation area under it, so the two read as one bar. */
+// Background of the tab bar and the system navigation area under it, so the two read as one bar
 export const TAB_BAR_BG = "#03041a";
 
-/**
- * The web's phone tab bar (User-Panel AppShell `data-tabbar`): a solid canvas bar with a hairline
- * top border; the active tab's icon sits in the white `.chip-on` circle with a dark icon.
- * The bar runs to the bottom edge, under the system navigation buttons, in one colour.
- */
+// The web's phone tab bar; runs under the system navigation buttons in one colour
 export function TabBar({ state, emitter, navigateToTab, badges = {} }: BottomTabBarProps & { badges?: Partial<Record<string, number>> }) {
   const insets = useSafeAreaInsets();
 

@@ -17,7 +17,7 @@ const roomIds = (room: ChatRoom) => ({
   groupId: room.type === "group" ? room.groupId ?? room.id.replace(/^group_/, "") : undefined,
 });
 
-/** Recent DMs and groups, each with a Send button that posts the image and message into that chat. */
+// Recent DMs and groups, each with a Send button that posts the image and message into that chat
 export function SendToChat({ image, message, onError }: { image: string; message: string; onError: (message: string) => void }) {
   const { token } = useAuth();
   const [sending, setSending] = useState<string | null>(null);

@@ -33,7 +33,7 @@ export interface ChatMessage {
   isEdited?: boolean;
   deletedAt?: string | null;
   sender: { id: string; username: string | null; email: string; avatar: string | null };
-  /** Optimistic message not yet confirmed by the server. */
+  // Optimistic message not yet confirmed by the server
   pending?: boolean;
 }
 

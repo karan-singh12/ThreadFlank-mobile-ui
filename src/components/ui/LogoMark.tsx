@@ -3,7 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 
 const SOURCE = require("../../../assets/logo-mark.png");
 
-/** Threadflank emblem in a rounded-square badge (web `LogoMark`); `halo` gives the round glowing badge. */
+// Threadflank emblem in a rounded-square badge (web `LogoMark`); `halo` gives the round glowing badge
 export function LogoMark({ size = 36, halo = false, style }: { size?: number; halo?: boolean; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[{ width: size, height: size }, style]}>

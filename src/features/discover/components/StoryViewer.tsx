@@ -15,9 +15,9 @@ import { colors } from "@/theme";
 import type { ApiBrandStory } from "../api";
 import type { StoryGroup } from "../hooks";
 
-/** How long a photo story stays up. Videos play to their end. */
+// How long a photo story stays up. Videos play to their end
 const IMAGE_MS = 5000;
-/** Swipe down this far (px) to close. */
+// Swipe down this far (px) to close
 const CLOSE_DRAG = 120;
 
 function StoryVideo({ uri, paused, muted, onProgress, onEnd }: { uri: string; paused: boolean; muted: boolean; onProgress: (p: number) => void; onEnd: () => void }) {
@@ -50,11 +50,7 @@ function StoryVideo({ uri, paused, muted, onProgress, onEnd }: { uri: string; pa
   return <VideoView player={player} contentFit="cover" nativeControls={false} style={StyleSheet.absoluteFill} />;
 }
 
-/**
- * Full-screen brand stories, Instagram style: a progress bar per story, tap the right side for
- * the next story and the left for the previous, hold to pause, swipe down to close. Moves on to
- * the next brand when one runs out.
- */
+// Full-screen stories: tap the sides to step, hold to pause, swipe down to close
 export function StoryViewer({
   groups,
   startBrandId,
@@ -101,7 +97,7 @@ export function StoryViewer({
     }
   }, [storyIndex, groupIndex, groups]);
 
-  // Each story starts from an empty bar and records one view.
+  // Each story starts from an empty bar and records one view
   useEffect(() => {
     progressRef.current = 0;
     setProgress(0);
@@ -109,7 +105,7 @@ export function StoryViewer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [story?.id]);
 
-  // Photos run on a timer (kept in a ref, so pausing resumes where it stopped).
+  // Photos run on a timer (kept in a ref, so pausing resumes where it stopped)
   useEffect(() => {
     if (!story || isVideo || paused) return;
     let last = Date.now();
@@ -127,13 +123,13 @@ export function StoryViewer({
     return () => cancelAnimationFrame(frame);
   }, [story, isVideo, paused, next]);
 
-  // Prefetch the next photo so it appears instantly.
+  // Prefetch the next photo so it appears instantly
   useEffect(() => {
     const upcoming = group?.stories[storyIndex + 1] ?? groups[groupIndex + 1]?.stories[0];
     if (upcoming && upcoming.mediaType?.toUpperCase() !== "VIDEO") void Image.prefetch(assetUrl(upcoming.mediaUrl));
   }, [group, storyIndex, groupIndex, groups]);
 
-  // Hold to pause, tap the sides to move, swipe down to close.
+  // Hold to pause, tap the sides to move, swipe down to close
   const gesture = useRef({ x: 0, y: 0, t: 0 });
   const handlers = useRef({ next, prev, onClose });
   handlers.current = { next, prev, onClose };
@@ -183,7 +179,7 @@ export function StoryViewer({
           <LinearGradient colors={["rgba(0,0,0,0.6)", "transparent"]} style={styles.topShade} pointerEvents="none" />
           <LinearGradient colors={["transparent", "rgba(0,0,0,0.75)"]} style={styles.bottomShade} pointerEvents="none" />
 
-          {/* Tap / hold / swipe surface, under the controls. */}
+          {/* Tap / hold / swipe surface under the controls */}
           <View style={StyleSheet.absoluteFill} {...pan.panHandlers} />
 
           <View style={[styles.top, { paddingTop: Math.max(insets.top, 12) }]} pointerEvents="box-none">

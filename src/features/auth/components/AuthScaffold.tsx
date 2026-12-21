@@ -12,7 +12,7 @@ import { colors, GUTTER } from "@/theme";
 
 type Props = { title: string; description?: ReactNode; children: ReactNode; header?: ReactNode; badge?: ReactNode };
 
-/** The web's auth layout on a phone: logo row, chrome heading, the form, and a legal footer. */
+// The web's auth layout on a phone: logo row, chrome heading, the form, and a legal footer
 export function AuthScaffold({ title, description, children, header, badge }: Props) {
   return (
     <Screen background="auth" keyboard padded={false} contentStyle={styles.content}>

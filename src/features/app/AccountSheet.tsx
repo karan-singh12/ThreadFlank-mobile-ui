@@ -26,7 +26,7 @@ function MenuRow({ label, icon, onPress, danger }: { label: string; icon: NavIco
   );
 }
 
-/** The web's profile dropdown as a bottom sheet: identity, credits, account pages, more, sign out. */
+// The web's profile dropdown as a bottom sheet: identity, credits, account pages, more, sign out
 export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { user, logout } = useAuth();
   const unreadChats = useUnreadChats();
@@ -35,7 +35,7 @@ export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => 
 
   const go = (href: string) => {
     onClose();
-    // Let the sheet start closing before the next screen slides in.
+    // Let the sheet start closing before the next screen slides in
     setTimeout(() => router.push(href as Href), 120);
   };
 

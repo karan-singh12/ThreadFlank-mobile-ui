@@ -13,7 +13,7 @@ const DRESS_CODES = ["", "Traditional / ethnic", "Indo-western", "Cocktail", "Fo
 const TYPE_OPTIONS = EVENT_TYPES.map((t) => ({ value: t, label: t }));
 const DRESS_OPTIONS = DRESS_CODES.map((d) => ({ value: d, label: d || "None" }));
 
-/** Create or edit a circle event (same fields and rules as the web form). */
+// Create or edit a circle event (same fields and rules as the web form)
 export function EventForm({
   initial,
   circles,

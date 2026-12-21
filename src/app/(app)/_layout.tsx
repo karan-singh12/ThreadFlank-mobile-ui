@@ -2,9 +2,9 @@ import { Stack } from "expo-router";
 import { useChatRealtime } from "@/features/messages/hooks";
 import { colors } from "@/theme";
 
-/** Signed-in area: the tab bar screens plus detail screens pushed on top of them. */
+// Signed-in area: the tab bar screens plus detail screens pushed on top of them
 export default function AppLayout() {
-  // Presence, unread counts and friend events stay live on every signed-in screen.
+  // Presence, unread counts and friend events stay live on every signed-in screen
   useChatRealtime();
 
   return (

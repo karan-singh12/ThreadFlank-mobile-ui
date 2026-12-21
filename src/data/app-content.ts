@@ -1,4 +1,4 @@
-// Copy for the signed-in app — same wording as the web app's data/app-content.ts.
+// Copy for the signed-in app — same wording as the web app's data/app-content.ts
 
 export const brand = {
   name: "Threadflank",
@@ -28,7 +28,7 @@ export type NavIcon =
   | "planner";
 
 export const appNav = {
-  /** Bottom tab bar. */
+  // Bottom tab bar
   tabs: [
     { id: "discover", label: "Discover", icon: "compass" },
     { id: "feed", label: "Feed", icon: "feed" },
@@ -36,7 +36,7 @@ export const appNav = {
     { id: "wardrobe", label: "Wardrobe", icon: "layers" },
     { id: "planner", label: "Planner", icon: "planner" },
   ] as const,
-  /** Account menu entries for the signed-in person. */
+  // Account menu entries for the signed-in person
   account: [
     { id: "messages", label: "Messages", href: "/messages", icon: "message" },
     { id: "saved", label: "Saved looks", href: "/saved", icon: "bookmark" },
@@ -46,7 +46,7 @@ export const appNav = {
     { id: "trending", label: "Trending", href: "/trending", icon: "flame" },
     { id: "stylist", label: "Stylist", href: "/stylist", icon: "scissors" },
   ] as const,
-  /** Secondary pages. */
+  // Secondary pages
   more: [
     { id: "pricing", label: "Credits & pricing", href: "/credits", icon: "gem" },
     { id: "contact", label: "Contact us", href: "/contact", icon: "mail" },
@@ -59,7 +59,7 @@ export const appNav = {
   logout: "Sign out",
 };
 
-// ─── Discover ────────────────────────────────────────────────────────────────
+// Discover
 
 export const discoverContent = {
   title: "Discover",
@@ -90,7 +90,7 @@ export const discoverContent = {
   trending: ["#oversized", "#earthtones", "#linen", "#monochrome", "#y2k", "#tailoring"],
 };
 
-// ─── Messages ────────────────────────────────────────────────────────────────
+// Messages
 
 export const messagesContent = {
   title: "Messages",

@@ -15,21 +15,21 @@ import { formatDateLabel, formatTime } from "../time";
 import type { ChatMessage } from "../types";
 import { ChatAvatar } from "./ChatAvatar";
 
-/** A new centred time label after this much silence, as Instagram does. */
+// A new centred time label after this much silence, as Instagram does
 const GAP_MS = 60 * 60 * 1000;
-/** How far a swipe slides the thread to reveal the times. */
+// How far a swipe slides the thread to reveal the times
 const REVEAL_PX = 64;
 
 const at = (m: ChatMessage) => new Date(m.sentAt).getTime() || 0;
 const sameDay = (a: ChatMessage, b: ChatMessage) => new Date(a.sentAt).toDateString() === new Date(b.sentAt).toDateString();
 const breaksBetween = (a: ChatMessage, b: ChatMessage) => !sameDay(a, b) || at(b) - at(a) > GAP_MS;
-/** One to three emoji on their own are shown large, without a bubble. */
+// One to three emoji on their own are shown large, without a bubble
 const isEmojiOnly = (text: string) =>
   /^(?:\p{Extended_Pictographic}|\p{Emoji_Component}|‍|️|\s)+$/u.test(text) && Array.from(text.trim()).length <= 6 && !/^[\d#*\s]+$/.test(text);
 
 type Row = { message: ChatMessage; mine: boolean; separator: boolean; first: boolean; last: boolean; showSent: boolean; showName: boolean };
 
-/** Swipe the thread left to slide every message over and reveal its time, then it springs back. */
+// Swipe the thread left to slide every message over and reveal its time, then it springs back
 function useRevealTimes() {
   const offset = useRef(new Animated.Value(0)).current;
   const pan = useRef(
@@ -37,7 +37,7 @@ function useRevealTimes() {
       onMoveShouldSetPanResponder: (_, g) => g.dx < -8 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
       onPanResponderMove: (_, g) => {
         const dx = Math.max(0, -g.dx);
-        // Eases towards the limit so the slide feels elastic.
+        // Eases towards the limit so the slide feels elastic
         offset.setValue(-REVEAL_PX * (1 - Math.exp(-dx / REVEAL_PX)));
       },
       onPanResponderRelease: () => Animated.timing(offset, { toValue: 0, duration: 320, easing: Easing.bezier(0.16, 1, 0.3, 1), useNativeDriver: true }).start(),
@@ -47,12 +47,7 @@ function useRevealTimes() {
   return { offset, panHandlers: pan.panHandlers };
 }
 
-/**
- * The thread, Instagram style: consecutive messages grouped into one stack of bubbles, the
- * other person's photo beside their latest bubble, centred time labels between sittings, each
- * message's time revealed by swiping left, and long-press for Copy / Unsend. Newest at the bottom
- * (inverted list), older messages load when you scroll up.
- */
+// Inverted list: grouped bubbles, swipe left for times, long-press to copy or unsend; scroll up for older
 export function MessageList({
   messages,
   meId,
@@ -80,7 +75,7 @@ export function MessageList({
   const [menuFor, setMenuFor] = useState<ChatMessage | null>(null);
   const waiting = loading && messages.length === 0;
 
-  // Chronological grouping, then reversed for the inverted list (index 0 = newest).
+  // Chronological grouping, then reversed for the inverted list (index 0 = newest)
   const rows: Row[] = messages
     .map((m, i) => {
       const prev = messages[i - 1];
@@ -101,7 +96,7 @@ export function MessageList({
     );
   }
 
-  // Shown outside the inverted list so it isn't flipped.
+  // Shown outside the inverted list so it isn't flipped
   if (rows.length === 0 && !typing) {
     return (
       <View style={styles.empty}>
@@ -198,7 +193,7 @@ const MessageRow = memo(function MessageRow({ row, onMenu }: { row: Row; onMenu:
     onMenu(m);
   };
 
-  // Corners tighten where bubbles from the same person stack, like Instagram's message groups.
+  // Corners tighten where bubbles from the same person stack, like Instagram's message groups
   const corners = mine
     ? { borderTopRightRadius: first ? 20 : 6, borderBottomRightRadius: last ? 20 : 6 }
     : { borderTopLeftRadius: first ? 20 : 6, borderBottomLeftRadius: last ? 20 : 6 };
@@ -239,7 +234,7 @@ const MessageRow = memo(function MessageRow({ row, onMenu }: { row: Row; onMenu:
             )
           ) : null}
         </Pressable>
-        {/* Revealed in the right gutter when the thread is swiped left. */}
+        {/* Revealed in the right gutter when the thread is swiped left */}
         <AppText variant="micro" color={colors.muted} style={styles.revealTime}>
           {formatTime(m.sentAt)}
         </AppText>

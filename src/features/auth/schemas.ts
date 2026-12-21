@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-// Same rules as the web app's auth forms.
+// Same rules as the web app's auth forms
 
 const email = z.string().trim().min(1, "Enter your email address").pipe(z.email("Enter a valid email address"));
 
-// Backend minimum is 6; the UI asks for a stronger password on account creation.
+// Backend minimum is 6; the UI asks for a stronger password on account creation
 const newPassword = z
   .string()
   .min(8, "Use at least 8 characters")

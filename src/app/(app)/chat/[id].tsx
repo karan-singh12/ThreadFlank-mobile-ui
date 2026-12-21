@@ -23,7 +23,7 @@ import { colors, GUTTER } from "@/theme";
 
 const PAGE = 50;
 
-/** One conversation (DM or group): live messages, typing, photos, unsend. */
+// One conversation (DM or group): live messages, typing, photos, unsend
 export default function ChatScreen() {
   const params = useLocalSearchParams<{ id: string; name?: string; avatar?: string; type?: string; otherId?: string; members?: string }>();
   const { token, user } = useAuth();
@@ -33,7 +33,7 @@ export default function ChatScreen() {
   const { data: rooms } = useRooms();
   const roomsCache = useRoomsCache();
 
-  // The cached room when we have it; otherwise built from the route params so the header paints instantly.
+  // The cached room when we have it; otherwise built from the route params so the header paints instantly
   const room: ChatRoom = useMemo(() => {
     const cached = rooms?.find((r) => r.id === params.id);
     if (cached) return cached;
@@ -76,7 +76,7 @@ export default function ChatScreen() {
     [token, isDM, ref.conversationId, ref.groupId]
   );
 
-  // Initial load; the room counts as read while it's open.
+  // Initial load; the room counts as read while it's open
   useEffect(() => {
     if (!token) return;
     let live = true;
@@ -99,7 +99,7 @@ export default function ChatScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, room.id, fetchPage]);
 
-  // Join the socket room for live messages and typing.
+  // Join the socket room for live messages and typing
   useEffect(() => {
     if (!socket) return;
     const joinEvent = isDM ? "joinConversation" : "joinGroup";
@@ -123,7 +123,7 @@ export default function ChatScreen() {
     if (!inThisRoom(msg)) return;
     setMessages((prev) => {
       if (prev.some((m) => m.id === msg.id)) return prev;
-      // Replace our optimistic copy of the same message.
+      // Replace our optimistic copy of the same message
       const pendingIndex = prev.findIndex((m) => m.pending && m.senderId === msg.senderId && m.content === msg.content);
       if (pendingIndex >= 0) return prev.map((m, i) => (i === pendingIndex ? msg : m));
       return [...prev, msg];
@@ -151,7 +151,7 @@ export default function ChatScreen() {
       setHasMoreOlder(older.length >= PAGE);
       if (older.length) setMessages((prev) => [...older, ...prev]);
     } catch {
-      // Keep what's on screen; scrolling up again retries.
+      // Keep what's on screen; scrolling up again retries
     } finally {
       setLoadingOlder(false);
       olderBusy.current = false;
@@ -218,7 +218,7 @@ export default function ChatScreen() {
       socket.emit("sendMessage", { ...ref, content: text, attachmentUrl: mediaUrl ?? null, attachmentType: mediaUrl ? "image" : null });
       return;
     }
-    // Socket down: REST fallback.
+    // Socket down: REST fallback
     try {
       const saved = await chatApi.sendMessage(token, { ...ref, content: text, attachmentUrl: mediaUrl, attachmentType: mediaUrl ? "image" : undefined });
       setMessages((prev) => prev.map((m) => (m.id === optimistic.id ? saved : m)));
@@ -243,7 +243,7 @@ export default function ChatScreen() {
   };
 
   // Calls run in the web app for now (the phone app has no calling engine yet). The link opens this
-  // chat on the web with the call ready to start in one tap.
+  // chat on the web with the call ready to start in one tap
   const callNotice = (video: boolean) =>
     isDM
       ? Alert.alert(video ? "Video call" : "Voice call", "Calls open in your browser for now. Sign in there if asked, then tap Start call.", [

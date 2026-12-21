@@ -21,7 +21,7 @@ export type ParsedLegalContent = {
   lastUpdated?: string;
 };
 
-/** A published CMS block, or null when it doesn't exist (the built-in copy is used then). */
+// A published CMS block, or null when it doesn't exist (the built-in copy is used then)
 export async function fetchCmsBlock(key: string): Promise<CmsContentBlock | null> {
   try {
     return (await apiRequest<CmsContentBlock>(ENDPOINTS.cms.get(key))).data;
@@ -30,7 +30,7 @@ export async function fetchCmsBlock(key: string): Promise<CmsContentBlock | null
   }
 }
 
-/** Reads a legal page from a CMS block body ({ intro, sections } JSON or plain paragraphs). */
+// Reads a legal page from a CMS block body ({ intro, sections } JSON or plain paragraphs)
 export function parseLegalBody(block: CmsContentBlock): ParsedLegalContent {
   const result: ParsedLegalContent = {};
   if (block.title) result.title = block.title;

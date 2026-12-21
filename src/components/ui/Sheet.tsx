@@ -13,20 +13,17 @@ type Props = {
   title?: string;
   subtitle?: string;
   children: ReactNode;
-  /** Sticky footer (e.g. the primary action). */
+  // Sticky footer (e.g. the primary action)
   footer?: ReactNode;
-  /** Max height as a fraction of the screen. */
+  // Max height as a fraction of the screen
   maxHeight?: number;
-  /** Fill to max height even with short content (lists, chat). */
+  // Fill to max height even with short content (lists, chat)
   full?: boolean;
   scroll?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
 };
 
-/**
- * Bottom sheet modal — the mobile counterpart of the web's dialogs and popovers.
- * Slides up over a dimmed backdrop; tap the backdrop or the X to close.
- */
+// Bottom sheet, the mobile counterpart of the web's dialogs; tap the backdrop or X to close
 export function Sheet({ open, onClose, title, subtitle, children, footer, maxHeight = 0.9, full = false, scroll = true, contentStyle }: Props) {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();

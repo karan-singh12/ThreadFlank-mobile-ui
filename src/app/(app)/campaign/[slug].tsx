@@ -20,7 +20,7 @@ import { colors, GUTTER } from "@/theme";
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 
-/** A platform campaign (the web's /campaigns/[slug]): every brand's entered pieces, filterable by brand. */
+// A platform campaign (the web's /campaigns/[slug]): every brand's entered pieces, filterable by brand
 export default function CampaignScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { token } = useAuth();

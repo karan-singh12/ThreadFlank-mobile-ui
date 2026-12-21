@@ -20,7 +20,7 @@ import { assetUrl } from "@/lib/api/config";
 import { colors, gradients, radius } from "@/theme";
 import type { BoardEntry, Result, RunState, StageView } from "../types";
 
-/** The studio backdrop (web: radial #1d1940 → #0d0c1f). The scene itself is only painted by the render. */
+// The studio backdrop (web: radial #1d1940 → #0d0c1f). The scene itself is only painted by the render
 function Backdrop() {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
@@ -38,7 +38,7 @@ function Backdrop() {
   );
 }
 
-/** A photo framed to its own aspect ratio, fitted into the stage. */
+// A photo framed to its own aspect ratio, fitted into the stage
 function FramedPhoto({ src, alt, onFail }: { src: string; alt: string; onFail?: () => void }) {
   const [ratio, setRatio] = useState(0.75);
   return (
@@ -69,7 +69,7 @@ function FramedVideo({ src }: { src: string }) {
   );
 }
 
-/** Drag the handle to wipe between the twin (before) and the render (after). */
+// Drag the handle to wipe between the twin (before) and the render (after)
 function CompareSlider({ before, after }: { before: string; after: string }) {
   const [width, setWidth] = useState(0);
   const [ratio, setRatio] = useState(0.75);
@@ -129,7 +129,7 @@ function CompareSlider({ before, after }: { before: string; after: string }) {
   );
 }
 
-/** Every chosen piece as a swatch, grouped by person, pinned to the stage before the first render. */
+// Every chosen piece as a swatch, grouped by person, pinned to the stage before the first render
 function LookBoard({ board }: { board: BoardEntry[] }) {
   const rows = board.filter((b) => b.pieces.length > 0);
   const total = rows.reduce((n, b) => n + b.pieces.length, 0);
@@ -166,7 +166,7 @@ function LookBoard({ board }: { board: BoardEntry[] }) {
   );
 }
 
-/** No selfie yet, or the saved one no longer loads. */
+// No selfie yet, or the saved one no longer loads
 function NoTwin({ self, name, broken }: { self: boolean; name?: string; broken: boolean }) {
   return (
     <GlassCard padding={24} style={styles.noTwin}>
@@ -184,7 +184,7 @@ function NoTwin({ self, name, broken }: { self: boolean; name?: string; broken: 
   );
 }
 
-/** Progress while a render runs: a light band sweeping the stage, a spinner, an elapsed timer, cancel. */
+// Progress while a render runs: a light band sweeping the stage, a spinner, an elapsed timer, cancel
 function RenderOverlay({ label, estimate = "usually ~20s", onCancel }: { label: string; estimate?: string; onCancel: () => void }) {
   const [elapsed, setElapsed] = useState(0);
   const scan = useRef(new Animated.Value(0)).current;
@@ -252,11 +252,7 @@ function Thumb({ active, onPress, label, children }: { active: boolean; onPress:
   );
 }
 
-/**
- * The studio canvas. Before a render: each person's selfie (or a prompt to add one) and the look
- * board; while rendering: the progress overlay; afterwards: the render, its poses and video, and a
- * before/after compare for single looks.
- */
+// Before a render: selfies and the look board; during: progress; after: the render, poses and compare
 export function DrapeStage({
   mode,
   scene,

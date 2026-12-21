@@ -6,7 +6,7 @@ import { socialApi } from "@/features/social/api";
 import { WEB_ORIGIN } from "@/lib/api/config";
 import { CardShareSheet, type ShareChannel } from "./CardShareSheet";
 
-/** Share a Discover post as a branded card that links to its public post page. */
+// Share a Discover post as a branded card that links to its public post page
 export function PostShareSheet({ open, onClose, post, brand }: { open: boolean; onClose: () => void; post: BrandPost; brand: Brand }) {
   const { token } = useAuth();
   const name = `${brand.name}: ${post.caption.replace(/\s+/g, " ").trim().slice(0, 60) || post.category}`;
@@ -29,10 +29,7 @@ export function PostShareSheet({ open, onClose, post, brand }: { open: boolean; 
   );
 }
 
-/**
- * Share a look as a branded card, or send it into a chat. A share link always points at a
- * saved look, so `ensureLookId` saves it first when needed.
- */
+// A share link needs a saved look, so `ensureLookId` saves it first
 export function LookShareSheet({
   open,
   onClose,
@@ -51,7 +48,7 @@ export function LookShareSheet({
   name: string;
 }) {
   const { token } = useAuth();
-  // Save at most once, even if several channels are tapped while the save is still running.
+  // Save at most once, even if several channels are tapped while the save is still running
   const saving = useRef<Promise<string> | null>(null);
 
   const savedLookId = () => {

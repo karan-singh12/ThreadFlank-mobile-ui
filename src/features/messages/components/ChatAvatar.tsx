@@ -5,7 +5,7 @@ import { AppText } from "@/components/ui/AppText";
 import { Photo } from "@/components/ui/Photo";
 import { colors } from "@/theme";
 
-/** A person's photo or initial, or the group mark; `online` adds the presence dot. */
+// A person's photo or initial, or the group mark; `online` adds the presence dot
 export function ChatAvatar({ name, avatar, group = false, online, size = 44 }: { name: string; avatar?: string | null; group?: boolean; online?: boolean; size?: number }) {
   return (
     <View style={{ width: size, height: size }}>

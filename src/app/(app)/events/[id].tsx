@@ -22,7 +22,7 @@ import { socialApi, type PlanRow } from "@/features/social/api";
 import { errorMessage } from "@/lib/api/client";
 import { colors } from "@/theme";
 
-/** One event: every member's planned look, clash warnings, and the Get Ready With Me session. */
+// One event: every member's planned look, clash warnings, and the Get Ready With Me session
 export default function EventScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { token } = useAuth();

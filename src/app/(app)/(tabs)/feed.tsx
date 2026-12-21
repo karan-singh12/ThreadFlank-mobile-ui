@@ -21,7 +21,7 @@ import { MediaPost } from "@/features/feed/MediaPost";
 import { colors, GUTTER, TAB_BAR_HEIGHT } from "@/theme";
 
 // The phone version of the web Feed (User-Panel/src/features/feed/FeedView.tsx): brand stories, then
-// catalog posts mixed with brands' AI reels, motion clips and model shoots.
+// catalog posts mixed with brands' AI reels, motion clips and model shoots
 
 const POSTS_PAGE = 10;
 const MEDIA_PAGE = 8;
@@ -36,7 +36,7 @@ type FilterId = (typeof FILTERS)[number]["id"];
 
 type Entry = { key: string; type: "post"; post: ApiBrandPost } | { key: string; type: "media"; media: ApiFeedMedia };
 
-/** Two catalog posts, then a reel or shoot, so the feed never runs long on one kind of post. */
+// Two catalog posts, then a reel or shoot, so the feed never runs long on one kind of post
 function interleave(posts: ApiBrandPost[], media: ApiFeedMedia[]): Entry[] {
   const out: Entry[] = [];
   let p = 0;
@@ -138,7 +138,7 @@ export default function FeedScreen() {
     return interleave(posts, media);
   }, [filter, posts, media]);
 
-  // The video most on screen plays; every other one is paused.
+  // The video most on screen plays; every other one is paused
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const onViewable = useCallback(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
     const first = viewableItems.map((v) => v.item as Entry | undefined).find((e) => e?.type === "media");

@@ -34,7 +34,7 @@ export type ButtonProps = {
   accessibilityLabel?: string;
 };
 
-/** Pill button with the web's variants: `.btn-primary`, `.btn-light`, ghost, danger and glass. */
+// Pill button with the web's variants: `.btn-primary`, `.btn-light`, ghost, danger and glass
 export function Button({
   children,
   onPress,

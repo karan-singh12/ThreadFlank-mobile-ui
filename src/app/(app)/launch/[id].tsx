@@ -26,7 +26,7 @@ function parts(ms: number) {
   return { d: Math.floor(s / 86_400), h: Math.floor((s % 86_400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
 }
 
-/** Ticks once a second while `active`. */
+// Ticks once a second while `active`
 function useNow(active: boolean) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -37,7 +37,7 @@ function useNow(active: boolean) {
   return now;
 }
 
-/** The muted teaser loop behind the countdown. */
+// The muted teaser loop behind the countdown
 function Teaser({ src }: { src: string }) {
   const player = useVideoPlayer(assetUrl(src), (p) => {
     p.loop = true;
@@ -47,7 +47,7 @@ function Teaser({ src }: { src: string }) {
   return <VideoView player={player} contentFit="cover" nativeControls={false} style={[StyleSheet.absoluteFill, styles.dim]} accessible={false} />;
 }
 
-/** A launch page (the web's /launch/[dropId]): countdown and waitlist before launch, the collection after. */
+// A launch page (the web's /launch/[dropId]): countdown and waitlist before launch, the collection after
 export default function LaunchScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { token } = useAuth();
@@ -60,7 +60,7 @@ export default function LaunchScreen() {
   const counting = Boolean(data && !data.drop.launched);
   const now = useNow(counting);
   // The moment the countdown ends, load the collection. Keyed on "due" rather than the ticking clock,
-  // so the one-off timer isn't cleared and restarted every second.
+  // so the one-off timer isn't cleared and restarted every second
   const due = counting && launchAt > 0 && now >= launchAt;
   const { refetch } = query;
   useEffect(() => {
@@ -111,7 +111,7 @@ function Launch({ data, now, launchAt, onChange, onRefresh, refreshing }: { data
       const r = drop.joined ? await discoverApi.leaveWaitlist(token, drop.id) : await discoverApi.joinWaitlist(token, drop.id);
       onChange({ ...data, drop: { ...drop, joined: r.joined, waitlistCount: r.waitlistCount } });
     } catch {
-      /* the button stays as it was */
+      // the button stays as it was
     } finally {
       setBusy(false);
     }

@@ -15,7 +15,7 @@ import { SendToChat } from "./SendToChat";
 
 export type ShareChannel = "whatsapp" | "instagram" | "link";
 type CardFormat = "whatsapp" | "story";
-/** A share link and its branded card. `card(format)` is the card image URL for that format. */
+// A share link and its branded card. `card(format)` is the card image URL for that format
 export type PreparedShare = { url: string; card: (format: CardFormat) => string };
 
 const FORMATS: { id: CardFormat; label: string; ratio: number }[] = [
@@ -23,10 +23,7 @@ const FORMATS: { id: CardFormat; label: string; ratio: number }[] = [
   { id: "story", label: "Story · 9:16", ratio: 9 / 16 },
 ];
 
-/**
- * Branded share cards (web CardShareSheet): a live preview of the card, then WhatsApp, Instagram
- * Story, save, copy link, other apps or send into a chat. `prepare(channel)` creates the link.
- */
+// Live card preview, then WhatsApp, Story, save, copy, other apps or chat; `prepare` creates the link
 export function CardShareSheet({
   open,
   onClose,
@@ -55,7 +52,7 @@ export function CardShareSheet({
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
-  // One share link per channel for the life of the sheet, so retries and double taps reuse it.
+  // One share link per channel for the life of the sheet, so retries and double taps reuse it
   const prepared = useRef(new Map<ShareChannel, Promise<PreparedShare>>());
   const prepareOnce = (channel: ShareChannel) => {
     let pending = prepared.current.get(channel);
@@ -76,7 +73,7 @@ export function CardShareSheet({
     return () => {
       cancelled = true;
     };
-    // prepareOnce caches by channel, so it's safe to leave out of the deps.
+    // prepareOnce caches by channel, so it's safe to leave out of the deps
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, preview]);
 
@@ -97,12 +94,12 @@ export function CardShareSheet({
       const share = await prepareOnce("whatsapp");
       const text = `${shareText} ${share.url}`;
       const deep = `whatsapp://send?text=${encodeURIComponent(text)}`;
-      // The link unfurls into the same branded card inside WhatsApp.
+      // The link unfurls into the same branded card inside WhatsApp
       if (await Linking.canOpenURL(deep).catch(() => false)) await Linking.openURL(deep);
       else await Linking.openURL(`https://wa.me/?text=${encodeURIComponent(text)}`);
     });
 
-  // Instagram takes the story-sized card through the system share sheet.
+  // Instagram takes the story-sized card through the system share sheet
   const instagram = () =>
     run("instagram", async () => {
       const share = await prepareOnce("instagram");

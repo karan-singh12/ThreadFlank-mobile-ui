@@ -14,7 +14,7 @@ import { useLooks, useWardrobe } from "@/features/workspace/hooks";
 import { errorMessage } from "@/lib/api/client";
 import { colors, radius } from "@/theme";
 
-/** Pick one of your saved looks for an event plan (tap the current one again to clear it). */
+// Pick one of your saved looks for an event plan (tap the current one again to clear it)
 export function LookPickerSheet({ open, title, current, onClose, onPick }: { open: boolean; title: string; current: string | null; onClose: () => void; onPick: (lookId: string | null) => Promise<void> }) {
   const looks = useLooks();
   const [saving, setSaving] = useState<string | null>(null);
@@ -77,7 +77,7 @@ export function LookPickerSheet({ open, title, current, onClose, onPick }: { ope
   );
 }
 
-/** AI outfit ideas for one plan, built from the planner agent and your wardrobe. */
+// AI outfit ideas for one plan, built from the planner agent and your wardrobe
 export function SuggestionsSheet({ open, eventId, planId, onClose }: { open: boolean; eventId: string; planId: string | null; onClose: () => void }) {
   const { token } = useAuth();
   const wardrobe = useWardrobe();
@@ -165,7 +165,7 @@ export function SuggestionsSheet({ open, eventId, planId, onClose }: { open: boo
 
 type Picks = Awaited<ReturnType<typeof socialApi.suggestPlan>>["brandPicks"];
 
-/** Brand pieces tagged for this occasion, to fill what the wardrobe is missing (web EventDetailView.BrandPicks). */
+// Brand pieces for this occasion, to fill wardrobe gaps
 function BrandPicks({ picks, onOpen }: { picks: Picks; onOpen: () => void }) {
   if (!picks || picks.pieces.length === 0) return null;
   return (

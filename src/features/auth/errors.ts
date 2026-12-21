@@ -1,10 +1,7 @@
 import type { FieldValues, Path, UseFormSetError } from "react-hook-form";
 import { ApiError } from "@/lib/api/client";
 
-/**
- * Pushes backend validation errors onto matching form fields and returns a
- * message for the form-level alert (or "" when every error found a field).
- */
+// Maps backend validation errors onto form fields; returns what's left for the form alert, or ""
 export function applyServerErrors<T extends FieldValues>(
   error: unknown,
   setError: UseFormSetError<T>,

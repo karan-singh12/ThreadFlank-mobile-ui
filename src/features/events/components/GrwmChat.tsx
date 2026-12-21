@@ -12,7 +12,7 @@ import type { ChatMessage } from "@/features/messages/types";
 import { useAppSocket, useSocketEvent } from "@/lib/socket";
 import { colors, fonts, radius } from "@/theme";
 
-/** The event's circle chat, live (the same chat backend as Messages). */
+// The event's circle chat, live (the same chat backend as Messages)
 export function GrwmChat({ groupId }: { groupId: string }) {
   const { token, user } = useAuth();
   const socket = useAppSocket();
@@ -29,7 +29,7 @@ export function GrwmChat({ groupId }: { groupId: string }) {
       .catch(() => setMessages([]));
   }, [token, groupId]);
 
-  // Join the group's room so messages arrive while this screen is open.
+  // Join the group's room so messages arrive while this screen is open
   useEffect(() => {
     if (!socket) return;
     const join = () => socket.emit("joinGroup", { groupId });

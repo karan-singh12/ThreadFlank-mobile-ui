@@ -15,7 +15,7 @@ import { colors } from "@/theme";
 const PAGES = { terms: termsContent, privacy: privacyContent, disclaimer: disclaimerContent } as const;
 type Key = keyof typeof PAGES;
 
-/** Terms, privacy and disclaimer: the published CMS block when there is one, else the built-in copy. */
+// Terms, privacy and disclaimer: the published CMS block when there is one, else the built-in copy
 export default function LegalScreen() {
   const params = useLocalSearchParams<{ key: string }>();
   const key: Key = params.key in PAGES ? (params.key as Key) : "terms";

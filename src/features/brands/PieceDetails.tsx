@@ -10,7 +10,7 @@ type StockInfo = Pick<ApiShowcaseProduct, "inStock" | "stockState" | "stockLeft"
 
 const stateOf = (p: StockInfo) => p.stockState ?? (p.inStock ? "in" : "out");
 
-/** "In stock", "Only 2 left" or "Out of stock right now" (web PieceDetails.StockLine). */
+// "In stock", "Only 2 left" or "Out of stock right now" (web PieceDetails.StockLine)
 export function StockLine({ piece }: { piece: StockInfo }) {
   const state = stateOf(piece);
   const text = state === "out" ? "Out of stock right now" : state === "low" ? (piece.stockLeft ? `Only ${piece.stockLeft} left` : "Only a few left") : "In stock";
@@ -21,7 +21,7 @@ export function StockLine({ piece }: { piece: StockInfo }) {
   );
 }
 
-/** The short badge for a card. Null when stock is healthy. */
+// The short badge for a card. Null when stock is healthy
 export function stockBadge(piece: StockInfo): string | null {
   const state = stateOf(piece);
   if (state === "out") return "Out of stock";
@@ -29,7 +29,7 @@ export function stockBadge(piece: StockInfo): string | null {
   return null;
 }
 
-/** Sizes as chips (sold-out ones struck through) and colours as swatches; plain lists for pieces without variants. */
+// Sizes as chips (sold out struck through), colours as swatches
 export function SizeAvailability({ piece }: { piece: Pick<ApiShowcaseProduct, "sizes" | "colors" | "variants"> }) {
   const variants = piece.variants ?? [];
   if (variants.length === 0) {
@@ -49,7 +49,7 @@ export function SizeAvailability({ piece }: { piece: Pick<ApiShowcaseProduct, "s
     );
   }
 
-  // A size is available when any colour of it is, and "few left" only when every available colour of it is low.
+  // A size is available if any colour is, and "few left" only if every available colour is low
   const sizes = [...new Set(variants.map((v) => v.size).filter(Boolean))].map((size) => {
     const open = variants.filter((v) => v.size === size && v.available);
     return { size, available: open.length > 0, low: open.length > 0 && open.every((v) => v.low) };
@@ -99,7 +99,7 @@ export function SizeAvailability({ piece }: { piece: Pick<ApiShowcaseProduct, "s
   );
 }
 
-/** Fit notes, and a "Size chart" that opens in place. */
+// Fit notes, and a "Size chart" that opens in place
 export function SizeChartToggle({ chart, fitNotes }: { chart?: ApiSizeChart; fitNotes?: string }) {
   const [open, setOpen] = useState(false);
   if (!chart && !fitNotes) return null;

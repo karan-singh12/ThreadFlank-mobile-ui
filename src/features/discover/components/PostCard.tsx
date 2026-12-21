@@ -56,7 +56,7 @@ function PostCardImpl({ post, brand }: { post: BrandPost; brand: Brand }) {
     ]).start();
   };
 
-  /** Optimistic like; the server's answer (and count) wins, and a failure puts it back. */
+  // Optimistic like; the server's answer (and count) wins, and a failure puts it back
   const toggleLike = async () => {
     if (likeBusy.current || !token) return;
     likeBusy.current = true;

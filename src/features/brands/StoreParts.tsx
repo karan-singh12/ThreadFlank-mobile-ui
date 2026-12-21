@@ -16,7 +16,7 @@ import { SizeAvailability, SizeChartToggle, StockLine, stockBadge } from "./Piec
 import { AskBrand, PieceReviews } from "./StoreCommunity";
 import { OfferBadge, PieceOffer } from "./StoreOffers";
 
-// Same helpers as the web store page (User-Panel/src/features/brands/BrandPage.tsx).
+// Same helpers as the web store page (User-Panel/src/features/brands/BrandPage.tsx)
 export const rupees = (n: number | null | undefined) => (n && n > 0 ? `₹${n.toLocaleString("en-IN")}` : "Price at store");
 const dropDate = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const buyUrl = (p: ApiStorePiece) => `${API_BASE_URL}/brands/products/${p.id}/go`;
@@ -24,7 +24,7 @@ const buyUrl = (p: ApiStorePiece) => `${API_BASE_URL}/brands/products/${p.id}/go
 export type LikeMap = Record<string, { liked: boolean; count: number }>;
 export const likeOf = (likes: LikeMap, p: ApiStorePiece) => likes[p.id] ?? { liked: Boolean(p.likedByMe), count: p.likesCount };
 
-/** Opens Drape with the piece loaded; `piece` credits the brand with the try-on. */
+// Opens Drape with the piece loaded; `piece` credits the brand with the try-on
 export function drapePiece(p: ApiStorePiece, brand: string) {
   router.push({ pathname: "/drape", params: { image: p.images[0], title: p.title.slice(0, 50), brand, category: p.category || "", piece: p.id } });
 }
@@ -47,7 +47,7 @@ export function SectionTitle({ icon, title, sub }: { icon?: ReactNode; title: st
   );
 }
 
-/* ── Piece card: shop grid, New in rail and showcase ── */
+// Piece card: shop grid, New in rail and showcase
 export function PieceCard({ piece, likes, accent, onLike, onOpen, width }: { piece: ApiStorePiece; likes: LikeMap; accent: string; onLike: (p: ApiStorePiece) => void; onOpen: (p: ApiStorePiece) => void; width?: number }) {
   const like = likeOf(likes, piece);
   return (
@@ -125,7 +125,7 @@ export function PieceCard({ piece, likes, accent, onLike, onOpen, width }: { pie
   );
 }
 
-/* ── Quick view: look closer without leaving the store ── */
+// Quick view: look closer without leaving the store
 export function QuickViewSheet({ piece, brand, slug, likes, accent, onLike, onClose }: { piece: ApiStorePiece | null; brand: string; slug: string; likes: LikeMap; accent: string; onLike: (p: ApiStorePiece) => void; onClose: () => void }) {
   const [shot, setShot] = useState({ id: "", i: 0 });
   const [copied, setCopied] = useState(false);
@@ -238,7 +238,7 @@ export function QuickViewSheet({ piece, brand, slug, likes, accent, onLike, onCl
   );
 }
 
-/* ── Drops with a real waitlist ── */
+// Drops with a real waitlist
 export function DropsStrip({ drops, collections, accent, onShop }: { drops: ApiShowcaseDrop[]; collections: string[]; accent: string; onShop: (name: string) => void }) {
   const { token } = useAuth();
   const [state, setState] = useState<Record<string, { joined: boolean; count: number }>>(() => Object.fromEntries(drops.map((d) => [d.id, { joined: d.joined, count: d.waitlistCount }])));

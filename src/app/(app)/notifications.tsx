@@ -13,7 +13,7 @@ import { ago } from "@/lib/format";
 import { openAppLink } from "@/lib/links";
 import { colors, GUTTER } from "@/theme";
 
-/** In-app notifications: circle invites, borrow requests, events, GRWM and stylist feedback. */
+// In-app notifications: circle invites, borrow requests, events, GRWM and stylist feedback
 export default function NotificationsScreen() {
   const insets = useSafeAreaInsets();
   const { items, unread, loading, refetch, refreshing, markRead, markAll } = useNotifications();

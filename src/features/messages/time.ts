@@ -1,4 +1,4 @@
-/** "13:45" */
+// "13:45"
 export function formatTime(iso?: string | null) {
   if (!iso) return "";
   const date = new Date(iso);
@@ -6,7 +6,7 @@ export function formatTime(iso?: string | null) {
   return date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
 }
 
-/** "Today", "Yesterday" or "Oct 3". */
+// "Today", "Yesterday" or "Oct 3"
 export function formatDateLabel(iso?: string | null) {
   if (!iso) return "Today";
   const date = new Date(iso);
@@ -19,7 +19,7 @@ export function formatDateLabel(iso?: string | null) {
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
-/** The conversation list's compact age: "now", "5m", "3h", "2d", "4w". */
+// The conversation list's compact age: "now", "5m", "3h", "2d", "4w"
 export function shortAgo(iso?: string | null) {
   if (!iso) return "";
   const time = new Date(iso).getTime();

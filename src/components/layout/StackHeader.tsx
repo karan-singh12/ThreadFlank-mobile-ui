@@ -6,7 +6,7 @@ import { AppText } from "@/components/ui/AppText";
 import { IconButton } from "@/components/ui/IconButton";
 import { colors, GUTTER } from "@/theme";
 
-/** Header for pushed screens: back button, centred title and an optional trailing action. */
+// Header for pushed screens: back button, centred title and an optional trailing action
 export function StackHeader({ title, subtitle, right, onBack }: { title?: string; subtitle?: string; right?: ReactNode; onBack?: () => void }) {
   const back = onBack ?? (() => (router.canGoBack() ? router.back() : router.replace("/discover")));
   return (

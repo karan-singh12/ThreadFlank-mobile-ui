@@ -1,4 +1,4 @@
-// Per-weight imports, so only the four weights the app uses are bundled.
+// Per-weight imports, so only the four weights the app uses are bundled
 import { FamiljenGrotesk_400Regular } from "@expo-google-fonts/familjen-grotesk/400Regular";
 import { FamiljenGrotesk_500Medium } from "@expo-google-fonts/familjen-grotesk/500Medium";
 import { FamiljenGrotesk_600SemiBold } from "@expo-google-fonts/familjen-grotesk/600SemiBold";
@@ -49,7 +49,7 @@ export default function RootLayout() {
   );
 }
 
-/** Holds the splash screen until fonts and the saved session are loaded, then gates routes on sign-in. */
+// Holds the splash screen until fonts and the saved session are loaded, then gates routes on sign-in
 function RootNavigator({ ready }: { ready: boolean }) {
   const { status } = useAuth();
   const loaded = ready && status !== "loading";
@@ -64,7 +64,7 @@ function RootNavigator({ ready }: { ready: boolean }) {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.canvas }, animation: "fade" }}>
       <Stack.Screen name="index" />
-      {/* Public pages, reachable signed in or out. */}
+      {/* Public pages, reachable signed in or out */}
       <Stack.Screen name="legal/[key]" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="contact" options={{ animation: "slide_from_right" }} />
       <Stack.Protected guard={!signedIn}>

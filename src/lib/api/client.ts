@@ -1,6 +1,6 @@
 import { API_BASE_URL, API_TIMEOUT_MS } from "./config";
 
-/** Success envelope produced by the backend's TransformInterceptor. */
+// Success envelope produced by the backend's TransformInterceptor
 export type ApiResponse<T> = {
   success: true;
   statusCode: number;
@@ -12,7 +12,7 @@ export type ApiResponse<T> = {
 
 export type ApiFieldError = { field: string; message: string };
 
-/** Error envelope produced by the backend's HttpExceptionFilter. */
+// Error envelope produced by the backend's HttpExceptionFilter
 type ApiErrorBody = {
   success: false;
   statusCode: number;
@@ -32,13 +32,13 @@ export class ApiError extends Error {
     this.fieldErrors = fieldErrors;
   }
 
-  /** Status 0 means the request never got a response (offline, wrong host, timeout). */
+  // Status 0 means the request never got a response (offline, wrong host, timeout)
   get isNetworkError() {
     return this.status === 0;
   }
 }
 
-/** A render was refused because the balance is too low (HTTP 402). */
+// A render was refused because the balance is too low (HTTP 402)
 export class OutOfCreditsError extends ApiError {
   constructor(message: string) {
     super(402, message);
@@ -67,16 +67,13 @@ type RequestOptions = {
   timeoutMs?: number;
 };
 
-/** Called with every 401 on an authenticated request so the session can end (set by AuthProvider). */
+// Called with every 401 on an authenticated request so the session can end (set by AuthProvider)
 let onUnauthorized: (() => void) | null = null;
 export function setUnauthorizedHandler(handler: (() => void) | null) {
   onUnauthorized = handler;
 }
 
-/**
- * JSON request against the backend. Unwraps the error envelope into ApiError with friendly
- * copy, and enforces a timeout (React Native has no AbortSignal.timeout/any).
- */
+// Unwraps the error envelope into ApiError and adds a timeout (RN has no AbortSignal.timeout)
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<ApiResponse<T>> {
   const { method = "GET", body, token, signal, timeoutMs = API_TIMEOUT_MS } = options;
 
@@ -89,7 +86,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   const onAbort = () => controller.abort();
   signal?.addEventListener("abort", onAbort);
 
-  // FormData sets its own multipart boundary header; everything else is JSON.
+  // FormData sets its own multipart boundary header; everything else is JSON
   const isForm = typeof FormData !== "undefined" && body instanceof FormData;
   const headers: Record<string, string> = { Accept: "application/json" };
   if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
@@ -131,10 +128,10 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   return payload as ApiResponse<T>;
 }
 
-/** A local file (image picker / camera result) as a multipart part. */
+// A local file (image picker / camera result) as a multipart part
 export type LocalFile = { uri: string; name: string; type: string };
 
 export function filePart(file: LocalFile) {
-  // React Native's FormData accepts { uri, name, type } objects for file parts.
+  // React Native's FormData accepts { uri, name, type } objects for file parts
   return { uri: file.uri, name: file.name, type: file.type } as unknown as Blob;
 }

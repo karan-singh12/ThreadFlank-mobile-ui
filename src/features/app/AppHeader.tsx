@@ -16,11 +16,11 @@ import { useNotifications } from "@/features/notifications/hooks";
 import { colors, GUTTER } from "@/theme";
 import { AccountSheet } from "./AccountSheet";
 
-/** Top bar of the signed-in app (web AppShell header): logo, notifications and the account menu. */
+// Top bar of the signed-in app (web AppShell header): logo, notifications and the account menu
 export function AppHeader() {
   const { user } = useAuth();
   const { unread } = useNotifications();
-  // Messages has no tab: its unread count shows on the avatar, as on the web.
+  // Messages has no tab: its unread count shows on the avatar, as on the web
   const unreadChats = useUnreadChats();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   bar: { height: 64, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: GUTTER },
   brand: { flexDirection: "row", alignItems: "center", gap: 10 },
   actions: { flexDirection: "row", alignItems: "center", gap: 8 },
-  // Just the avatar in a ring, same as the web header's account button.
+  // Just the avatar in a ring, same as the web header's account button
   profile: {
     width: 40,
     height: 40,

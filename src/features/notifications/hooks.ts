@@ -6,7 +6,7 @@ import { useSocketEvent } from "@/lib/socket";
 
 type NotificationState = { items: AppNotification[]; unread: number };
 
-/** In-app notifications (circle invites, borrow requests, events, GRWM, stylist feedback), live over the socket. */
+// In-app notifications (circle invites, borrow requests, events, GRWM, stylist feedback), live over the socket
 export function useNotifications() {
   const { token } = useAuth();
   const client = useQueryClient();

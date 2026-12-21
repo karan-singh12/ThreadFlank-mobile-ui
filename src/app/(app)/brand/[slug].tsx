@@ -34,14 +34,14 @@ const SORTS: { value: StoreSort; label: string }[] = [
   { value: "price_asc", label: "Price: low to high" },
   { value: "price_desc", label: "Price: high to low" },
 ];
-/** A store facet as dropdown options, led by its "no filter" choice. */
+// A store facet as dropdown options, led by its "no filter" choice
 const facetOptions = (all: string, items: { name: string; count: number }[]) => [{ value: "", label: all }, ...items.map((x) => ({ value: x.name, label: `${x.name} (${x.count})` }))];
 const SOCIAL_LABEL: Record<string, string> = { instagram: "Instagram", facebook: "Facebook", twitter: "X", youtube: "YouTube", tiktok: "TikTok", pinterest: "Pinterest" };
 const PAGE = 24;
 
 type Page = { key: string; items: ApiStorePiece[]; cursor: string | null; total: number | null; error: string };
 
-/** One brand's virtual store, the phone version of the web's /brands/[slug]. */
+// One brand's virtual store, the phone version of the web's /brands/[slug]
 export default function BrandStoreScreen() {
   const { slug, inbox } = useLocalSearchParams<{ slug: string; inbox?: string }>();
   const { token } = useAuth();
@@ -88,10 +88,10 @@ function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
   const { brand, stats, facets } = store;
   const accent = brandAccent(brand.themeAccent);
   const slug = brand.slug;
-  // The brand's own Store Builder arrangement, when it published one.
+  // The brand's own Store Builder arrangement, when it published one
   const layout = store.layout ?? null;
 
-  // ── Follow ──
+  // Follow
   const [follow, setFollow] = useState({ following: Boolean(brand.following), followers: brand.followers ?? 0 });
   const [followBusy, setFollowBusy] = useState(false);
   const onFollow = async () => {
@@ -101,13 +101,13 @@ function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
     try {
       setFollow(follow.following ? await discoverApi.unfollow(token, slug) : await discoverApi.follow(token, slug));
     } catch {
-      /* the button simply stays as it was */
+      // the button simply stays as it was
     } finally {
       setFollowBusy(false);
     }
   };
 
-  // ── Likes: optimistic, settled with the server's answer ──
+  // Likes: optimistic, settled with the server's answer
   const [likes, setLikes] = useState<LikeMap>({});
   const likesRef = useRef(likes);
   useEffect(() => {
@@ -129,7 +129,7 @@ function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
   );
   const [open, setOpen] = useState<ApiStorePiece | null>(null);
 
-  // ── Shop: filters + cursor-paginated pieces ──
+  // Shop: filters + cursor-paginated pieces
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const key = JSON.stringify(filters);
   const [text, setText] = useState("");
@@ -165,7 +165,7 @@ function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
       .finally(() => setMore(false));
   };
 
-  // ── Section jumps (the web's sticky "Store sections" nav) ──
+  // Section jumps (the web's sticky "Store sections" nav)
   const listRef = useRef<FlatList<ApiStorePiece>>(null);
   const offsets = useRef<Record<string, number>>({});
   const mark = (id: string) => ({ onLayout: (e: { nativeEvent: { layout: { y: number } } }) => (offsets.current[id] = e.nativeEvent.layout.y) });
@@ -202,7 +202,7 @@ function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
 
   const header = (
     <View style={styles.headerWrap}>
-      {/* ── Hero ── */}
+      {/* Hero */}
       <View style={styles.hero}>
         <View style={styles.heroArt}>
           {layout?.coverVideo ? <CoverVideo src={layout.coverVideo} /> : <BrandBanner src={brand.banner} accent={accent} dim={0.7} />}
@@ -290,7 +290,7 @@ function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
         </View>
       </View>
 
-      {/* ── Store sections ── */}
+      {/* Store sections */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.navRow}>
         {nav.map((n) => (
           <Chip key={n.id} label={n.label} size="sm" onPress={() => jump(n.id)} />
@@ -349,7 +349,7 @@ function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
       <StoreUpdates slug={slug} accent={accent} />
       <ShopperLooks slug={slug} brand={brand.name} />
 
-      {/* ── Shop all: filters ── */}
+      {/* Shop all: filters */}
       <View {...mark("shop")} style={styles.shopHead}>
         <SectionTitle icon={<ShoppingBag size={13} color={colors.subtle} />} title="Shop all" sub={`${stats.pieces.toLocaleString("en-IN")} pieces from ${brand.name}`} />
         <View style={styles.search}>
@@ -475,7 +475,7 @@ function Store({ store, openInbox }: { store: ApiStore; openInbox: boolean }) {
   );
 }
 
-/* ── The Edit: the brand's chosen pieces on a stage ── */
+// The Edit: the brand's chosen pieces on a stage
 function Showcase({ store, accent, likes, onLike, onOpen, layout }: { store: ApiStore; accent: string; likes: LikeMap; onLike: (p: ApiStorePiece) => void; onOpen: (p: ApiStorePiece) => void; layout: { onLayout: (e: { nativeEvent: { layout: { y: number } } }) => void } }) {
   const list = store.showcase.pieces.filter((p) => p.images[0]);
   const [sel, setSel] = useState(0);
@@ -494,10 +494,7 @@ function Showcase({ store, accent, likes, onLike, onOpen, layout }: { store: Api
   );
 }
 
-/**
- * The showcase on a hanger rail: the piece in front in focus with its neighbours half-hidden
- * behind, and the front piece's details below (as on the web store on phones).
- */
+// Showcase on a hanger rail, with the front piece's details below
 function HangerStage({
   pieces,
   index,
@@ -557,7 +554,7 @@ function HangerStage({
   );
 }
 
-/** A Store Builder showcase section (pinned or featured) on the hanger rail. */
+// A Store Builder showcase section (pinned or featured) on the hanger rail
 function HangerSection({ pieces, title, brand, accent, likes, onLike, onOpen }: { pieces: ApiStorePiece[]; title: string; brand: string; accent: string; likes: LikeMap; onLike: (p: ApiStorePiece) => void; onOpen: (p: ApiStorePiece) => void }) {
   const list = pieces.filter((p) => p.images[0]);
   const [sel, setSel] = useState(0);
@@ -567,11 +564,7 @@ function HangerSection({ pieces, title, brand, accent, likes, onLike, onOpen }: 
 
 type Mark = (id: string) => { onLayout: (e: { nativeEvent: { layout: { y: number } } }) => void };
 
-/**
- * The sections a brand arranged in its Store Builder, in its order (web BrandPage.LayoutSections).
- * Product sections are rails (a two-column grid when there are many), launches reuse the drops
- * strip, and videos play in a rail.
- */
+// Store Builder sections in the brand's order (web BrandPage.LayoutSections)
 function LayoutSections({
   sections,
   brand,
@@ -613,7 +606,7 @@ function LayoutSections({
         }
         const pieces = sec.products ?? [];
         if (pieces.length === 0) return null;
-        // The brand's showcase sections hang on the rail, like The Edit.
+        // The brand's showcase sections hang on the rail, like The Edit
         const hanger = (sec.type === "pinned" || sec.type === "featured") && pieces.filter((p) => p.images[0]).length >= 3;
         return (
           <View key={sec.id} {...mark(`s-${sec.id}`)}>
@@ -642,7 +635,7 @@ function LayoutSections({
   );
 }
 
-/** Picture cards for collections and categories, as on the web. */
+// Picture cards for collections and categories, as on the web
 function CoverRail({ items, onPick }: { items: { name: string; count: number; cover: string }[]; onPick: (name: string) => void }) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.rail}>

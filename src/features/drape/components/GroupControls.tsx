@@ -31,10 +31,7 @@ const SLOT_ICONS: Record<DrapeSlot, LucideIcon> = {
 const displayName = (p: Person) => (p.isSelf ? "You" : p.name);
 const twinRoute = (p: Person) => ({ pathname: "/profile" as const, params: { tab: p.isSelf ? "twin" : "circle" } });
 
-/**
- * Who's in the look. You're in by default; others are added from your Twin Circle, and the
- * relation set there (Partner, Friend, Sibling…) drives the group pose.
- */
+// You're in by default; each member's relation drives the group pose
 export function MemberPicker({ people, selected, max, onAdd, onRemove }: { people: Person[]; selected: Person[]; max: number; onAdd: (id: string) => void; onRemove: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const available = people.filter((p) => !selected.some((s) => s.id === p.id));
@@ -131,7 +128,7 @@ export function MemberPicker({ people, selected, max, onAdd, onRemove }: { peopl
   );
 }
 
-/** Group pose chips. "Auto" shows the pose the relations resolve to. */
+// Group pose chips. "Auto" shows the pose the relations resolve to
 export function PosturePicker({ people, value, onChange }: { people: Person[]; value: GroupPosture; onChange: (p: GroupPosture) => void }) {
   const auto = resolvePosture(people, "auto");
   return (
@@ -151,7 +148,7 @@ export function PosturePicker({ people, value, onChange }: { people: Person[]; v
   );
 }
 
-/** Per-person outfit: a tab per person, a grid of slots, and the picker for the active slot. */
+// Per-person outfit: a tab per person, a grid of slots, and the picker for the active slot
 export function MemberOutfits({
   people,
   members,

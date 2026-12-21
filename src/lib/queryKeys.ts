@@ -1,7 +1,4 @@
-/**
- * React Query keys, scoped by token so switching accounts never shows another user's cache.
- * (The whole cache is also cleared on sign-out.)
- */
+// Query keys scoped by token so switching accounts never shows another user's cache
 export const queryKeys = {
   wallet: (token: string | null) => ["wallet", token] as const,
   profile: (token: string | null) => ["profile", token] as const,

@@ -13,7 +13,7 @@ const TONES: Record<Tone, { border: string; bg: string; text: string; icon: type
   warning: { border: "rgba(253,230,138,0.3)", bg: "rgba(251,191,36,0.1)", text: colors.amber, icon: CircleAlert },
 };
 
-/** Inline status message (web `Notice` / `FormAlert`). */
+// Inline status message (web `Notice` / `FormAlert`)
 export function Notice({ tone = "info", children, icon = true, style }: { tone?: Tone; children: ReactNode; icon?: boolean; style?: StyleProp<ViewStyle> }) {
   const t = TONES[tone];
   const Icon = t.icon;

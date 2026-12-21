@@ -1,8 +1,4 @@
-/**
- * Indian garment kinds the try-on treats specially (feature #17, ethnic-wear-first).
- * `draped` garments are redrawn whole by the two-image engine; the rest go through
- * IDM-VTON with garment-specific drape guidance in the prompt.
- */
+// Indian garments the try-on treats specially; `draped` ones are redrawn whole by the two-image engine
 export type GarmentKind = {
   id: string;
   label: string;

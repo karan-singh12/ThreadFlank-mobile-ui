@@ -14,26 +14,26 @@ import { colors, GUTTER, TAB_BAR_HEIGHT } from "@/theme";
 
 type Props = {
   children: ReactNode;
-  /** Fixed bar at the top (AppHeader / StackHeader). Rendered below the status bar inset. */
+  // Fixed bar at the top (AppHeader / StackHeader). Rendered below the status bar inset
   header?: ReactNode;
-  /** Wrap content in a ScrollView (default). Use `false` for screens with their own FlatList. */
+  // Wrap content in a ScrollView (default). Use `false` for screens with their own FlatList
   scroll?: boolean;
-  /** Pull-to-refresh for scrolling screens. */
+  // Pull-to-refresh for scrolling screens
   onRefresh?: () => void;
   refreshing?: boolean;
-  /** Leave room for the floating bottom tab bar. */
+  // Leave room for the floating bottom tab bar
   tabBar?: boolean;
-  /** Add the side gutter and vertical spacing to the content. */
+  // Add the side gutter and vertical spacing to the content
   padded?: boolean;
-  /** Avoid the keyboard (forms, chat). */
+  // Avoid the keyboard (forms, chat)
   keyboard?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
-  /** Fixed content pinned above the bottom inset (e.g. a composer or action bar). */
+  // Fixed content pinned above the bottom inset (e.g. a composer or action bar)
   footer?: ReactNode;
   background?: "app" | "auth";
 };
 
-/** Every screen's frame: dark canvas with glows, safe areas, optional scroll and keyboard handling. */
+// Every screen's frame: dark canvas with glows, safe areas, optional scroll and keyboard handling
 export function Screen({
   children,
   header,
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   padded: { paddingHorizontal: GUTTER, paddingTop: 8, gap: 20 },
 });
 
-/** The web app header's bar: the canvas at 85% with a hairline underneath, from the status bar down. */
+// The web app header's bar: the canvas at 85% with a hairline underneath, from the status bar down
 export const HEADER_SHELL = {
   backgroundColor: "rgba(1,2,20,0.85)",
   borderBottomWidth: StyleSheet.hairlineWidth,

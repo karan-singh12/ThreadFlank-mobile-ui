@@ -11,7 +11,7 @@ import type { Brand } from "../model";
 
 const SIZE = 64;
 
-/** Story ring: conic-ish gradient = filtered brand, violet→cyan = unseen, grey = all seen. */
+// Story ring: conic-ish gradient = filtered brand, violet→cyan = unseen, grey = all seen
 function Ring({ active, fresh, seen = false, children }: { active: boolean; fresh: boolean; seen?: boolean; children: ReactNode }) {
   const stops: readonly [string, string, ...string[]] | null = active ? ["#1fc5db", "#6645eb", "#d946ef", "#1fc5db"] : fresh ? ["#7f62f6", "#1fc5db"] : null;
   return (
@@ -28,10 +28,7 @@ function Ring({ active, fresh, seen = false, children }: { active: boolean; fres
   );
 }
 
-/**
- * Brand circles. A brand with active stories opens them (`onOpen`); one without filters the
- * feed to that brand (`onSelect`).
- */
+// Brands with stories open them (`onOpen`); others filter the feed (`onSelect`)
 export function BrandStories({ brands, selected, onSelect, onOpen }: { brands: Brand[]; selected: string; onSelect: (id: string) => void; onOpen: (brandId: string) => void }) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityRole="tablist" accessibilityLabel="Brand stories">

@@ -59,7 +59,7 @@ function ActionBtn({ label, onPress, busy, primary, icon }: { label: string; onP
   );
 }
 
-/** Find people by username or email, see suggestions, and answer friend requests. */
+// Find people by username or email, see suggestions, and answer friend requests
 export function AddFriendSheet({ open, onClose, initialTab = "search" }: { open: boolean; onClose: () => void; initialTab?: Tab }) {
   const { token, user } = useAuth();
   const client = useQueryClient();

@@ -13,7 +13,7 @@ type ToastApi = { show: (message: string, opts?: { tone?: ToastTone; action?: To
 
 const ToastContext = createContext<ToastApi | null>(null);
 
-/** Small floating status pill (e.g. "Saved to your looks"), shown at the top for a few seconds. */
+// Small floating status pill (e.g. "Saved to your looks"), shown at the top for a few seconds
 export function ToastProvider({ children }: { children: ReactNode }) {
   const insets = useSafeAreaInsets();
   const [toast, setToast] = useState<ToastState | null>(null);

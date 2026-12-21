@@ -12,7 +12,7 @@ export const senderName = (m: ChatMessage) => m.sender?.username || m.sender?.em
 
 const byRecent = (a: ChatRoom, b: ChatRoom) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime();
 
-/** Socket room ids for a chat room. */
+// Socket room ids for a chat room
 export function roomRef(room: Pick<ChatRoom, "type" | "conversationId" | "groupId" | "id">) {
   return room.type === "dm"
     ? { conversationId: room.conversationId ?? room.id.replace(/^conv_/, "") }
@@ -23,19 +23,19 @@ const matchesRoom = (room: ChatRoom, m: { conversationId?: string | null; groupI
   (room.type === "dm" && Boolean(m.conversationId) && roomRef(room).conversationId === m.conversationId) ||
   (room.type === "group" && Boolean(m.groupId) && roomRef(room).groupId === m.groupId);
 
-// ─── Presence and the open thread (module state shared by every screen) ──────
+// Presence and the open thread (module state shared by every screen)
 
 let online = new Set<string>();
 let openRoomId: string | null = null;
 const presenceListeners = new Set<() => void>();
 const emitPresence = () => presenceListeners.forEach((l) => l());
 
-/** The chat screen marks its room as open so incoming messages there don't count as unread. */
+// The chat screen marks its room as open so incoming messages there don't count as unread
 export function setOpenRoom(id: string | null) {
   openRoomId = id;
 }
 
-/** Ids of users currently connected. */
+// Ids of users currently connected
 export function usePresence() {
   return useSyncExternalStore(
     useCallback((l: () => void) => {
@@ -46,9 +46,9 @@ export function usePresence() {
   );
 }
 
-// ─── Queries ────────────────────────────────────────────────────────────────
+// Queries
 
-/** DMs and groups, newest activity first. */
+// DMs and groups, newest activity first
 export function useRooms() {
   const { token } = useAuth();
   return useQuery({
@@ -61,7 +61,7 @@ export function useRooms() {
   });
 }
 
-/** Friends plus the friend requests waiting on you. */
+// Friends plus the friend requests waiting on you
 export function useFriends() {
   const { token, user } = useAuth();
   return useQuery({
@@ -74,13 +74,13 @@ export function useFriends() {
   });
 }
 
-/** Total unread messages across chats, for the tab bar badge. */
+// Total unread messages across chats, for the tab bar badge
 export function useUnreadChats() {
   const { data } = useRooms();
   return useMemo(() => (data ?? []).reduce((sum, r) => sum + (r.unread ?? 0), 0), [data]);
 }
 
-/** Patch the cached room list (last message, unread) without refetching. */
+// Patch the cached room list (last message, unread) without refetching
 export function useRoomsCache() {
   const { token } = useAuth();
   const client = useQueryClient();
@@ -95,10 +95,7 @@ export function useRoomsCache() {
   );
 }
 
-/**
- * App-wide chat listeners on the shared socket, mounted once under the tabs: presence, the
- * conversation list's last message and unread counts, and friend request events.
- */
+// App-wide chat listeners, mounted once under the tabs: presence, last messages, unread and requests
 export function useChatRealtime() {
   const { token, user } = useAuth();
   const client = useQueryClient();
@@ -127,7 +124,7 @@ export function useChatRealtime() {
         .map((r) => {
           if (!matchesRoom(r, msg)) return r;
           known = true;
-          // The server can deliver a message twice (room + personal channel); only count new ones.
+          // The server can deliver a message twice (room + personal channel); only count new ones
           if (r.lastMessageAt === msg.sentAt && r.lastMessage === (msg.content || (msg.attachmentUrl ? "Sent a photo" : ""))) return r;
           const fromOther = msg.senderId !== user?.id;
           return {
@@ -139,7 +136,7 @@ export function useChatRealtime() {
         })
         .sort(byRecent)
     );
-    // A message in a chat we don't have yet (new DM or group): load the list again.
+    // A message in a chat we don't have yet (new DM or group): load the list again
     if (!known) void rooms.invalidate();
   });
 
@@ -154,7 +151,7 @@ export function useChatRealtime() {
   });
 }
 
-/** Opens (or creates) the DM with a friend and returns its room. */
+// Opens (or creates) the DM with a friend and returns its room
 export async function openDirectChat(token: string, friend: FriendUser): Promise<ChatRoom> {
   const conv = await chatApi.createConversation(token, friend.id);
   if (!conv) throw new Error("Unable to start chat conversation.");

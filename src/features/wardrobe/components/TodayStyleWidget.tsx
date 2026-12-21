@@ -21,14 +21,14 @@ const DRESS_CODES = ["", "Casual", "Smart casual", "Business", "Formal", "Black 
 const OCCASION_OPTIONS = OCCASIONS.map((o) => ({ value: o.id, label: o.label }));
 const DRESS_OPTIONS = DRESS_CODES.map((d) => ({ value: d, label: d || "Any" }));
 
-/** Shoppable search links for a missing piece. */
+// Shoppable search links for a missing piece
 const shopLinks = (q: string) => [
   { label: "Myntra", href: `https://www.myntra.com/${encodeURIComponent(q.trim().replace(/\s+/g, "-"))}` },
   { label: "Amazon", href: `https://www.amazon.in/s?k=${encodeURIComponent(q)}` },
   { label: "Nykaa Fashion", href: `https://www.nykaafashion.com/catalogsearch/result/?q=${encodeURIComponent(q)}` },
 ];
 
-/** "Today's Outfit" (the web's TodayStyleWidget): up to 3 outfits from your wardrobe, a confidence score, gap pieces to buy, and the style rules it followed. */
+// Today's Outfit: up to 3 wardrobe outfits, a confidence score, gap pieces and the rules it followed
 export function TodayStyleWidget({ items }: { items: WardrobeItem[] }) {
   const { token } = useAuth();
   const [occasion, setOccasion] = useState<string>(OCCASIONS[0].id);
@@ -115,7 +115,7 @@ export function TodayStyleWidget({ items }: { items: WardrobeItem[] }) {
       )}
 
       {outfits.map((o, i) => {
-        // Only pieces the user actually owns are shown, whatever ids the model returned.
+        // Only pieces the user actually owns are shown, whatever ids the model returned
         const pieces = (o.itemIds ?? []).map((id) => byId.get(id)).filter((p): p is WardrobeItem => Boolean(p));
         const missing =
           typeof o.missing === "string"

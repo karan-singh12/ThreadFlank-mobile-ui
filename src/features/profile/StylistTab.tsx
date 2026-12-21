@@ -22,7 +22,7 @@ const STATUS: Record<StylistProfile["status"], { icon: typeof Clock; text: strin
   SUSPENDED: { icon: ShieldAlert, text: "Your stylist profile is suspended. Contact support for details.", tone: colors.red },
 };
 
-/** Apply to be a verified stylist or tailor, and see your status. */
+// Apply to be a verified stylist or tailor, and see your status
 export function StylistTab() {
   const { token } = useAuth();
   const client = useQueryClient();

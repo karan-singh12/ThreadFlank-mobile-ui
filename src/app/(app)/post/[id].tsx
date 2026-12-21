@@ -13,7 +13,7 @@ import { errorMessage } from "@/lib/api/client";
 import { queryKeys } from "@/lib/queryKeys";
 import { colors, radius } from "@/theme";
 
-/** One brand post on its own screen (opened from the grid, trending, a share link or a notification). */
+// One brand post on its own screen (opened from the grid, trending, a share link or a notification)
 export default function PostScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { token } = useAuth();

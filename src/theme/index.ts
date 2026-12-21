@@ -21,10 +21,10 @@ export const space = {
   xxxl: 32,
 } as const;
 
-/** Side gutter for every screen (web `px-4`). */
+// Side gutter for every screen (web `px-4`)
 export const GUTTER = 16;
 
-/** Height of the floating bottom tab bar, excluding the home-indicator inset. */
+// Height of the floating bottom tab bar, excluding the home-indicator inset
 export const TAB_BAR_HEIGHT = 64;
 
 export const shadows = {

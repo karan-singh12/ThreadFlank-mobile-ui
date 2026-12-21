@@ -8,7 +8,7 @@ import type { WardrobeItem } from "@/features/workspace/api";
 import { colors, radius } from "@/theme";
 import { isUnworn } from "../combos";
 
-/** Garment card, as on the web: the piece on a soft studio plate, name beneath. Tapping opens the detail sheet. */
+// Garment card, as on the web: the piece on a soft studio plate, name beneath. Tapping opens the detail sheet
 function ItemCardImpl({ item, onOpen }: { item: WardrobeItem; onOpen: () => void }) {
   const unworn = isUnworn(item);
   return (

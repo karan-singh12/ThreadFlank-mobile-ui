@@ -8,7 +8,7 @@ import { AppText } from "@/components/ui/AppText";
 import { colors, fonts, gradients } from "@/theme";
 
 const EMOJI_LIST = ["😍", "🔥", "✨", "👗", "👠", "💎", "👍", "🙌", "❤️", "🤩", "🖤", "🕶️", "😂", "👀"];
-/** The text box grows with the message up to about five lines, then scrolls. */
+// The text box grows with the message up to about five lines, then scrolls
 const MAX_HEIGHT = 128;
 
 function RoundPrimary({ onPress, disabled, label, children }: { onPress: () => void; disabled?: boolean; label: string; children: ReactNode }) {
@@ -20,10 +20,7 @@ function RoundPrimary({ onPress, disabled, label, children }: { onPress: () => v
   );
 }
 
-/**
- * Instagram-style composer: a camera button, a text box that grows as you type, and emoji /
- * gallery buttons that give way to Send once there's something to send.
- */
+// Grows as you type; emoji and gallery give way to Send once there's text
 export function Composer({
   value,
   onChange,

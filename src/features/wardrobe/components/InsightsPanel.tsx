@@ -20,7 +20,7 @@ import { colors, radius } from "@/theme";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const money = (n: number | null | undefined) => (n == null ? "—" : rupees(n));
 
-/** Wardrobe value, cost-per-wear and under-used items. */
+// Wardrobe value, cost-per-wear and under-used items
 export function InsightsPanel() {
   const { token } = useAuth();
   const query = useQuery({ queryKey: queryKeys.analytics(token), queryFn: () => workspaceApi.wardrobeAnalytics(token!), enabled: Boolean(token) });

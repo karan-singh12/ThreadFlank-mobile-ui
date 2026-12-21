@@ -31,7 +31,7 @@ const TASK_LABELS: Record<string, string> = {
   "rag-answer": "Answers",
 };
 
-/** Profile photo, username, bio, phone and location. */
+// Profile photo, username, bio, phone and location
 export function AccountTab() {
   const { user, token, setUser } = useAuth();
   const [username, setUsername] = useState(user?.username ?? "");
@@ -57,7 +57,7 @@ export function AccountTab() {
     }
   };
 
-  // A new photo is saved straight away, so it shows everywhere (header, menu) without pressing Save.
+  // A new photo is saved straight away, so it shows everywhere (header, menu) without pressing Save
   const changeAvatar = async (source: "camera" | "library") => {
     if (!token || !user) return;
     const file = await pickImage({ source, front: source === "camera", edit: true, aspect: [1, 1] });
@@ -122,7 +122,7 @@ export function AccountTab() {
   );
 }
 
-/** Your own AI usage over the last 30 days. */
+// Your own AI usage over the last 30 days
 function AiUsageCard() {
   const { token } = useAuth();
   const query = useQuery({ queryKey: queryKeys.aiUsage(token), queryFn: () => socialApi.myAiUsage(token!), enabled: Boolean(token) });
