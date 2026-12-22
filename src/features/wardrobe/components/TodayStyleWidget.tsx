@@ -70,7 +70,7 @@ export function TodayStyleWidget({ items }: { items: WardrobeItem[] }) {
     <GlassCard>
       <View style={styles.titleRow}>
         <AppText variant="body" weight="medium">
-          Today's Outfit
+          Today&apos;s Outfit
         </AppText>
       </View>
 
