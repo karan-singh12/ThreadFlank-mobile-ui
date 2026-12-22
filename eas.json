@@ -1,6 +1,7 @@
 {
   "cli": {
-    "version": ">= 15.0.0"
+    "version": ">= 15.0.0",
+    "appVersionSource": "remote"
   },
   "build": {
     "preview": {
@@ -13,11 +14,17 @@
       }
     },
     "production": {
+      "autoIncrement": true,
+      "android": {
+        "buildType": "app-bundle"
+      },
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api.threadflank.com/api",
         "EXPO_PUBLIC_WEB_URL": "https://threadflank.com"
       }
     }
+  },
+  "submit": {
+    "production": {}
   }
 }
-
