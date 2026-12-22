@@ -14,6 +14,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { AuthProvider, useAuth } from "@/features/auth/AuthProvider";
 import { bindAppFocus, queryClient } from "@/lib/queryClient";
 import { colors } from "@/theme";
+import "@/lib/sentry";
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 SplashScreen.setOptions({ duration: 250, fade: true });

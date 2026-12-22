@@ -10,7 +10,8 @@
       },
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api.threadflank.com/api",
-        "EXPO_PUBLIC_WEB_URL": "https://threadflank.com"
+        "EXPO_PUBLIC_WEB_URL": "https://threadflank.com",
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       }
     },
     "production": {
@@ -20,7 +21,8 @@
       },
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api.threadflank.com/api",
-        "EXPO_PUBLIC_WEB_URL": "https://threadflank.com"
+        "EXPO_PUBLIC_WEB_URL": "https://threadflank.com",
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       }
     }
   },
